@@ -72,144 +72,98 @@ precache()
 
 sequence_FaceTheTruth(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_space_curvature");
-	addEnt(skybox);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	skybox("x_space_curvature");
+	thread particles();
 }
 
 sequence_FirstContact(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_space_curvature");
-	addEnt(skybox);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	skybox("x_space_curvature");
+	thread particles();
 }
 
 sequence_Fuji(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_aurora");
-	addEnt(skybox);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	skybox("x_aurora");
+	thread particles();
 }
 
 sequence_JapaneseNightclub(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_hexagon");
-	addEnt(skybox);
-
+	skybox("x_hexagon");
 	addFX(level.gfx["lasershow"], level.spawn["spectator"].origin);
 }
 
 sequence_Moment(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_space_curvature");
-	addEnt(skybox);
-
+	skybox("x_space_curvature");
 	addFX(level.gfx["snow"], level.spawn["spectator"].origin);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	thread particles();
 }
 
 sequence_Symphony(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_space_curvature");
-	addEnt(skybox);
-
+	skybox("x_space_curvature");
 	addFX(level.gfx["endgame"], level.spawn["spectator"].origin);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	thread particles();
 }
 
 sequence_Thunderstorm(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_space_curvature");
-	addEnt(skybox);
-
+	skybox("x_space_curvature");
 	setExpFog(200, 500, 0, 0.04, 0.1, 0);
 
 	addFX(level.gfx["rain"], level.spawn["spectator"].origin);
 	for (i = 0; i < 30; i++)
 		addFX(level.gfx["thunder"], level.spawn["spectator"].origin);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	thread particles();
 }
 
 sequence_Together(animation)
 {
-	level endon("music_sequence_end");
-
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_aurora");
-	addEnt(skybox);
-
-	while (true)
-	{
-		for (i = 0; i < 10; i++)
-			addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
-		wait 10;
-	}
+	skybox("x_aurora");
+	thread particles();
 }
 
 sequence_Triptonite(animation)
 {
+	skybox("x_hexagon");
+}
+
+skybox(model)
+{
+	skybox = spawn("script_model", level.spawn["spectator"].origin);
+	skybox setModel(model);
+	addEnt(skybox);
+}
+
+// Each burst takes the place of the last: left behind, they use up the server's entities.
+particles()
+{
 	level endon("music_sequence_end");
 
-	skybox = spawn("script_model", level.spawn["spectator"].origin);
-	skybox setModel("x_hexagon");
-	addEnt(skybox);
+	burst = [];
+	while (true)
+	{
+		for (i = 0; i < burst.size; i++)
+			burst[i] delete();
+		level.music_sequence_ents = removeUndefined(level.music_sequence_ents);
+
+		for (i = 0; i < 10; i++)
+			burst[i] = addFX(level.gfx["blue_particles"], level.spawn["spectator"].origin);
+		wait 10;
+	}
+}
+
+removeUndefined(ents)
+{
+	kept = [];
+	for (i = 0; i < ents.size; i++)
+	{
+		if (isDefined(ents[i]))
+			kept[kept.size] = ents[i];
+	}
+	return kept;
 }
 
 sequence(alias, name, time, sequence)
@@ -242,7 +196,7 @@ addFX(effect, origin, forward, up)
 		ent = spawnFX(effect, origin);
 
 	triggerFX(ent);
-	addEnt(ent);
+	return addEnt(ent);
 }
 
 loadSequence(name)
@@ -394,12 +348,6 @@ clear()
 			ents[i] delete();
 	}
 	level.music_sequence_ents = [];
-}
-
-timeline(total, time)
-{
-	wait time - total;
-	return time;
 }
 
 vegas()
