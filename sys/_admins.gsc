@@ -40,7 +40,8 @@ fetch()
 {
 	critical_enter("mysql");
 
-	request = SQL_Prepare("SELECT password, player, role, vip, tas FROM players WHERE password != 0");
+	// A role or VIP on an account nobody linked yet is only given by !link: its id is public.
+	request = SQL_Prepare("SELECT password, player, role, vip, tas FROM players WHERE password != 0 OR role != 'player' OR vip != 0");
 	SQL_Execute(request);
 	AsyncWait(request);
 	accounts = SQL_FetchRowsDict(request);
@@ -103,7 +104,7 @@ connection()
 	account = self account();
 	self banned();
 
-	self.admin_auth = account.password == self getStat(2800);
+	self.admin_auth = account.password && account.password == self getStat(2800);
 	self.admin_register = true;
 	self.admin_role = Ternary(self.admin_auth, account.role, "player");
 	self.admin_vip = Ternary(self.admin_auth, account.vip, 0);
@@ -148,11 +149,6 @@ account()
 		if (!isDefined(account))
 			account = self createAccount();
 
-		if (account.password == 0)
-		{
-			account.password = ToInt(generateToken(9));
-			self setStat(2800, account.password);
-		}
 		level.accounts[self.id] = account;
 		return account;
     }
@@ -372,6 +368,7 @@ whitelist()
 	for (i = 0; i < ips.size; i++)
 		FILE_WriteLine(file, ips[i]);
 	FILE_Close(file);
+	loadWhitelist();
 
 	message("Whitelist ^5enabled");
 	setDvar("sr_whitelist", "1");
@@ -398,13 +395,6 @@ log()
 	FILE_Close(file);
 }
 
-printAuthRequired()
-{
-	if (!self isRegister())
-		self iPrintLnBold("You need to ^5create an account ^7using the ^5!register ^7command");
-	else if (!self isAuth())
-		self iPrintLnBold("You need to ^5log in ^7using the ^5!login ^7command");
-}
 
 printLinkRequired()
 {

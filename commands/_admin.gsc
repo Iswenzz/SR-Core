@@ -402,6 +402,7 @@ cmd_ResetRank(args)
 cmd_ResetSettings(args)
 {
 	self sr\core\_settings::reset();
+	self sr\core\_settings::load();
 	self pm("^2Settings reset");
 }
 
@@ -718,8 +719,21 @@ cmd_Link(args)
 	account = level.accounts[player.id];
 	account.password = password;
 	level.accounts[player.id] = account;
-
 	player setStat(2800, password);
+
+	critical_enter("mysql");
+
+	request = SQL_Prepare("UPDATE players SET password = ? WHERE player = ?");
+	SQL_BindParam(request, password, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
+	SQL_Execute(request);
+	AsyncWait(request);
+	SQL_Free(request);
+
+	critical_release("mysql");
+
+	if (!isDefined(player))
+		return self pm("^1Player disconnected");
 	player reconnect();
 
 	self pm(fmt("^5Account linked. %s has received their password", player.name));
