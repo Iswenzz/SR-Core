@@ -8,11 +8,10 @@ start()
 
 	thread showCredit("SR Mod 2017-2026", 2, 40, 17.5, 0);
 	thread showCredit("Iswenzz", 1.8, 80, 17, 2);
-	thread showCredit("Additional Help", 2, 140, 14, 3);
-	thread showCredit("Sheep Wizard   BraXi   Phelix", 1.6, 180, 14.5, 3.5);
-	thread showCredit("IzNoGod   3xP'Noob   xoxor4d   Neko", 1.6, 220, 15, 4);
-	thread showCredit("Anomaly   Vc' Blade   n1kjs   Mist", 1.6, 260, 15.5, 4.5);
-	thread showCredit("kLeiN   stu   Death   NitroFire   hehexd", 1.6, 300, 15.5, 4.5);
+	thread showCredit("Contributors", 2, 140, 14, 3);
+	thread showCredit("BraXi   Sheep Wizard   NitroFire   Phelix   stu", 1.6, 180, 14.5, 3.5);
+	thread showCredit("Death   kLeiN   Anomaly   Neko", 1.6, 220, 15, 4);
+	thread showCredit("xoxor4d   cockbone   Zeronwad", 1.6, 260, 15.5, 4.5);
 
 	wait level.creditTime;
 }
