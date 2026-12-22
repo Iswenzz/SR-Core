@@ -140,9 +140,11 @@ critical_release(id)
 	LeaveCriticalSection(id);
 }
 
+// A section nobody releases must not keep the server on this map. The limit stays above the 60 seconds
+// a stalled database query takes to fail, so the saves waiting behind it are not lost.
 waitCriticalSections()
 {
-	while (!StatusCriticalSections())
+	for (i = 0; i < 1500 && !StatusCriticalSections(); i++)
 		wait 0.05;
 }
 
