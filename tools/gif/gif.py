@@ -32,7 +32,7 @@ def saveToIWI():
     with wandImage.Image(filename="output/{}.png".format(imageName)) as image:
         image.compression = "dxt5"
         image.save(filename="output/{}.dds".format(imageName))
-        subprocess.call(["dds2iwi.exe", "output/{}.dds".format(imageName)])
+        subprocess.run(["dds2iwi.exe", "output/{}.dds".format(imageName)], check=True)
 
 
 def main():
