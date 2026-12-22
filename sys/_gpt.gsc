@@ -41,7 +41,10 @@ completions(message)
 
 	HTTP_Post(request, json, url);
 	status = AsyncWait(request);
-	response = HTTP_Response(request);
+	// HTTP_Response hands out 1 KB at a time.
+	response = "";
+	for (i = 0; i < 4; i++)
+		response += IfUndef(HTTP_Response(request, i), "");
 	HTTP_Free(request);
 
 	start = stringIndex(response, "\"content\"");
