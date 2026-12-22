@@ -24,8 +24,9 @@ init()
 		cheat = true;
 	if (self sr\core\_modes::isInAnyMode())
 		cheat = true;
-	if (isDefined(self.cheating))
+	if (isDefined(self.cheating) || isDefined(self.insertionSpawn))
 		cheat = true;
+	self.cheating = undefined;
 	if (self isDemo())
 		cheat = true;
 	if (self isBot())

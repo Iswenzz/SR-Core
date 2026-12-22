@@ -34,6 +34,8 @@ cmd_Video(args)
 
 	room = level.dvar["seed"];
 	id = args[0];
+	if (!isUrlToken(id))
+		return self pm("^1Invalid id");
 	ifEnded = Ternary(self.admin_role == "player", "&ifEnded=true", "");
 
 	critical_enter("http");

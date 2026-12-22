@@ -34,7 +34,7 @@ createTeleporterToEntity(triggerOrigin, width, height, value, key, index, state,
 
 	to = getEntArray(value, key)[index];
 
-	thread watchTeleporter(trigger, to.origin, to.angles, state);
+	thread watchTeleporter(trigger, to.origin, to.angles[1], state);
 	thread sr\fx\_trigger::effect(trigger, IfUndef(color, "blue"));
 	return trigger;
 }

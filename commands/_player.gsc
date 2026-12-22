@@ -514,6 +514,7 @@ fortniteDance()
 {
 	self endon("disconnect");
 	self endon("death");
+	self thread danceCamera();
 
 	weapon = self getCurrentWeapon();
 	self giveWeapon("fortnite_mp");
@@ -526,7 +527,23 @@ fortniteDance()
 
 	if (isDefined(weapon))
 		self switchToWeapon(weapon);
-	self setClientDvars("cg_thirdperson", 0, "cg_thirdpersonangle", 0);
+	self notify("dance_end");
+	self danceCameraOff();
+}
+
+// Dying ends the dance, the camera goes back either way.
+danceCamera()
+{
+	self endon("disconnect");
+	self endon("dance_end");
+
+	self waittill("death");
+	self danceCameraOff();
+}
+
+danceCameraOff()
+{
+	self setClientDvars("cg_thirdperson", int(self getStat(988) != 0), "cg_thirdpersonangle", 0);
 }
 
 trooper()
