@@ -4,7 +4,7 @@
 
 main()
 {
-	level.sr_map = "";
+
 	level.voteLabels = [];
 	level.voteMaxEntries = 24;
 	level.voteProgress = false;
@@ -15,7 +15,7 @@ main()
 	addVote("map");
 	addVote("msg");
 	addVote("endmap", "End map");
-	addVote("src", "^5[SR-C] ^7" + level.sr_map);
+
 	addVote("add10", "Time +10");
 	addVote("add20", "Time +20");
 
@@ -31,7 +31,7 @@ onConnect()
 {
 	self.voteCooldown = getTime();
 	self.votePage = 0;
-	self.voteSelected = 0;
+	self.voteSelected = undefined;
 	self.voteSearch = "";
 }
 
@@ -50,8 +50,7 @@ start(type, value)
 {
 	if (type == "map" && IsNullOrEmpty(value))
 		return;
-	if (type == "src" && IsNullOrEmpty(level.sr_map))
-		return;
+
 
 	label = IfUndef(level.voteLabels[type], value);
 	if (!vote(label))
@@ -62,7 +61,7 @@ start(type, value)
 	{
 		case "endmap":	thread sr\core\_map::end();				break;
 		case "map":		thread sr\core\_map::end(value);		break;
-		case "src":		thread sr\core\_map::end(level.sr_map);	break;
+
 		case "add10":	thread sr\core\_map::addTime(10);		break;
 		case "add20":	thread sr\core\_map::addTime(20);		break;
 	}

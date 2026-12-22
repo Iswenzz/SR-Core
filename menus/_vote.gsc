@@ -17,7 +17,6 @@ main()
 menu_Open(args)
 {
 	self.votePage = 0;
-	self.voteSelected = 0;
 
 	self display();
 	self thread searchBox();
@@ -75,6 +74,11 @@ menu_Vote(args)
 		self pm("A vote is already in progress");
 		return;
 	}
+	if (type == "map" && IsNullOrEmpty(self.voteSelected))
+	{
+		self pm("No map selected");
+		return;
+	}
 	if (!IsNullOrEmpty(type))
 	{
 		thread sr\core\_vote::start(type, self.voteSelected);
@@ -105,6 +109,7 @@ display()
 	maxPage = maps.size;
 
 	self.voteMaxPage = maxPage;
+	self.voteSelected = undefined;
 
 	for (i = 0; i < level.voteMaxEntries; i++)
 	{

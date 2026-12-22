@@ -34,6 +34,9 @@ cmd_Vote(args)
 
 	value = args[0];
 	type = Ternary(StartsWith(value, "mp_"), "map", "msg");
+	// The rotation leaves out the map being played, which may be voted again.
+	if (type == "map" && value != level.map && !Contains(level.rotation, value))
+		return self pm("^1Unknown map");
 
 	self log();
 	sr\core\_vote::start(type, value);

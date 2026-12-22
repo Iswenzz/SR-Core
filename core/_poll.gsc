@@ -61,7 +61,13 @@ updateCursor()
 
 poll(title, values)
 {
-	if (level.pollProgress || !isDefined(values) || values.size < 2)
+	if (!isDefined(values) || values.size < 2)
+		return undefined;
+
+	// The vote for the next map waits for the poll before it instead of being skipped.
+	for (i = 0; level.pollProgress && i < 30; i++)
+		wait 1;
+	if (level.pollProgress)
 		return undefined;
 
 	level.pollEntries = [];
