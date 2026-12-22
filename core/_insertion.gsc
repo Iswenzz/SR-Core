@@ -27,31 +27,47 @@ onSpawn()
 			continue;
 
 		self giveMaxAmmo(insertionItem);
-		entity waitTillNotMoving();
+		entity thread deleteOnDisconnect(self);
+		self thread place(entity);
+	}
+}
 
-		spawn = spawnStruct();
-		spawn.origin = entity.origin;
-		spawn.angles = entity.angles;
+// One lands at a time: a newer one takes the place of one still moving.
+place(entity)
+{
+	self endon("disconnect");
 
-		if (!self isOnGround() || distance(self.origin, spawn.origin) > 48)
-		{
-			self iPrintln("^1You can't use insertion here");
-			entity delete();
-			continue;
-		}
-		entity thread flareFx();
+	if (isDefined(self.insertionMoving))
+		self.insertionMoving delete();
+	self.insertionMoving = entity;
 
-		if (isDefined(self.insertion))
-			self.insertion delete();
-		self.insertion = entity;
+	entity waitTillNotMoving();
+	if (!isDefined(entity))
+		return;
+	self.insertionMoving = undefined;
 
-		self iPrintln("^2Insertion at " + spawn.origin);
+	spawn = spawnStruct();
+	spawn.origin = entity.origin;
+	spawn.angles = entity.angles;
 
-		if (level.dvar["insertion_spawn"])
-		{
-			self.insertionSpawn = spawn;
-			self.cheating = true;
-		}
+	if (!self isPlaying() || !self isOnGround() || distance(self.origin, spawn.origin) > 48)
+	{
+		self iPrintln("^1You can't use insertion here");
+		entity delete();
+		return;
+	}
+	entity thread flareFx();
+
+	if (isDefined(self.insertion))
+		self.insertion delete();
+	self.insertion = entity;
+
+	self iPrintln("^2Insertion at " + spawn.origin);
+
+	if (level.dvar["insertion_spawn"])
+	{
+		self.insertionSpawn = spawn;
+		self cheat();
 	}
 }
 

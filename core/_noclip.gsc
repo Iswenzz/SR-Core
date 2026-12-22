@@ -1,4 +1,5 @@
 #include sr\sys\_events;
+#include sr\utils\_common;
 
 main()
 {
@@ -32,6 +33,7 @@ onSpawn()
 			{
 				self.linker = spawn("script_origin", self getOrigin());
 				self linkTo(self.linker);
+				self.linker thread deleteOnDisconnect(self);
 			}
 			self.linker moveTo(origin, 0.05);
 		}

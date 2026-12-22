@@ -66,7 +66,8 @@ pickup()
 			if (!isDefined(ent.linker))
 			{
 				ent.linker = spawn("script_origin", trace["position"]);
-            	ent linkTo(ent.linker);
+				ent linkTo(ent.linker);
+				ent.linker thread deleteOnDisconnect(self);
 			}
 			ent.linker.origin = trace["position"];
 

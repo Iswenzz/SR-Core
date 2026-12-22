@@ -568,13 +568,23 @@ waittills(a, b, c, d, e)
 	self waittill(a);
 }
 
+// For what a player leaves in the world: it goes with them.
+deleteOnDisconnect(player)
+{
+	self endon("death");
+
+	player waittill("disconnect");
+	if (isDefined(self))
+		self delete();
+}
+
 waitTillNotMoving()
 {
 	prevorigin = self.origin;
 	while (isDefined(self))
 	{
 		wait .15;
-		if (self.origin == prevorigin)
+		if (!isDefined(self) || self.origin == prevorigin)
 			break;
 		prevorigin = self.origin;
 	}
