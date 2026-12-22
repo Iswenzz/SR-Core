@@ -19,17 +19,18 @@ hud()
 	self clear();
 	self hudVelocity();
 	self vars();
+	self.velocityRun = self.run;
 
 	while (true)
 	{
 		self.player = IfUndef(self getSpectatorClient(), self);
 
-		if (self.player isNewRun(self.run))
+		if (self.player isNewRun(self.velocityRun))
 			self vars();
 
 		self.vels = self.player.vels;
 		self.groundTimes = self.player.groundTimes;
-		self.run = self.player.run;
+		self.velocityRun = self.player.run;
 		self.velocityDist = self.player getPlayerVelocity();
         self.onGround = self.player isOnGround();
 

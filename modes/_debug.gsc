@@ -83,6 +83,7 @@ debugSounds()
 		{
 			self setClientDvar("snd_drawinfo", groups + 1);
 			setAction(0, fmt("^>%s: ^7[{+melee}]", labels[groups]));
+			prevGroups = groups;
 		}
 		wait 0.05;
 	}

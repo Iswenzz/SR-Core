@@ -19,15 +19,16 @@ hud()
 	self clear();
 	self hudFps();
 	self vars();
+	self.fpsRun = self.run;
 
 	while (true)
 	{
 		self.player = IfUndef(self getSpectatorClient(), self);
 
-		if (self.player isNewRun(self.run))
+		if (self.player isNewRun(self.fpsRun))
 			self vars();
 
-		self.run = self.player.run;
+		self.fpsRun = self.player.run;
         self.fps = self.player getPlayerFPS();
         self.isOnGround = self.player isOnGround();
         self.isBouncing = self.player isBouncing();
