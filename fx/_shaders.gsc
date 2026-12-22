@@ -26,6 +26,7 @@ main()
 	precacheModel("x_hexagon");
 }
 
+// Every value goes through a HUD colour, which the engine cuts to between 0 and 1 in steps of 1/255.
 blur(blurMode, blurAmount, blurSpeed)
 {
 	blurMode = IfUndef(blurMode, 0);
@@ -39,7 +40,7 @@ blur(blurMode, blurAmount, blurSpeed)
 
 translate(translateSpeedX, translateSpeedY, intensity)
 {
-	translateSpeedX = IfUndef(translateSpeedX, 6);
+	translateSpeedX = IfUndef(translateSpeedX, 1);
 	translateSpeedY = IfUndef(translateSpeedY, 0);
 	intensity = IfUndef(intensity, 0.05);
 
@@ -51,7 +52,7 @@ translate(translateSpeedX, translateSpeedY, intensity)
 vhs(letterBox, range, noiseIntensity, offsetIntensity)
 {
 	range = IfUndef(range, 0.1);
-	noiseIntensity = IfUndef(noiseIntensity, 0.00088);
+	noiseIntensity = IfUndef(noiseIntensity, 0);
 	offsetIntensity = IfUndef(offsetIntensity, 0.004);
 	letterBox = IfUndef(letterBox, 0.375); // I.E 0.375, 0.875
 

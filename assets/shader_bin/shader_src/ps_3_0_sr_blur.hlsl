@@ -52,7 +52,7 @@ float4 ps_main(PixelShaderInput input) : COLOR
 		color.rgb /= (blurSamples + 1);
 	}
 	// Rotation Blur
-	else if (blurMode < 1.0)
+	else
 	{
 		float is = 1.0 / blurSamples * (blurSpeed * 30);
 		for (int j = -blurSamples + 1; j < blurSamples; j++)

@@ -2,17 +2,9 @@
 
 float cubicSmoothstep(float edge0, float edge1, float x)
 {
-	if (x < edge0)
-		x = 0.0;
-	if (x >= edge1)
-		x = 1.0;
-
-	if (x <= 0.0 && x >= 1.0)
-	{
-		x = (x - edge0) / (edge1 - edge0);
-		x *= x * (3.0 - 2.0 * x);
-	}
-	return x;
+	// Equal edges are a hard step, not a division by zero.
+	x = saturate((x - edge0) / max(edge1 - edge0, 0.000001));
+	return x * x * (3.0 - 2.0 * x);
 }
 
 float2 mirrorUV(float2 uv)
