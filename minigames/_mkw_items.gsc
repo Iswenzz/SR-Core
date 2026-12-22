@@ -1648,8 +1648,6 @@ bulletEnd(carrier, shape)
 // on the ground is thrown and loses what they hold. In the air they are spared.
 pow()
 {
-	self endon("disconnect");
-
 	victims = [];
 	racers = level.minigames["mkw"].queue;
 	for (i = 0; i < racers.size; i++)
@@ -1657,9 +1655,11 @@ pow()
 		if (racers[i] != self && isAlive(racers[i]) && isDefined(racers[i].mkImmune) && racers[i] leads(self))
 			victims[victims.size] = racers[i];
 	}
+	// The beats go on without the thrower: the last one takes the picture off everyone's screen.
 	for (beat = 1; beat <= 3; beat++)
 	{
-		self playLocalSound("mkw_pow_" + beat);
+		if (isDefined(self))
+			self playLocalSound("mkw_pow_" + beat);
 		for (i = 0; i < victims.size; i++)
 		{
 			if (isDefined(victims[i]))

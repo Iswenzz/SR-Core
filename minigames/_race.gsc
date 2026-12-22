@@ -13,12 +13,7 @@ main()
 	level.raceSpawn = (0, 0, 0);
 	level.racePlayersFinished = [];
 	level.raceScoreboard = [];
-	level.racePoints = [];
 	level.raceStarted = false;
-
-	array = getEntArray("endmap_trig", "targetname");
-	if (array.size)
-		level.raceEndTrig = array[0];
 
 	event("map", ::race);
 	event("spawn", ::onSpawn);
@@ -69,6 +64,7 @@ onSpawn()
 load()
 {
 	level.raceSpawn = level.spawn["player"];
+	level.racePoints = [];
 
 	if (!FILE_Exists(level.files["race"]))
 		return;
@@ -105,6 +101,7 @@ join()
 
 leave()
 {
+	playing = self isPlaying();
 	self sr\core\_minigames::removeFromQueue("race");
 	self cleanRaceHud();
 	self unlink();
@@ -113,6 +110,7 @@ leave()
 
 	self pm("You left the race!");
 	self suicide();
+	self sr\core\_minigames::spawnAfterLeave(playing);
 }
 
 countdown()
@@ -254,6 +252,14 @@ canStart()
 {
 	if (level.minigames["race"].queue.size < 2)
 		return false;
+
+	// Many maps make their end trigger in script, after this mod has started.
+	if (!isDefined(level.raceEndTrig))
+	{
+		array = getEntArray("endmap_trig", "targetname");
+		if (array.size)
+			level.raceEndTrig = array[0];
+	}
 	if (!isDefined(level.raceEndTrig))
 	{
 		iPrintLn("^1RACE ERROR: Race end trig not found.");

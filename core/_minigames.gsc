@@ -73,6 +73,14 @@ removeFromQueue(minigame)
 	self minigameSpawn(undefined);
 }
 
+// Puts back in the game a player who was not in it, unless an event or the end of the map forbids it.
+spawnAfterLeave(playing)
+{
+	if (playing || !level.allowSpawn || game["state"] == "end" || game["state"] == "round ended")
+		return;
+	self eventSpawn(true);
+}
+
 removeFromAllQueue()
 {
 	minigames = getArrayKeys(level.minigames);

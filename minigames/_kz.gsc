@@ -67,6 +67,8 @@ onSpawn()
 
 load()
 {
+	level.kzPoints = [];
+
 	if (!FILE_Exists(level.files["kz"]))
 		return;
 
@@ -101,6 +103,7 @@ join()
 
 leave()
 {
+	playing = self isPlaying();
 	level.kzPlayersInRoom = Remove(level.kzPlayersInRoom, self);
 	self sr\core\_minigames::removeFromQueue("kz");
 	self setClientDvar("cg_drawFriendlyNames", 1);
@@ -111,6 +114,7 @@ leave()
 
 	self pm("You left the killzone!");
 	self suicide();
+	self sr\core\_minigames::spawnAfterLeave(playing);
 }
 
 onPlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, timeOffset)

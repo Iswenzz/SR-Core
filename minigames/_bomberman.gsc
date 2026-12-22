@@ -70,6 +70,7 @@ join()
 
 leave()
 {
+	playing = self isPlaying();
 	level.bombermanPlayersInRoom = Remove(level.bombermanPlayersInRoom, self);
 	self sr\core\_minigames::removeFromQueue("bomberman");
 
@@ -86,6 +87,7 @@ leave()
 
 	self pm("You left bomberman!");
 	self suicide();
+	self sr\core\_minigames::spawnAfterLeave(playing);
 }
 
 sendPlayers()
