@@ -23,9 +23,16 @@ it(callback, name, beforeCallback, afterCallback)
 
 	// Before
 	sysPrint("^2(          )^0 %s ^7", name);
+	level.gscunit.skip = false;
 	if (isDefined(beforeCallback) && ![[beforeCallback]]())
 	{
-		sysPrintLn(" (ERROR beforeCallback)");
+		if (level.gscunit.skip)
+			sysPrintLn(" (SKIPPED)");
+		else
+		{
+			sysPrintLn(" (ERROR beforeCallback)");
+			level.gscunit.count_fail++;
+		}
 		return;
 	}
 	sysPrintLn();
@@ -92,6 +99,13 @@ summarize(exit)
 	level.gscunit.fail = false;
 	level.gscunit.count_pass = 0;
 	level.gscunit.count_fail = 0;
+}
+
+// For a before callback of tests this machine cannot run: neither passed nor failed.
+SKIP()
+{
+	level.gscunit.skip = true;
+	return false;
 }
 
 FAIL()
