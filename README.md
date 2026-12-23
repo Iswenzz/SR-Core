@@ -52,7 +52,8 @@ Every map and mode keeps a recording of its current world record, watchable dire
 ## Inventory
 * Items — 72 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
 * Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
-* Shop — Buy the item you want directly with coins
+* Shop — Open the cases with coins
+* Unlock keys — Unlock the item of your choice
 * Coins — Earned by playing, gaining XP and setting world records
 * Equip — Everything a player equips is visible to the whole server
 
