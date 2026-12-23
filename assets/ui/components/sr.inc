@@ -45,7 +45,7 @@
 #endif
 
 #ifndef SR_WINDOW_BACKCOLOR
-#define SR_WINDOW_BACKCOLOR	0 0 0 0.3
+#define SR_WINDOW_BACKCOLOR	0 0 0 0.75
 #endif
 
 #ifndef SR_KEY_SIZE_X
@@ -70,6 +70,15 @@
 
 #ifndef SR_KV_BACKCOLOR
 #define SR_KV_BACKCOLOR		0 0 0 0.4
+#endif
+
+#ifndef SR_VALUE_BACKCOLOR
+#define SR_VALUE_BACKCOLOR	SR_KV_BACKCOLOR
+#endif
+
+// Between a key and its value
+#ifndef SR_KV_GAP
+#define SR_KV_GAP			2
 #endif
 
 #ifndef SR_TEXTALIGN_VALUE
@@ -231,10 +240,10 @@
 	{ \
 		name			"textValue" \
 		style			1 \
-		backcolor		SR_KV_BACKCOLOR \
+		backcolor		SR_VALUE_BACKCOLOR \
 		visible			visArg \
 		type			ITEM_TYPE_BUTTON \
-		rect			(LAYOUT_X(itemIndex) + SR_KEY_SIZE_X + 2) LAYOUT_Y(itemIndex) SR_VALUE_SIZE_X LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
+		rect			(LAYOUT_X(itemIndex) + SR_KEY_SIZE_X + SR_KV_GAP) LAYOUT_Y(itemIndex) SR_VALUE_SIZE_X LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 		exp				text(valueArg); \
 		textfont		LAYOUT_TEXTFONT \
 		textscale		LAYOUT_TEXTSIZE \

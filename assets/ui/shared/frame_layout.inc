@@ -114,12 +114,5 @@
 #undef LAYOUT_SLIDER_X
 #define LAYOUT_SLIDER_X			(BUTTON_SIZE_X - 100)
 
-// Also added to the page's x, so the Apply button stays near the window's right edge.
-#undef 	BUTTON_APPLY_X
-#define BUTTON_APPLY_X 			90
-
-#undef 	BUTTON_APPLY_Y
-#define BUTTON_APPLY_Y 			-150
-
 #undef LAYOUT_SEPATATOR_1
 #define LAYOUT_SEPATATOR_1      0

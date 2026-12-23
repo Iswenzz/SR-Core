@@ -217,6 +217,16 @@
 #define BACKGROUND_COLOR			0 0 0 0.3
 #endif
 
+// Where the second of the two layers BACKGROUND draws under a row starts: after the caption, it marks the value.
+#ifndef LAYOUT_VALUE_X
+#define LAYOUT_VALUE_X				0
+#endif
+
+// Where the text of an edit field starts in its row
+#ifndef LAYOUT_EDIT_X
+#define LAYOUT_EDIT_X				(LAYOUT_SIZE_X+8)
+#endif
+
 // Each of the two layers BACKGROUND draws under a row.
 #ifndef LAYOUT_ROW_COLOR
 #define LAYOUT_ROW_COLOR			0 0 0 0.1
@@ -276,7 +286,7 @@
 		itemDef \
 		{ \
 			style			WINDOW_STYLE_FILLED \
-			rect			LAYOUT_ORIGIN(itemIndex) (BUTTON_SIZE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
+			rect			(LAYOUT_X(itemIndex) + LAYOUT_VALUE_X) LAYOUT_Y(itemIndex) (BUTTON_SIZE_X - LAYOUT_VALUE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 			forecolor		1 1 1 0 \
 			backColor       LAYOUT_ROW_COLOR \
 			visible			visArg \
@@ -807,7 +817,7 @@
 			dvar			dvarArg \
 			rect			LAYOUT_ORIGIN(itemIndex) (BUTTON_SIZE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 			textalign		ITEM_ALIGN_MIDDLE_LEFT \
-			textalignx		(LAYOUT_SIZE_X+8) /*(-(LAYOUT_TEXT_OFFSET_X))*/ \
+			textalignx		LAYOUT_EDIT_X \
 			textscale		LAYOUT_TEXTSIZE \
 			textstyle		ITEM_TEXTSTYLE_NORMAL \
 			style			WINDOW_STYLE_FILLED \
@@ -828,7 +838,7 @@
 			dvar			dvarArg \
 			rect			LAYOUT_ORIGIN(itemIndex) (BUTTON_SIZE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 			textalign		ITEM_ALIGN_MIDDLE_LEFT \
-			textalignx		(LAYOUT_SIZE_X+8) /*(-(LAYOUT_TEXT_OFFSET_X))*/ \
+			textalignx		LAYOUT_EDIT_X \
 			textscale		LAYOUT_TEXTSIZE \
 			textstyle		ITEM_TEXTSTYLE_NORMAL \
 			style			WINDOW_STYLE_FILLED \
@@ -935,7 +945,7 @@
 			dvar			dvarArg \
 			rect			LAYOUT_ORIGIN(itemIndex) (BUTTON_SIZE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 			textalign		ITEM_ALIGN_MIDDLE_LEFT \
-			textalignx		(LAYOUT_SIZE_X+8) /*(-(LAYOUT_TEXT_OFFSET_X))*/ \
+			textalignx		LAYOUT_EDIT_X \
 			textscale		LAYOUT_TEXTSIZE \
 			textstyle		ITEM_TEXTSTYLE_NORMAL \
 			style			WINDOW_STYLE_FILLED \
@@ -962,7 +972,7 @@
 			dvar			dvarArg \
 			rect			LAYOUT_ORIGIN(itemIndex) (BUTTON_SIZE_X) LAYOUT_SIZE_Y LAYOUT_HORIZONTAL_ALIGN LAYOUT_VERTICAL_ALIGN \
 			textalign		ITEM_ALIGN_MIDDLE_LEFT \
-			textalignx		(LAYOUT_SIZE_X+8) /*(-(LAYOUT_TEXT_OFFSET_X))*/ \
+			textalignx		LAYOUT_EDIT_X \
 			textscale		LAYOUT_TEXTSIZE \
 			textstyle		ITEM_TEXTSTYLE_NORMAL \
 			style			WINDOW_STYLE_FILLED \
@@ -1167,11 +1177,15 @@
 			decoration \
 		}
 
+#ifndef KEYBINDHELP_RECT
+#define KEYBINDHELP_RECT			-190 -8 350 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_BOTTOM
+#endif
+
 #define BUTTON_KEYBINDHELP \
 		itemDef \
 		{ \
 			name			keyBindStatus \
-			rect			-190 -8 350 20 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_BOTTOM \
+			rect			KEYBINDHELP_RECT \
 			ownerdraw		UI_KEYBINDSTATUS \
 			textstyle		ITEM_TEXTSTYLE_NORMAL \
 			style			WINDOW_STYLE_FILLED \

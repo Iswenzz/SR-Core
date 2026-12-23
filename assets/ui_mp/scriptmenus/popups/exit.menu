@@ -32,7 +32,7 @@
 			rect		0 0 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
 			origin		0 0
 			style		1
-			backcolor	0 0 0 0.55
+			backcolor	SR_WINDOW_BACKCOLOR
 			visible		1
 			decoration
 		}

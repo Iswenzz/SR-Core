@@ -140,7 +140,7 @@
 			close self;
 		}
 
-		VOTE_FILL(0, 0, 232, 410, 0 0 0 0.5)
+		VOTE_FILL(0, 0, 232, 410, SR_WINDOW_BACKCOLOR)
 
 		VOTE_TEXT(10, 2, 214, 18, "Vote", 0.3, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1)
 		VOTE_TEXT_IF(10, 20, 214, 16, dvarString("sr_vote_selected"), 0.24, ITEM_ALIGN_MIDDLE_LEFT, 0 1 1 1, dvarString("sr_vote_selected") != "")
