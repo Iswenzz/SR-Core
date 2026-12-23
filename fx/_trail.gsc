@@ -6,17 +6,24 @@ main()
 	event("spawn", ::onSpawn);
 }
 
+// Registered when first used: there are 99 effects in all, and some maps take half of them.
+play(item)
+{
+	effect = registerFx(item["effect"]);
+	if (isDefined(effect))
+		playFXOnTag(effect, self, "tag_origin");
+}
+
 onSpawn()
 {
 	self endon("spawned");
 	self endon("death");
 	self endon("disconnect");
 
-	fx = self sr\core\_assets::getCustomizeFx();
-
-	if (!self sr\sys\_admins::isVIP() || !isDefined(fx) || !fx["id"])
+	fx = self sr\core\_inventory::getEquipped("fx");
+	if (!isDefined(fx))
 		return;
 
 	wait 0.05;
-	playFXOnTag(level.gfx["viptrail" + fx["id"]], self, "tag_origin");
+	self play(fx);
 }

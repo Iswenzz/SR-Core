@@ -117,11 +117,6 @@ precacheFx()
 	level.gfx["cyan_fx"] = loadFx("speedrun/cyan_fx");
 	level.gfx["secrettrigcircle_fx"] = loadFx("speedrun/secrettrigcircle_fx");
 	level.gfx["wr_event"] = loadFx("speedrun/wr_fx");
-	level.gfx["viptrail1"] = loadFx("speedrun/vip_trail1");
-	level.gfx["viptrail2"] = loadFx("speedrun/vip_trail2");
-	level.gfx["viptrail3"] = loadFx("speedrun/vip_trail3");
-	level.gfx["viptrail4"] = loadFx("speedrun/vip_trail4");
-	level.gfx["viptrail5"] = loadFx("speedrun/vip_trail5");
 	level.gfx["startnstop"] = loadFx("speedrun/flare_startnstop");
 	level.gfx["jetpack"] = loadFx("smoke/jetpack");
 	level.gfx["meteor"] = loadFx("fire/tank_fire_engine");
