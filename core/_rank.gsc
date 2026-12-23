@@ -226,6 +226,7 @@ giveRankXP(type, value)
 	score = self maps\mp\gametypes\_persistence::statGet("SCORE");
 	self maps\mp\gametypes\_persistence::statSet("SCORE", score + value);
 	self thread updateRankScoreHUD(value);
+	self sr\core\_inventory::giveXpCoins(value);
 
 	self incRankXP(value);
 }
@@ -424,28 +425,6 @@ updateRankAnnounceHUD()
 	notifyData.notifyText = self.pers["rankstring"];
 
 	thread maps\mp\gametypes\_hud_message::notifyMessage(notifyData);
-	self thread notifyUnlockNewItems();
-}
-
-notifyUnlockNewItems()
-{
-	self endon("disconnect");
-
-	keys = getArrayKeys(level.assets);
-	for (i = 0; i < keys.size; i++)
-	{
-		assets = level.assets[keys[i]];
-
-		for (j = 0; j < assets.size; j++)
-		{
-			asset = assets[j];
-			if (!isArray(asset) || !isDefined(asset["name"]))
-				continue;
-
-			if (self.pers["rank"] == asset["rank"] && self.pers["prestige"] == asset["prestige"])
-				self sr\huds\_notifications::show(fmt("^5Unlocked ^7%s", asset["name"]));
-		}
-	}
 }
 
 processXpReward(sMeansOfDeath, attacker, victim)

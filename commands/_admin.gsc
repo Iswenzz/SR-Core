@@ -15,6 +15,7 @@ main()
 	cmd("event_stop",     "owner",        ::cmd_EventStop,       "Stop the current event");
 	cmd("event",          "owner",        ::cmd_Event,           "Start a server event");
 	cmd("getdvar",        "owner",        ::cmd_GetDvar,         "Get the value of a dvar");
+	cmd("givecoins",      "owner",        ::cmd_GiveCoins,       "Give coins to a player");
 	cmd("givexp",         "owner",        ::cmd_GiveXp,          "Give XP to a player");
 	cmd("gpt",            "adminplus",    ::cmd_GPT,             "Ask a question to the AI clanker");
 	cmd("help",           "player",       ::cmd_Help,            "Display available commands and usage");
@@ -191,6 +192,21 @@ cmd_GiveXp(args)
 		return pm("Could not find player");
 
 	player sr\core\_rank::giveRankXP("", xp);
+}
+
+cmd_GiveCoins(args)
+{
+	if (args.size < 2)
+		return self pm("Usage: !givecoins <playerName> <coins>");
+
+	player = getPlayerByName(args[0]);
+	coins = ToInt(args[1]);
+
+	self log();
+	if (!isDefined(player))
+		return pm("Could not find player");
+
+	player sr\core\_inventory::giveCoins(coins, "From an admin");
 }
 
 cmd_SetDvar(args)

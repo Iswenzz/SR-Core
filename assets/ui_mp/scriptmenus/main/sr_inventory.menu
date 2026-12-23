@@ -1,0 +1,290 @@
+#include "ui/components/base.inc"
+#include "ui_mp/scriptmenus/main/sr_items.inc"
+
+// Driven by sr/menus/_inventory.gsc. sr_inv_view: load until the server answers, wall, then the previews model, picture
+// and spray, with the skins or the items next to it in a list. sr_inv_list is the shape of its tiles: wide, tall, square,
+// or empty. sr_inv_equipped is the slot of the equipped item, sr_inv_shown the one in the preview, or -1.
+#define INV_WALL                dvarTest "sr_inv_view" showDvar { "load" ; "wall" }
+#define INV_PREVIEW             dvarTest "sr_inv_view" showDvar { "model" ; "picture" ; "spray" }
+#define INV_VIEW(view)			dvarTest "sr_inv_view" showDvar { view }
+#define INV_LIST(list)			dvarTest "sr_inv_list" showDvar { list }
+#define INV_BUTTON(name)		dvarTest "sr_inv_button" showDvar { name }
+// A tile of the list: the name is under the preview
+#define INV_PICK(plist, pslot, plit, presponse, px, py, pw, ph) \
+	itemDef \
+	{ \
+		type			ITEM_TYPE_BUTTON \
+		rect			px py pw ph ITEMS_ALIGN \
+		style			WINDOW_STYLE_SHADER \
+		background		"inv_rarity0" \
+		exp				material(dvarString(pslot + "_r")) \
+		forecolor		1 1 1 1 \
+		exp				forecolor A(min(1, max(0.6, plit))) \
+		INV_LIST(plist) \
+		visible			when(dvarString(pslot) != "") \
+		ITEMS_TILE_HOVER(px, py, pw, ph) \
+		action \
+		{ \
+			play "mouse_click"; \
+			setLocalVarInt ui_inv_sure 0; \
+			scriptMenuResponse presponse; \
+		} \
+	}
+// Around the slot pdvar of a grid that starts at px py, pstepx and pstepy from one tile to the next
+#define INV_MARK(pgate, pdvar, pcolor, pcolumns, px, py, pstepx, pstepy, pw, ph) \
+	itemDef \
+	{ \
+		rect			0 0 pw ph ITEMS_ALIGN \
+		exp				rect X(px + (dvarInt(pdvar) % pcolumns) * pstepx) \
+		exp				rect Y(py + int(dvarInt(pdvar) / pcolumns) * pstepy) \
+		style			WINDOW_STYLE_EMPTY \
+		border			1 \
+		bordersize		1 \
+		bordercolor		pcolor \
+		pgate \
+		visible			when(dvarInt(pdvar) >= 0) \
+		decoration \
+	}
+
+{
+	menuDef
+	{
+		name			"sr_inventory"
+		rect			0 0 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
+		focusColor		1 1 1 1
+
+		onOpen
+		{
+			setdvar sr_inv_view "load";
+			setdvar sr_inv_list "";
+			setdvar sr_inv_button "";
+			setLocalVarInt ui_rail_hover 0;
+			setLocalVarInt ui_items_w 0;
+			setLocalVarInt ui_inv_sure 0;
+			// One response with the type in it: the server script only gets the first response of a frame
+			scriptMenuRespondOnDvarIntValue sr_inv_start 0 "open";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 1 "open:weapon";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 2 "open:character";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 3 "open:glove";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 4 "open:fx";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 5 "open:spray";
+			scriptMenuRespondOnDvarIntValue sr_inv_start 6 "open:knife";
+			setdvar sr_inv_start 0;
+		}
+
+		onClose
+		{
+			scriptMenuResponse "close";
+		}
+
+		onEsc
+		{
+			close self;
+		}
+
+		ITEMS_FILL(INV_WALL, 0, 35, SR_WINDOW_W, SR_WINDOW_H, SR_WINDOW_BACKCOLOR, 1)
+		ITEMS_FILL(INV_WALL, 0, 35, 640, 36, 0 0 0 0.5, 1)
+		ITEMS_FILL(INV_WALL, 0, 71, 640, 2, ITEMS_PURPLE, 1)
+		ITEMS_TEXT(INV_WALL, 12, 35, 80, 36, exp text("Inventory"), 0.42, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_TAB(INV_WALL, 1, 85, 35, 27, 36, exp text("All"), dvarString("sr_inv_filter") == "all", scriptMenuResponse "filter:all";)
+		ITEMS_TAB(INV_WALL, 2, 112, 35, 55, 36, exp text("Weapons"), dvarString("sr_inv_filter") == "weapon", scriptMenuResponse "filter:weapon";)
+		ITEMS_TAB(INV_WALL, 3, 167, 35, 61, 36, exp text("Characters"), dvarString("sr_inv_filter") == "character", scriptMenuResponse "filter:character";)
+		ITEMS_TAB(INV_WALL, 30, 228, 35, 42, 36, exp text("Knives"), dvarString("sr_inv_filter") == "knife", scriptMenuResponse "filter:knife";)
+		ITEMS_TAB(INV_WALL, 4, 270, 35, 44, 36, exp text("Gloves"), dvarString("sr_inv_filter") == "glove", scriptMenuResponse "filter:glove";)
+		ITEMS_TAB(INV_WALL, 5, 314, 35, 45, 36, exp text("Effects"), dvarString("sr_inv_filter") == "fx", scriptMenuResponse "filter:fx";)
+		ITEMS_TAB(INV_WALL, 6, 359, 35, 46, 36, exp text("Sprays"), dvarString("sr_inv_filter") == "spray", scriptMenuResponse "filter:spray";)
+		ITEMS_BUTTON(INV_WALL, 7, 546, 43, 24, 20, exp text("<"), 0.28, ITEMS_PLATE, scriptMenuResponse "page:prev";, dvarString("sr_inv_page") != "")
+		ITEMS_TEXT(INV_WALL, 570, 43, 36, 20, dvar "sr_inv_page", 0.25, ITEM_ALIGN_MIDDLE_CENTER, ITEMS_MUTED, 1)
+		ITEMS_BUTTON(INV_WALL, 8, 606, 43, 24, 20, exp text(">"), 0.28, ITEMS_PLATE, scriptMenuResponse "page:next";, dvarString("sr_inv_page") != "")
+
+		ITEMS_TILE(INV_WALL, "sr_slot_0", dvarInt("sr_slot_0_o"), scriptMenuResponse "item:0";, 8, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_0_w", dvarInt("sr_slot_0_o"), 11, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_0_t", "sr_slot_0_s", dvarInt("sr_slot_0_o"), 24.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_1", dvarInt("sr_slot_1_o"), scriptMenuResponse "item:1";, 98, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_1_w", dvarInt("sr_slot_1_o"), 101, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_1_t", "sr_slot_1_s", dvarInt("sr_slot_1_o"), 114.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_2", dvarInt("sr_slot_2_o"), scriptMenuResponse "item:2";, 188, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_2_w", dvarInt("sr_slot_2_o"), 191, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_2_t", "sr_slot_2_s", dvarInt("sr_slot_2_o"), 204.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_3", dvarInt("sr_slot_3_o"), scriptMenuResponse "item:3";, 278, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_3_w", dvarInt("sr_slot_3_o"), 281, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_3_t", "sr_slot_3_s", dvarInt("sr_slot_3_o"), 294.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_4", dvarInt("sr_slot_4_o"), scriptMenuResponse "item:4";, 368, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_4_w", dvarInt("sr_slot_4_o"), 371, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_4_t", "sr_slot_4_s", dvarInt("sr_slot_4_o"), 384.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_5", dvarInt("sr_slot_5_o"), scriptMenuResponse "item:5";, 458, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_5_w", dvarInt("sr_slot_5_o"), 461, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_5_t", "sr_slot_5_s", dvarInt("sr_slot_5_o"), 474.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_6", dvarInt("sr_slot_6_o"), scriptMenuResponse "item:6";, 548, 80, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_6_w", dvarInt("sr_slot_6_o"), 551, 105.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_6_t", "sr_slot_6_s", dvarInt("sr_slot_6_o"), 564.17, 73.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_7", dvarInt("sr_slot_7_o"), scriptMenuResponse "item:7";, 8, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_7_w", dvarInt("sr_slot_7_o"), 11, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_7_t", "sr_slot_7_s", dvarInt("sr_slot_7_o"), 24.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_8", dvarInt("sr_slot_8_o"), scriptMenuResponse "item:8";, 98, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_8_w", dvarInt("sr_slot_8_o"), 101, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_8_t", "sr_slot_8_s", dvarInt("sr_slot_8_o"), 114.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_9", dvarInt("sr_slot_9_o"), scriptMenuResponse "item:9";, 188, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_9_w", dvarInt("sr_slot_9_o"), 191, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_9_t", "sr_slot_9_s", dvarInt("sr_slot_9_o"), 204.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_10", dvarInt("sr_slot_10_o"), scriptMenuResponse "item:10";, 278, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_10_w", dvarInt("sr_slot_10_o"), 281, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_10_t", "sr_slot_10_s", dvarInt("sr_slot_10_o"), 294.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_11", dvarInt("sr_slot_11_o"), scriptMenuResponse "item:11";, 368, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_11_w", dvarInt("sr_slot_11_o"), 371, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_11_t", "sr_slot_11_s", dvarInt("sr_slot_11_o"), 384.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_12", dvarInt("sr_slot_12_o"), scriptMenuResponse "item:12";, 458, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_12_w", dvarInt("sr_slot_12_o"), 461, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_12_t", "sr_slot_12_s", dvarInt("sr_slot_12_o"), 474.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_13", dvarInt("sr_slot_13_o"), scriptMenuResponse "item:13";, 548, 189, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_13_w", dvarInt("sr_slot_13_o"), 551, 214.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_13_t", "sr_slot_13_s", dvarInt("sr_slot_13_o"), 564.17, 182.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_14", dvarInt("sr_slot_14_o"), scriptMenuResponse "item:14";, 8, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_14_w", dvarInt("sr_slot_14_o"), 11, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_14_t", "sr_slot_14_s", dvarInt("sr_slot_14_o"), 24.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_15", dvarInt("sr_slot_15_o"), scriptMenuResponse "item:15";, 98, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_15_w", dvarInt("sr_slot_15_o"), 101, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_15_t", "sr_slot_15_s", dvarInt("sr_slot_15_o"), 114.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_16", dvarInt("sr_slot_16_o"), scriptMenuResponse "item:16";, 188, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_16_w", dvarInt("sr_slot_16_o"), 191, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_16_t", "sr_slot_16_s", dvarInt("sr_slot_16_o"), 204.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_17", dvarInt("sr_slot_17_o"), scriptMenuResponse "item:17";, 278, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_17_w", dvarInt("sr_slot_17_o"), 281, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_17_t", "sr_slot_17_s", dvarInt("sr_slot_17_o"), 294.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_18", dvarInt("sr_slot_18_o"), scriptMenuResponse "item:18";, 368, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_18_w", dvarInt("sr_slot_18_o"), 371, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_18_t", "sr_slot_18_s", dvarInt("sr_slot_18_o"), 384.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_19", dvarInt("sr_slot_19_o"), scriptMenuResponse "item:19";, 458, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_19_w", dvarInt("sr_slot_19_o"), 461, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_19_t", "sr_slot_19_s", dvarInt("sr_slot_19_o"), 474.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+		ITEMS_TILE(INV_WALL, "sr_slot_20", dvarInt("sr_slot_20_o"), scriptMenuResponse "item:20";, 548, 298, 84, 105)
+		ITEMS_TILE_PICTURE(INV_WALL, "sr_slot_20_w", dvarInt("sr_slot_20_o"), 551, 323.5, 78, 39)
+		ITEMS_TILE_TALL(INV_WALL, "sr_slot_20_t", "sr_slot_20_s", dvarInt("sr_slot_20_o"), 564.17, 291.34, 51.66, 103.32, 13.17, 12.66, 26.34, 25.32)
+
+		ITEMS_FILL(INV_WALL, 8, 182.6, 84, 2.4, ITEMS_GOLD, when(dvarString("sr_slot_0_w") == "inv_unlock_key"))
+		INV_MARK(INV_WALL, "sr_inv_equipped", ITEMS_PURPLE, 7, 8, 80, 90, 109, 84, 105)
+		ITEMS_FRAME(INV_WALL)
+
+		ITEMS_FILL(INV_WALL, 0, 409, 640, 36, 0 0 0 0.5, 1)
+		ITEMS_FILL(INV_WALL, 0, 409, 640, 1, 1 1 1 0.1, 1)
+		ITEMS_BUTTON(INV_WALL, 9, 486, 415, 70, 24, exp text("Shop"), 0.28, ITEMS_PLATE, open sr_shop; close sr_inventory;, 1)
+		ITEMS_BUTTON(INV_WALL, 10, 562, 415, 70, 24, exp text("Close"), 0.28, ITEMS_PLATE, close self;, 1)
+		ITEMS_TEXT(INV_WALL, 12, 409, 118, 36, dvar "sr_inv_count", 0.27, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_MUTED, when(dvarString("sr_inv_linked") != "0"))
+		ITEMS_TEXT(INV_WALL, 12, 409, 300, 36, exp text("^1Link your account to unlock items: !link"), 0.27, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, when(dvarString("sr_inv_linked") == "0"))
+
+		// The preview covers the whole screen: a panel on its left edge, the item in the rest
+#undef ITEMS_ALIGN
+#define ITEMS_ALIGN				SR_ALIGN_TOP_CENTER
+		ITEMS_PICTURE(INV_VIEW("picture"), "sr_inv_picture", -21, 166, 294, 147)
+		ITEMS_PICTURE(INV_VIEW("spray"), "sr_inv_picture", -19, 95, 290, 290)
+#undef ITEMS_ALIGN
+#define ITEMS_ALIGN				SR_ALIGN_TOP_LEFT
+		ITEMS_FILL(INV_PREVIEW, 0, 0, 252, 480, SR_WINDOW_BACKCOLOR, 1)
+		ITEMS_FILL(INV_PREVIEW, 8, 8, 236, 32, 0 0 0 0.5, 1)
+		ITEMS_TEXT(INV_PREVIEW, 18, 8, 150, 32, dvar "sr_inv_title", 0.38, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_BUTTON(INV_PREVIEW, 11, 172, 13, 22, 22, exp text("<"), 0.28, ITEMS_PLATE, scriptMenuResponse "list:prev";, dvarString("sr_inv_page") != "")
+		ITEMS_TEXT(INV_PREVIEW, 194, 8, 26, 32, dvar "sr_inv_page", 0.24, ITEM_ALIGN_MIDDLE_CENTER, ITEMS_MUTED, 1)
+		ITEMS_BUTTON(INV_PREVIEW, 12, 220, 13, 22, 22, exp text(">"), 0.28, ITEMS_PLATE, scriptMenuResponse "list:next";, dvarString("sr_inv_page") != "")
+
+		INV_PICK("tall", "sr_slot_0", dvarInt("sr_slot_0_o"), "pick:0", 8, 46, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_0_t", dvarInt("sr_slot_0_o"), 8, 43, 56, 112)
+		INV_PICK("tall", "sr_slot_1", dvarInt("sr_slot_1_o"), "pick:1", 68, 46, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_1_t", dvarInt("sr_slot_1_o"), 68, 43, 56, 112)
+		INV_PICK("tall", "sr_slot_2", dvarInt("sr_slot_2_o"), "pick:2", 128, 46, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_2_t", dvarInt("sr_slot_2_o"), 128, 43, 56, 112)
+		INV_PICK("tall", "sr_slot_3", dvarInt("sr_slot_3_o"), "pick:3", 188, 46, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_3_t", dvarInt("sr_slot_3_o"), 188, 43, 56, 112)
+		INV_PICK("tall", "sr_slot_4", dvarInt("sr_slot_4_o"), "pick:4", 8, 158, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_4_t", dvarInt("sr_slot_4_o"), 8, 155, 56, 112)
+		INV_PICK("tall", "sr_slot_5", dvarInt("sr_slot_5_o"), "pick:5", 68, 158, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_5_t", dvarInt("sr_slot_5_o"), 68, 155, 56, 112)
+		INV_PICK("tall", "sr_slot_6", dvarInt("sr_slot_6_o"), "pick:6", 128, 158, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_6_t", dvarInt("sr_slot_6_o"), 128, 155, 56, 112)
+		INV_PICK("tall", "sr_slot_7", dvarInt("sr_slot_7_o"), "pick:7", 188, 158, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_7_t", dvarInt("sr_slot_7_o"), 188, 155, 56, 112)
+		INV_PICK("tall", "sr_slot_8", dvarInt("sr_slot_8_o"), "pick:8", 8, 270, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_8_t", dvarInt("sr_slot_8_o"), 8, 267, 56, 112)
+		INV_PICK("tall", "sr_slot_9", dvarInt("sr_slot_9_o"), "pick:9", 68, 270, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_9_t", dvarInt("sr_slot_9_o"), 68, 267, 56, 112)
+		INV_PICK("tall", "sr_slot_10", dvarInt("sr_slot_10_o"), "pick:10", 128, 270, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_10_t", dvarInt("sr_slot_10_o"), 128, 267, 56, 112)
+		INV_PICK("tall", "sr_slot_11", dvarInt("sr_slot_11_o"), "pick:11", 188, 270, 56, 108)
+		ITEMS_TILE_PICTURE(INV_LIST("tall"), "sr_slot_11_t", dvarInt("sr_slot_11_o"), 188, 267, 56, 112)
+		INV_MARK(INV_LIST("tall"), "sr_inv_equipped", ITEMS_PURPLE, 4, 8, 46, 60, 112, 56, 108)
+		INV_MARK(INV_LIST("tall"), "sr_inv_shown", 1 1 1 1, 4, 8, 46, 60, 112, 56, 108)
+		INV_PICK("square", "sr_slot_0", dvarInt("sr_slot_0_o"), "pick:0", 8, 46, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_0_t", dvarInt("sr_slot_0_o"), 10, 49, 72, 72)
+		INV_PICK("square", "sr_slot_1", dvarInt("sr_slot_1_o"), "pick:1", 88, 46, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_1_t", dvarInt("sr_slot_1_o"), 90, 49, 72, 72)
+		INV_PICK("square", "sr_slot_2", dvarInt("sr_slot_2_o"), "pick:2", 168, 46, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_2_t", dvarInt("sr_slot_2_o"), 170, 49, 72, 72)
+		INV_PICK("square", "sr_slot_3", dvarInt("sr_slot_3_o"), "pick:3", 8, 130, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_3_t", dvarInt("sr_slot_3_o"), 10, 133, 72, 72)
+		INV_PICK("square", "sr_slot_4", dvarInt("sr_slot_4_o"), "pick:4", 88, 130, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_4_t", dvarInt("sr_slot_4_o"), 90, 133, 72, 72)
+		INV_PICK("square", "sr_slot_5", dvarInt("sr_slot_5_o"), "pick:5", 168, 130, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_5_t", dvarInt("sr_slot_5_o"), 170, 133, 72, 72)
+		INV_PICK("square", "sr_slot_6", dvarInt("sr_slot_6_o"), "pick:6", 8, 214, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_6_t", dvarInt("sr_slot_6_o"), 10, 217, 72, 72)
+		INV_PICK("square", "sr_slot_7", dvarInt("sr_slot_7_o"), "pick:7", 88, 214, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_7_t", dvarInt("sr_slot_7_o"), 90, 217, 72, 72)
+		INV_PICK("square", "sr_slot_8", dvarInt("sr_slot_8_o"), "pick:8", 168, 214, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_8_t", dvarInt("sr_slot_8_o"), 170, 217, 72, 72)
+		INV_PICK("square", "sr_slot_9", dvarInt("sr_slot_9_o"), "pick:9", 8, 298, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_9_t", dvarInt("sr_slot_9_o"), 10, 301, 72, 72)
+		INV_PICK("square", "sr_slot_10", dvarInt("sr_slot_10_o"), "pick:10", 88, 298, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_10_t", dvarInt("sr_slot_10_o"), 90, 301, 72, 72)
+		INV_PICK("square", "sr_slot_11", dvarInt("sr_slot_11_o"), "pick:11", 168, 298, 76, 80)
+		ITEMS_TILE_PICTURE(INV_LIST("square"), "sr_slot_11_t", dvarInt("sr_slot_11_o"), 170, 301, 72, 72)
+		INV_MARK(INV_LIST("square"), "sr_inv_equipped", ITEMS_PURPLE, 3, 8, 46, 80, 84, 76, 80)
+		INV_MARK(INV_LIST("square"), "sr_inv_shown", 1 1 1 1, 3, 8, 46, 80, 84, 76, 80)
+		INV_PICK("wide", "sr_slot_0", dvarInt("sr_slot_0_o"), "pick:0", 8, 46, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_0_w", dvarInt("sr_slot_0_o"), 20, 48, 92, 46)
+		INV_PICK("wide", "sr_slot_1", dvarInt("sr_slot_1_o"), "pick:1", 128, 46, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_1_w", dvarInt("sr_slot_1_o"), 140, 48, 92, 46)
+		INV_PICK("wide", "sr_slot_2", dvarInt("sr_slot_2_o"), "pick:2", 8, 102, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_2_w", dvarInt("sr_slot_2_o"), 20, 104, 92, 46)
+		INV_PICK("wide", "sr_slot_3", dvarInt("sr_slot_3_o"), "pick:3", 128, 102, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_3_w", dvarInt("sr_slot_3_o"), 140, 104, 92, 46)
+		INV_PICK("wide", "sr_slot_4", dvarInt("sr_slot_4_o"), "pick:4", 8, 158, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_4_w", dvarInt("sr_slot_4_o"), 20, 160, 92, 46)
+		INV_PICK("wide", "sr_slot_5", dvarInt("sr_slot_5_o"), "pick:5", 128, 158, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_5_w", dvarInt("sr_slot_5_o"), 140, 160, 92, 46)
+		INV_PICK("wide", "sr_slot_6", dvarInt("sr_slot_6_o"), "pick:6", 8, 214, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_6_w", dvarInt("sr_slot_6_o"), 20, 216, 92, 46)
+		INV_PICK("wide", "sr_slot_7", dvarInt("sr_slot_7_o"), "pick:7", 128, 214, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_7_w", dvarInt("sr_slot_7_o"), 140, 216, 92, 46)
+		INV_PICK("wide", "sr_slot_8", dvarInt("sr_slot_8_o"), "pick:8", 8, 270, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_8_w", dvarInt("sr_slot_8_o"), 20, 272, 92, 46)
+		INV_PICK("wide", "sr_slot_9", dvarInt("sr_slot_9_o"), "pick:9", 128, 270, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_9_w", dvarInt("sr_slot_9_o"), 140, 272, 92, 46)
+		INV_PICK("wide", "sr_slot_10", dvarInt("sr_slot_10_o"), "pick:10", 8, 326, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_10_w", dvarInt("sr_slot_10_o"), 20, 328, 92, 46)
+		INV_PICK("wide", "sr_slot_11", dvarInt("sr_slot_11_o"), "pick:11", 128, 326, 116, 52)
+		ITEMS_TILE_PICTURE(INV_LIST("wide"), "sr_slot_11_w", dvarInt("sr_slot_11_o"), 140, 328, 92, 46)
+		INV_MARK(INV_LIST("wide"), "sr_inv_equipped", ITEMS_PURPLE, 2, 8, 46, 120, 56, 116, 52)
+		INV_MARK(INV_LIST("wide"), "sr_inv_shown", 1 1 1 1, 2, 8, 46, 120, 56, 116, 52)
+		ITEMS_FRAME(INV_PREVIEW)
+
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 236, 44, 0 0 0 0.45, 1)
+		ITEMS_TEXT(INV_PREVIEW, 18, 386, 222, 22, dvar "sr_inv_name", 0.38, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, dvar "sr_inv_info", 0.25, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, when(dvarString("sr_inv_info") != "Common" && dvarString("sr_inv_info") != "Rare" && dvarString("sr_inv_info") != "Epic" && dvarString("sr_inv_info") != "Legendary" && dvarString("sr_inv_info") != "Mythic"))
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 2, 44, 0.44 0.53 1 1, when(dvarString("sr_inv_info") == "Common"))
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, exp text("Common"), 0.25, ITEM_ALIGN_MIDDLE_LEFT, 0.44 0.53 1 1, when(dvarString("sr_inv_info") == "Common"))
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 2, 44, 0.64 0.45 1 1, when(dvarString("sr_inv_info") == "Rare"))
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, exp text("Rare"), 0.25, ITEM_ALIGN_MIDDLE_LEFT, 0.64 0.45 1 1, when(dvarString("sr_inv_info") == "Rare"))
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 2, 44, 0.83 0.17 0.9 1, when(dvarString("sr_inv_info") == "Epic"))
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, exp text("Epic"), 0.25, ITEM_ALIGN_MIDDLE_LEFT, 0.83 0.17 0.9 1, when(dvarString("sr_inv_info") == "Epic"))
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 2, 44, 0.92 0.29 0.29 1, when(dvarString("sr_inv_info") == "Legendary"))
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, exp text("Legendary"), 0.25, ITEM_ALIGN_MIDDLE_LEFT, 0.92 0.29 0.29 1, when(dvarString("sr_inv_info") == "Legendary"))
+		ITEMS_FILL(INV_PREVIEW, 8, 384, 2, 44, 1 0.84 0 1, when(dvarString("sr_inv_info") == "Mythic"))
+		ITEMS_TEXT(INV_PREVIEW, 18, 407, 222, 16, exp text("Mythic"), 0.25, ITEM_ALIGN_MIDDLE_LEFT, 1 0.84 0 1, when(dvarString("sr_inv_info") == "Mythic"))
+		ITEMS_BUTTON(INV_BUTTON("remove"), 13, 8, 434, 115, 38, exp text("Take off"), 0.3, ITEMS_PLATE, scriptMenuResponse "remove";, 1)
+		ITEMS_BUTTON(INV_BUTTON("equip"), 14, 8, 434, 115, 38, exp text("Equip"), 0.3, ITEMS_PURPLE, scriptMenuResponse "equip";, 1)
+		ITEMS_TEXT(INV_BUTTON("equipped"), 8, 434, 115, 38, exp text("^2Equipped"), 0.3, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
+		ITEMS_BUTTON(INV_BUTTON("unlock"), 15, 8, 434, 115, 38, exp text("Unlock (" + dvarString("sr_unlock_keys") + " left)"), 0.3, ITEMS_PURPLE, setLocalVarInt ui_inv_sure 1;, localVarInt(ui_inv_sure) == 0)
+		ITEMS_BUTTON(INV_BUTTON("unlock"), 16, 8, 434, 115, 38, exp text("Click to confirm"), 0.3, 0.1 0.6 0.25 1, setLocalVarInt ui_inv_sure 0; scriptMenuResponse "unlock";, localVarInt(ui_inv_sure) == 1)
+		ITEMS_BUTTON(INV_BUTTON("shop"), 17, 8, 434, 115, 38, exp text("Get it in the Shop"), 0.3, ITEMS_PLATE, open sr_shop; close sr_inventory;, 1)
+		ITEMS_BUTTON(INV_PREVIEW, 18, 129, 434, 115, 38, exp text("Back"), 0.3, ITEMS_PLATE, setLocalVarInt ui_inv_sure 0; scriptMenuResponse "back";, 1)
+	}
+}

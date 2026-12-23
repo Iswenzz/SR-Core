@@ -68,7 +68,9 @@ menu_new(name, response, callback)
 {
 	if (!isDefined(level.menus[name]))
 	{
-		precacheMenu(name);
+		// The name of the responses without a menu, not one to spend a script menu on
+		if (name != "-1")
+			precacheMenu(name);
 		level.menus[name] = [];
 	}
 	index = level.menus[name].size;

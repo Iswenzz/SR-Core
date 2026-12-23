@@ -1,0 +1,365 @@
+#include "ui/components/base.inc"
+#include "ui_mp/scriptmenus/main/sr_items.inc"
+
+// The cases and the wheel that opens them, driven by sr/menus/_shop.gsc. sr_shop_view: list, case, roll while the wheel
+// turns, then won or error. sr_shop_open: yes or no where a case can be opened, empty elsewhere.
+#define SHOP_VIEW(view)			dvarTest "sr_shop_view" showDvar { view }
+#define SHOP_OPEN_IS(state)		dvarTest "sr_shop_open" showDvar { state }
+#define SHOP_FRAME              dvarTest "sr_shop_view" showDvar { "list" ; "case" }
+#define SHOP_WHEELS             dvarTest "sr_shop_view" showDvar { "roll" ; "won" ; "error" }
+#define SHOP_ENDED              dvarTest "sr_shop_view" showDvar { "won" ; "error" }
+
+// The wheel is CS2's: 42 tiles pass in 6 seconds, one for each click of its sound, 2.1
+// seconds after the click on Open. Two rows turn together, a sharp one seen through the lens and a dark blurred one
+// around it. The forecolor of a tile tells the shader which row it is in, see ps_3_0_sr_item.hlsl.
+//
+// The time of the click, as four digits: each digit has an item for each value, visible while the clock shows it, and
+// setfocusbydvar runs onFocus of the visible one at once. Nothing else in a menu can store a time. They are inside the
+// window: the UI refuses the focus to an item that is under another menu.
+#define SHOP_LOOP				16384
+#define SHOP_DIGIT(pdvar, pvar, pdivisor, pvalue, ptime, pscript) \
+	itemDef \
+	{ \
+		type			ITEM_TYPE_BUTTON \
+		rect			560 384 1 1 ITEMS_ALIGN \
+		dvarTest		pdvar \
+		showDvar		{ "1" } \
+		focusDvar		{ "1" } \
+		visible			when(int(0 + (milliseconds() % SHOP_LOOP) / pdivisor) % 8 == pvalue) \
+		onFocus \
+		{ \
+			setLocalVarInt pvar ptime; \
+			pscript \
+		} \
+	}
+// sr_shop_clock tells if the first digit was read: without the time of the click the wheel would stand still, and the
+// server shows the prize at once.
+// No quotes around the values: the linker joins two strings that follow each other, "sr_shop_t0" "1" is "sr_shop_t01".
+#define SHOP_READ_DIGIT(pdvar, pvar) \
+	setLocalVarInt pvar 0; \
+	setdvar pdvar 1; \
+	setfocusbydvar pdvar; \
+	setdvar pdvar 0;
+
+// Milliseconds since the click
+#define SHOP_START \
+	(localVarInt(ui_shop_t0) + localVarInt(ui_shop_t1) + localVarInt(ui_shop_t2) + localVarInt(ui_shop_t3))
+#define SHOP_TIME				((milliseconds() + SHOP_LOOP - SHOP_START) % SHOP_LOOP)
+
+#define SHOP_TURN				min(1, max(0, (SHOP_TIME - 2100) / 6000.0))
+// Never two brackets after a function, int((...: the menu compiler drops the second one.
+// The tiles that went by. case_roll.wav has a click where this passes each whole number: change both or none.
+#define SHOP_PASSED				(60.65695 - 51.252855 / (sin(12.400402 - 14.372667 / (SHOP_TURN + 1.941547)) + 1.804254))
+// The tile under the marker, with its fraction. sr_roll_stop is where the last one stops, which moves no click.
+#define SHOP_POSITION \
+	(3 + min(41, SHOP_PASSED) + dvarFloat("sr_roll_stop") * max(0, SHOP_PASSED - 41))
+
+// sr_roll_<n> is the picture of a tile, _r its plate: 0 to 4 by rarity, 5 more for a character, whose picture is tall
+#define SHOP_PLATE(poffset)		dvarString("sr_roll_" + int(0 + SHOP_POSITION + poffset) + "_r")
+#define SHOP_KIND(poffset)		dvarInt("sr_roll_" + int(0 + SHOP_POSITION + poffset) + "_r")
+#define SHOP_WHEEL_PART(poffset, pcolor, px, py, pw, ph, ppitch, pmaterial, pvisible) \
+	itemDef \
+	{ \
+		rect			0 py pw ph ITEMS_ALIGN \
+		exp				rect X(320 + px + poffset * ppitch - ((10000 * SHOP_POSITION) % 10000) * ppitch / 10000) \
+		style			WINDOW_STYLE_SHADER \
+		background		"inv_rarity0" \
+		exp				material(pmaterial) \
+		forecolor		pcolor \
+		SHOP_VIEW("roll") \
+		visible			when(SHOP_TIME >= 2000 && pvisible) \
+		decoration \
+	}
+#define SHOP_PICTURE(poffset)	"inv_" + dvarString("sr_roll_" + int(0 + SHOP_POSITION + poffset))
+#define SHOP_TILE(poffset, pcolor) \
+	SHOP_WHEEL_PART(poffset, pcolor, 0, 150.8, 151.11, 108.4, 151.11, "inv_wheel" + SHOP_PLATE(poffset), 1) \
+	SHOP_WHEEL_PART(poffset, pcolor, 8.55, 167.5, 134, 67, 151.11, SHOP_PICTURE(poffset), SHOP_KIND(poffset) < 5) \
+	SHOP_WHEEL_PART(poffset, pcolor, 52.55, 156.5, 46, 92, 151.11, SHOP_PICTURE(poffset), SHOP_KIND(poffset) >= 5)
+#define SHOP_TILE_LENS(poffset, pcolor) \
+	SHOP_WHEEL_PART(poffset, pcolor, 0, 140.55, 168.89, 128.9, 168.89, "inv_wheel" + SHOP_PLATE(poffset), 1) \
+	SHOP_WHEEL_PART(poffset, pcolor, 8.95, 162.2, 151, 75.5, 168.89, SHOP_PICTURE(poffset), SHOP_KIND(poffset) < 5) \
+	SHOP_WHEEL_PART(poffset, pcolor, 56.95, 147, 55, 110, 168.89, SHOP_PICTURE(poffset), SHOP_KIND(poffset) >= 5)
+
+// The case comes closer for 1.5 seconds and lights up as it opens, then stays behind the wheel
+#define SHOP_CASE_SIZE			(120 + 66 * sin(1.5708 * min(1, SHOP_TIME / 1500.0)))
+#define SHOP_CASE(pcolor, pvisible) \
+	itemDef \
+	{ \
+		rect			0 0 200 200 ITEMS_ALIGN \
+		exp				rect X(320 - SHOP_CASE_SIZE / 2) \
+		exp				rect Y(205 - SHOP_CASE_SIZE / 2) \
+		exp				rect W(SHOP_CASE_SIZE) \
+		exp				rect H(SHOP_CASE_SIZE) \
+		style			WINDOW_STYLE_DVAR_SHADER \
+		dvar			"sr_case_picture" \
+		forecolor		pcolor \
+		SHOP_VIEW("roll") \
+		visible			when(pvisible) \
+		decoration \
+	}
+#define SHOP_LAYER(px, py, pw, ph, pcolor, palpha, pvisible) \
+	itemDef \
+	{ \
+		rect			px py pw ph ITEMS_ALIGN \
+		style			WINDOW_STYLE_SHADER \
+		background		"inv_rarity0" \
+		forecolor		pcolor \
+		palpha \
+		SHOP_VIEW("roll") \
+		visible			when(pvisible) \
+		decoration \
+	}
+
+#define SHOP_OPEN \
+	play "case_roll"; \
+	setdvar sr_shop_clock 0; \
+	SHOP_READ_DIGIT("sr_shop_t0", ui_shop_t0) \
+	SHOP_READ_DIGIT("sr_shop_t1", ui_shop_t1) \
+	SHOP_READ_DIGIT("sr_shop_t2", ui_shop_t2) \
+	SHOP_READ_DIGIT("sr_shop_t3", ui_shop_t3) \
+	setdvar sr_shop_open ""; \
+	setdvar sr_shop_view "roll"; \
+	scriptMenuRespondOnDvarIntValue sr_shop_clock 1 "roll"; \
+	scriptMenuRespondOnDvarIntValue sr_shop_clock 0 "still";
+
+
+// The case picked in the list, a row of caseTable.csv: name 2, price 3, contents 5, then the odds of each quality.
+#define SHOP_PICKED(column)		tablelookup("mp/caseTable.csv", 0, dvarInt("sr_shop_pick"), column)
+#define SHOP_PICKED_PICTURE(pgate, px, py, psize) \
+	itemDef \
+	{ \
+		rect			px py psize psize ITEMS_ALIGN \
+		style			WINDOW_STYLE_SHADER \
+		background		"inv_case_mixed" \
+		exp				material("inv_case_" + SHOP_PICKED(1)) \
+		pgate \
+		visible			1 \
+		decoration \
+	}
+#define SHOP_CARD(pindex, ptitle, pmaterial, px) \
+	itemDef \
+	{ \
+		type			ITEM_TYPE_BUTTON \
+		rect			px 268 99 102 ITEMS_ALIGN \
+		style			WINDOW_STYLE_FILLED \
+		backcolor		0 0 0 0.4 \
+		SHOP_VIEW("list") \
+		visible			1 \
+		ITEMS_TILE_HOVER(px, 268, 99, 102) \
+		action \
+		{ \
+			play "mouse_click"; \
+			setdvar sr_shop_pick pindex; \
+		} \
+	} \
+	ITEMS_FILL(SHOP_VIEW("list"), px, 268, 99, 102, 0.5 0.1 1 0.3, when(dvarInt("sr_shop_pick") == pindex)) \
+	ITEMS_FILL(SHOP_VIEW("list"), px, 268, 99, 2, ITEMS_PURPLE, when(dvarInt("sr_shop_pick") == pindex)) \
+	itemDef \
+	{ \
+		rect			(px + 10) 266 78 78 ITEMS_ALIGN \
+		style			WINDOW_STYLE_SHADER \
+		background		pmaterial \
+		SHOP_VIEW("list") \
+		visible			1 \
+		decoration \
+	} \
+	ITEMS_TEXT(SHOP_VIEW("list"), (px + 6), 347, 60, 18, exp text(ptitle), 0.26, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1) \
+	ITEMS_TEXT(SHOP_VIEW("list"), (px + 43), 347, 50, 18, exp text(tablelookup("mp/caseTable.csv", 0, pindex, 3)), 0.27, ITEM_ALIGN_MIDDLE_RIGHT, ITEMS_GOLD, 1)
+
+{
+	menuDef
+	{
+		name			"sr_shop"
+		rect			ITEMS_MENU_RECT
+		focusColor		1 1 1 1
+
+		onOpen
+		{
+			setdvar sr_shop_view "list";
+			setdvar sr_shop_open "";
+			setLocalVarInt ui_rail_hover 0;
+			setLocalVarInt ui_items_w 0;
+			scriptMenuResponse "open";
+		}
+
+		onClose
+		{
+			scriptMenuResponse "close";
+		}
+
+		onEsc
+		{
+			close self;
+		}
+
+		ITEMS_SCREEN(SHOP_WHEELS, WINDOW_STYLE_FILLED, backcolor 0 0 0 0.8)
+
+		SHOP_CASE(1 1 1 1, SHOP_TIME < 2000)
+		SHOP_CASE(0 0 1 1, SHOP_TIME >= 2000)
+		SHOP_LAYER(170, 55, 300, 300, 0 1 1 1, exp forecolor A(min(0.005 * (SHOP_TIME - 750), (2000 - SHOP_TIME) / 1050.0) * 0.8), SHOP_TIME > 750 && SHOP_TIME < 2000)
+		SHOP_TILE((0 - 3), 0 1 0 1)
+		SHOP_TILE((0 - 2), 0 1 0 1)
+		SHOP_TILE((0 - 1), 0 1 0 1)
+		SHOP_TILE(1, 0 1 0 1)
+		SHOP_TILE(2, 0 1 0 1)
+		SHOP_TILE(3, 0 1 0 1)
+		SHOP_LAYER(156, 41, 328, 328, 1 1 0 1, exp forecolor A(1), SHOP_TIME >= 2000)
+		SHOP_TILE_LENS((0 - 1), 1 0 0 1)
+		SHOP_TILE_LENS(0, 1 0 0 1)
+		SHOP_TILE_LENS(1, 1 0 0 1)
+		ITEMS_FILL(SHOP_VIEW("roll"), 317.8, 144.6, 3.6, 121, 0.25 0.25 0.25 0.25, when(SHOP_TIME >= 2000))
+		ITEMS_FILL(SHOP_VIEW("roll"), 319.1, 145.4, 1.8, 119.1, 0.694 0.686 0.176 1, when(SHOP_TIME >= 2000))
+		ITEMS_TEXT(SHOP_WHEELS, 0, 2, 640, 24, dvar "sr_case_name", 0.42, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
+
+		ITEMS_FILL(SHOP_FRAME, 0, 0, SR_WINDOW_W, SR_WINDOW_H, SR_WINDOW_BACKCOLOR, 1)
+		ITEMS_TEXT(SHOP_FRAME, 14, 8, 200, 28, exp text("Shop"), 0.46, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_FRAME, 330, 6, 296, 24, exp text(dvarString("sr_coins") + " coins"), 0.4, ITEM_ALIGN_MIDDLE_RIGHT, ITEMS_GOLD, 1)
+		ITEMS_FILL(SHOP_FRAME, 0, 374, 640, 36, 0 0 0 0.5, 1)
+		ITEMS_FILL(SHOP_FRAME, 0, 374, 640, 1, 1 1 1 0.1, 1)
+		ITEMS_BUTTON(SHOP_FRAME, 19, 486, 380, 70, 24, exp text("Inventory"), 0.28, ITEMS_PLATE, open sr_inventory; close sr_shop;, 1)
+		ITEMS_BUTTON(SHOP_FRAME, 20, 562, 380, 70, 24, exp text("Close"), 0.28, ITEMS_PLATE, close self;, 1)
+		ITEMS_FILL(SHOP_FRAME, 8, 374, 54, 2, ITEMS_PURPLE, 1)
+		ITEMS_BUTTON(SHOP_FRAME, 21, 8, 376, 54, 34, exp text("Cases"), 0.29, 0 0 0 0, setdvar sr_shop_open ""; setdvar sr_shop_view "list"; scriptMenuResponse "back";, 1)
+
+		ITEMS_TEXT(SHOP_VIEW("list"), 330, 28, 296, 14, exp text("Coins come from playing, XP and world records"), 0.21, ITEM_ALIGN_MIDDLE_RIGHT, ITEMS_MUTED, when(dvarString("sr_shop_linked") != "0"))
+		ITEMS_TEXT(SHOP_VIEW("list"), 330, 28, 296, 14, exp text("^1Link your account to open cases: !link"), 0.23, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, when(dvarString("sr_shop_linked") == "0"))
+		ITEMS_FILL(SHOP_VIEW("list"), 8, 46, 624, 216, 0 0 0 0.4, 1)
+		SHOP_PICKED_PICTURE(SHOP_VIEW("list"), 205, 38, 230)
+		ITEMS_TEXT(SHOP_VIEW("list"), 22, 90, 190, 30, exp text(SHOP_PICKED(2)), 0.54, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 22, 120, 190, 18, exp text(SHOP_PICKED(5)), 0.28, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_MUTED, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 22, 146, 190, 28, exp text(SHOP_PICKED(3) + " coins"), 0.42, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_GOLD, 1)
+		ITEMS_BUTTON(SHOP_VIEW("list"), 22, 22, 186, 150, 32, exp text("See inside"), 0.32, ITEMS_PURPLE, play "case_fall"; scriptMenuRespondOnDvarIntValue sr_shop_pick 0 "case:0"; scriptMenuRespondOnDvarIntValue sr_shop_pick 1 "case:1"; scriptMenuRespondOnDvarIntValue sr_shop_pick 2 "case:2"; scriptMenuRespondOnDvarIntValue sr_shop_pick 3 "case:3"; scriptMenuRespondOnDvarIntValue sr_shop_pick 4 "case:4"; scriptMenuRespondOnDvarIntValue sr_shop_pick 5 "case:5";, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 470, 82, 90, 28, exp text("Common"), 0.3, ITEM_ALIGN_MIDDLE_LEFT, 0.44 0.53 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 540, 82, 78, 28, exp text(SHOP_PICKED(6) + "%"), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 470, 110, 90, 28, exp text("Rare"), 0.3, ITEM_ALIGN_MIDDLE_LEFT, 0.64 0.45 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 540, 110, 78, 28, exp text(SHOP_PICKED(7) + "%"), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_FILL(SHOP_VIEW("list"), 470, 110, 148, 1, 1 1 1 0.08, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 470, 138, 90, 28, exp text("Epic"), 0.3, ITEM_ALIGN_MIDDLE_LEFT, 0.83 0.17 0.9 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 540, 138, 78, 28, exp text(SHOP_PICKED(8) + "%"), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_FILL(SHOP_VIEW("list"), 470, 138, 148, 1, 1 1 1 0.08, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 470, 166, 90, 28, exp text("Legendary"), 0.3, ITEM_ALIGN_MIDDLE_LEFT, 0.92 0.29 0.29 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 540, 166, 78, 28, exp text(SHOP_PICKED(9) + "%"), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_FILL(SHOP_VIEW("list"), 470, 166, 148, 1, 1 1 1 0.08, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 470, 194, 90, 28, exp text("Mythic"), 0.3, ITEM_ALIGN_MIDDLE_LEFT, 1 0.84 0 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("list"), 540, 194, 78, 28, exp text(SHOP_PICKED(10) + "%"), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_FILL(SHOP_VIEW("list"), 470, 194, 148, 1, 1 1 1 0.08, 1)
+		SHOP_CARD(0, "Mixed", "inv_case_mixed", 8)
+		SHOP_CARD(1, "Weapon", "inv_case_weapon", 113)
+		SHOP_CARD(5, "Knife", "inv_case_knife", 218)
+		SHOP_CARD(2, "Character", "inv_case_character", 323)
+		SHOP_CARD(3, "Style", "inv_case_style", 428)
+		SHOP_CARD(4, "Spray", "inv_case_spray", 533)
+		ITEMS_FRAME(SHOP_VIEW("list"))
+
+		ITEMS_FILL(SHOP_VIEW("case"), 8, 42, 624, 150, 0 0 0 0.4, 1)
+		SHOP_PICKED_PICTURE(SHOP_VIEW("case"), 232, 30, 176)
+		ITEMS_TEXT(SHOP_VIEW("case"), 22, 54, 190, 30, exp text(SHOP_PICKED(2)), 0.54, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 22, 84, 190, 18, exp text(SHOP_PICKED(5)), 0.28, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_MUTED, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 22, 104, 190, 26, exp text(SHOP_PICKED(3) + " coins"), 0.42, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_GOLD, 1)
+		ITEMS_BUTTON(SHOP_VIEW("case"), 23, 22, 146, 100, 34, exp text("Open"), 0.36, ITEMS_PURPLE, SHOP_OPEN, dvarString("sr_shop_open") == "yes")
+		ITEMS_TEXT(SHOP_VIEW("case"), 22, 146, 104, 34, exp text("^1Not enough coins"), 0.26, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, when(dvarString("sr_shop_open") == "no"))
+		ITEMS_BUTTON(SHOP_VIEW("case"), 24, 128, 146, 80, 34, exp text("Back"), 0.3, ITEMS_PLATE, setdvar sr_shop_open ""; setdvar sr_shop_view "list"; scriptMenuResponse "back";, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 470, 48, 90, 27.6, exp text("Common"), 0.29, ITEM_ALIGN_MIDDLE_LEFT, 0.44 0.53 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 540, 48, 78, 27.6, exp text(SHOP_PICKED(6) + "%"), 0.29, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 470, 75.6, 90, 27.6, exp text("Rare"), 0.29, ITEM_ALIGN_MIDDLE_LEFT, 0.64 0.45 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 540, 75.6, 78, 27.6, exp text(SHOP_PICKED(7) + "%"), 0.29, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 470, 103.2, 90, 27.6, exp text("Epic"), 0.29, ITEM_ALIGN_MIDDLE_LEFT, 0.83 0.17 0.9 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 540, 103.2, 78, 27.6, exp text(SHOP_PICKED(8) + "%"), 0.29, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 470, 130.8, 90, 27.6, exp text("Legendary"), 0.29, ITEM_ALIGN_MIDDLE_LEFT, 0.92 0.29 0.29 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 540, 130.8, 78, 27.6, exp text(SHOP_PICKED(9) + "%"), 0.29, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 470, 158.4, 90, 27.6, exp text("Mythic"), 0.29, ITEM_ALIGN_MIDDLE_LEFT, 1 0.84 0 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("case"), 540, 158.4, 78, 27.6, exp text(SHOP_PICKED(10) + "%"), 0.29, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		ITEMS_BUTTON(SHOP_VIEW("case"), 25, 8, 198, 22, 172, exp text("<"), 0.4, ITEMS_PLATE, scriptMenuResponse "page:prev";, dvarString("sr_case_page") != "")
+		ITEMS_BUTTON(SHOP_VIEW("case"), 26, 610, 198, 22, 172, exp text(">"), 0.4, ITEMS_PLATE, scriptMenuResponse "page:next";, dvarString("sr_case_page") != "")
+		ITEMS_TEXT(SHOP_VIEW("case"), 280, 374, 80, 36, dvar "sr_case_page", 0.27, ITEM_ALIGN_MIDDLE_CENTER, ITEMS_MUTED, 1)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_0", 35, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_0_w", 1, 38, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_0_t", "sr_slot_0_s", 1, 54.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_1", 117, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_1_w", 1, 120, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_1_t", "sr_slot_1_s", 1, 136.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_2", 199, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_2_w", 1, 202, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_2_t", "sr_slot_2_s", 1, 218.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_3", 281, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_3_w", 1, 284, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_3_t", "sr_slot_3_s", 1, 300.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_4", 363, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_4_w", 1, 366, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_4_t", "sr_slot_4_s", 1, 382.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_5", 445, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_5_w", 1, 448, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_5_t", "sr_slot_5_s", 1, 464.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_6", 527, 198, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_6_w", 1, 530, 214.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_6_t", "sr_slot_6_s", 1, 546.79, 194.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_7", 35, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_7_w", 1, 38, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_7_t", "sr_slot_7_s", 1, 54.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_8", 117, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_8_w", 1, 120, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_8_t", "sr_slot_8_s", 1, 136.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_9", 199, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_9_w", 1, 202, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_9_t", "sr_slot_9_s", 1, 218.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_10", 281, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_10_w", 1, 284, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_10_t", "sr_slot_10_s", 1, 300.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_11", 363, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_11_w", 1, 366, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_11_t", "sr_slot_11_s", 1, 382.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_12", 445, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_12_w", 1, 448, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_12_t", "sr_slot_12_s", 1, 464.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+		ITEMS_TILE_SHOWN(SHOP_VIEW("case"), "sr_slot_13", 527, 286, 78, 84)
+		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_13_w", 1, 530, 302.5, 72, 36)
+		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_13_t", "sr_slot_13_s", 1, 546.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
+
+		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_plate", 120, 30, 400, 255)
+		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_wide", 140, 60, 360, 180)
+		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_tall", 260, 36, 120, 240)
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 290, 400, 24, dvar "sr_won_name", 0.52, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Common"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.44 0.53 1 1, when(dvarString("sr_won_info") == "Common"))
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Rare"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.64 0.45 1 1, when(dvarString("sr_won_info") == "Rare"))
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Epic"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.83 0.17 0.9 1, when(dvarString("sr_won_info") == "Epic"))
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Legendary"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.92 0.29 0.29 1, when(dvarString("sr_won_info") == "Legendary"))
+		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Mythic"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 1 0.84 0 1, when(dvarString("sr_won_info") == "Mythic"))
+		ITEMS_TEXT(SHOP_ENDED, 120, 332, 400, 18, dvar "sr_roll_text", 0.28, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
+		ITEMS_FILL(SHOP_ENDED, -300, 357, 1240, 88, 0 0 0 0.6, 1)
+		ITEMS_FILL(SHOP_ENDED, -300, 357, 1240, 1, ITEMS_PURPLE, 1)
+		ITEMS_TEXT(SHOP_ENDED, 16, 372, 130, 24, exp text(dvarString("sr_coins") + " coins"), 0.32, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_GOLD, 1)
+		ITEMS_TEXT(SHOP_ENDED, 150, 372, 140, 24, dvar "sr_case_price", 0.24, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_MUTED, 1)
+		ITEMS_BUTTON(SHOP_ENDED, 27, 296, 372, 108, 24, exp text("Back"), 0.28, ITEMS_PLATE, setdvar sr_shop_open ""; setdvar sr_shop_view "list"; scriptMenuResponse "back";, 1)
+		ITEMS_BUTTON(SHOP_VIEW("won"), 28, 410, 372, 108, 24, exp text("Equip"), 0.28, ITEMS_PLATE, scriptMenuResponse "equip";, dvarInt("sr_roll_equip") == 1)
+		ITEMS_TEXT(SHOP_VIEW("won"), 410, 372, 108, 24, exp text("^2Equipped"), 0.28, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, when(dvarInt("sr_roll_equip") == 2))
+
+		ITEMS_BUTTON(SHOP_OPEN_IS("yes"), 29, 524, 372, 108, 24, exp text("Open"), 0.28, ITEMS_PURPLE, SHOP_OPEN, dvarString("sr_shop_view") == "won")
+		ITEMS_TEXT(SHOP_OPEN_IS("no"), 524, 372, 108, 24, exp text("^1Not enough coins"), 0.24, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, when(dvarString("sr_shop_view") == "won"))
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 0, 0, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 1, 8, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 2, 16, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 3, 24, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 4, 32, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 5, 40, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 6, 48, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t0", ui_shop_t0, 8, 7, 56, setdvar sr_shop_clock 1;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 1, 64, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 2, 128, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 3, 192, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 4, 256, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 5, 320, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 6, 384, ;)
+		SHOP_DIGIT("sr_shop_t1", ui_shop_t1, 64, 7, 448, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 1, 512, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 2, 1024, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 3, 1536, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 4, 2048, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 5, 2560, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 6, 3072, ;)
+		SHOP_DIGIT("sr_shop_t2", ui_shop_t2, 512, 7, 3584, ;)
+		SHOP_DIGIT("sr_shop_t3", ui_shop_t3, 4096, 0, 0, ;)
+		SHOP_DIGIT("sr_shop_t3", ui_shop_t3, 4096, 1, 4096, ;)
+		SHOP_DIGIT("sr_shop_t3", ui_shop_t3, 4096, 2, 8192, ;)
+		SHOP_DIGIT("sr_shop_t3", ui_shop_t3, 4096, 3, 12288, ;)
+	}
+}

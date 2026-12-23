@@ -1,0 +1,208 @@
+0,beretta,weapon,M9 Beretta,0,1,beretta,-,0,0,19
+1,colt45,weapon,Colt .1911,0,0,colt45,-,1,0,19
+2,deserteagle,weapon,Deagle,1,0,deserteagle,-,2,0,19
+3,m40a3,weapon,M40A3,1,0,m40a3,-,3,0,57
+4,m16,weapon,RE-45,1,0,m16,-,4,0,21
+5,g36c,weapon,MC96,2,0,g36c,-,5,0,25
+6,p90_acog,weapon,PPSH,2,0,p90_acog,-,6,0,41
+7,ak47_gl,weapon,ARX160,3,0,ak47_gl,-,7,0,46
+8,mp5_acog,weapon,KAC SAW,3,0,mp5_acog,-,8,0,61
+9,barrett_acog,weapon,MP40 T5,3,0,barrett_acog,-,9,0,31
+10,saw_reflex,weapon,PPS-42,4,0,saw_reflex,-,10,0,41
+11,iz_cs2_ak47,weapon,AK-47,0,0,g3_acog,0,11,0,49
+12,iz_cs2_ak47_ch,weapon,AK-47 Case Hardened,4,0,g3_acog,1,12,0,49
+13,iz_cs2_ak47_as,weapon,AK-47 Asiimov,3,0,g3_acog,2,13,0,49
+14,iz_cs2_ak47_ae,weapon,AK-47 AUTOEXEC,1,0,g3_acog,3,14,0,49
+15,iz_cs2_ak47_in,weapon,AK-47 Inheritance,3,0,g3_acog,4,15,0,49
+16,iz_cs2_ak47_ga,weapon,AK-47 Gold Arabesque,4,0,g3_acog,5,16,0,49
+17,iz_cs2_ak47_fi,weapon,AK-47 Fuel Injector,3,0,g3_acog,6,17,0,49
+18,iz_cs2_ak47_ca,weapon,AK-47 Cartel,1,0,g3_acog,7,18,0,49
+19,iz_cs2_ak47_bl,weapon,AK-47 Blue Laminate,1,0,g3_acog,8,19,0,49
+20,iz_cs2_ak47_ic,weapon,AK-47 Ice Coaled,2,0,g3_acog,9,20,0,49
+21,iz_cs2_awp,weapon,AWP,0,0,g3_reflex,0,21,0,69
+22,iz_cs2_awp_fa,weapon,AWP Fade,4,0,g3_reflex,1,22,0,69
+23,iz_cs2_awp_dl,weapon,AWP Dragon Lore,4,0,g3_reflex,2,23,0,69
+24,iz_cs2_awp_nn,weapon,AWP Neo-Noir,3,0,g3_reflex,3,24,0,69
+25,iz_cs2_awp_mw,weapon,AWP Man-o'-war,2,0,g3_reflex,4,25,0,69
+26,iz_cs2_awp_ic,weapon,AWP Ice Coaled,1,0,g3_reflex,5,26,0,69
+27,iz_cs2_awp_sl,weapon,AWP Sun in Leo,1,0,g3_reflex,6,27,0,69
+28,iz_cs2_tec9,weapon,Tec-9,0,0,gl_g36c,0,28,0,28
+29,iz_cs2_tec9_de,weapon,Tec-9 Decimator,2,0,gl_g36c,1,29,0,28
+30,iz_cs2_tec9_fi,weapon,Tec-9 Fuel Injector,2,0,gl_g36c,2,30,0,28
+31,iz_cs2_tec9_nt,weapon,Tec-9 Nuclear Threat,3,0,gl_g36c,3,31,0,28
+32,iz_cs2_deagle,weapon,Desert Eagle,0,0,gl_m14,0,32,0,22
+33,iz_cs2_deagle_ht,weapon,Desert Eagle Heat Treated,2,0,gl_m14,1,33,0,22
+34,iz_cs2_deagle_bl,weapon,Desert Eagle Blaze,4,0,gl_m14,2,34,0,22
+35,iz_cs2_deagle_pi,weapon,Desert Eagle Pilot,1,0,gl_m14,3,35,0,21
+36,iz_cs2_deagle_na,weapon,Desert Eagle Naga,1,0,gl_m14,4,36,0,21
+37,iz_cs2_deagle_ni,weapon,Desert Eagle Night,1,0,gl_m14,5,37,0,22
+38,iz_cs2_glock,weapon,Glock-18,0,0,gl_m16,0,38,0,19
+39,iz_cs2_glock_gd,weapon,Glock-18 Gamma Doppler,3,0,gl_m16,1,39,0,19
+40,iz_cs2_glock_fa,weapon,Glock-18 Fade,4,0,gl_m16,2,40,0,19
+41,iz_cs2_glock_mo,weapon,Glock-18 Moonrise,1,0,gl_m16,3,41,0,19
+42,iz_cs2_glock_bb,weapon,Glock-18 Bunsen Burner,1,0,gl_m16,4,42,0,19
+43,iz_cod2_colt,weapon,Colt M1911,0,0,gl_m4,0,43,0,19
+44,iz_cod2_thompson,weapon,Thompson,2,0,gl,0,44,0,41
+45,iz_cod2_m1garand,weapon,M1 Garand,2,0,m16_acog,0,45,0,63
+46,iz_cod2_shotgun,weapon,Trench Gun,1,0,m16_reflex,0,46,0,66
+47,iz_cod2_springfield,weapon,Springfield,1,0,m16_silencer,0,47,0,63
+48,iz_cod2_webley,weapon,Webley,0,0,m4_gl,0,48,0,22
+49,iz_cod2_enfield_scope,weapon,Lee-Enfield,1,0,m60e4_acog,0,49,0,68
+50,iz_cod2_ppsh,weapon,PPSh,1,0,skorpion_reflex,0,50,0,44
+51,iz_cod2_pps42,weapon,PPS-42,0,0,uzi_reflex,0,51,0,44
+52,iz_cod2_mosin_nagant,weapon,Mosin-Nagant,0,0,ak47_silencer,0,52,0,64
+53,iz_cod2_mosin_nagant_sniper,weapon,Mosin-Nagant Scoped,1,0,g36c_gl,0,53,0,64
+54,iz_cod2_luger,weapon,Luger,1,0,m14_silencer,0,54,0,19
+55,iz_cod2_mp40,weapon,MP40,1,0,p90_reflex,0,55,0,43
+56,iz_cod2_mp44,weapon,MP44,2,0,remington700_acog,0,56,0,50
+57,iz_cod2_kar98k,weapon,Kar98k,1,0,rpd_grip,0,57,0,65
+58,iz_cod2_kar98k_sniper,weapon,Kar98k Scoped,2,0,rpd_reflex,0,58,0,65
+59,iz_cod2_sten,weapon,Sten,0,0,ak47_reflex,0,59,0,41
+60,iz_mw2_m4,weapon,M4A1,1,0,g36c_reflex,0,60,0,45
+61,iz_mw2_masada,weapon,ACR,3,0,skorpion_acog,0,61,0,48
+62,iz_mw2_mp5k,weapon,MP5K,0,0,beretta_silencer,0,62,0,35
+63,iz_mw2_ump45,weapon,UMP45,1,0,m1014_reflex,0,63,0,44
+64,iz_mw2_cheytac,weapon,Intervention,3,0,mp5_reflex,0,64,0,75
+65,iz_mw2_glock,weapon,G18,1,0,saw_acog,0,65,0,26
+66,iz_mw2_pp2000,weapon,PP2000,0,0,uzi_acog,0,66,0,31
+67,iz_mw2_model1887,weapon,Model 1887,3,0,g36c_acog,0,67,0,48
+68,iz_mw2_striker,weapon,Striker,1,0,g3_silencer,0,68,0,32
+69,iz_mw2_m79,weapon,Thumper,2,0,m14_gl,0,69,0,43
+70,iz_mw2_stinger,weapon,Stinger,2,0,rpd_acog,0,70,0,84
+71,iz_mw2_kriss,weapon,Vector,2,0,m4_reflex,0,71,0,38
+72,body_mp_sas_urban_sniper,character,Marine,0,1,body_mp_sas_urban_sniper,viewmodel_hands_zombie,0,36,128
+73,body_complete_mp_zakhaev,character,Gangster,0,0,body_complete_mp_zakhaev,viewmodel_hands_zombie,1,34,122
+74,body_shepherd,character,General Shepherd,1,0,body_shepherd,viewmodel_hands_zombie,2,36,127
+75,body_masterchief,character,Masterchief,3,0,body_masterchief,viewhands_black_kit,3,36,128
+76,body_juggernaut,character,Juggernaut,1,0,body_juggernaut,viewhands_black_kit,4,36,128
+77,plr_terry_shrek,character,Shrek,2,0,plr_terry_shrek,viewhands_desert_opfor,5,39,138
+78,playermodel_dnf_duke,character,Duke Nukem,1,0,playermodel_dnf_duke,viewhands_dnf_duke,6,35,127
+79,deadpool,character,DeadPool,3,0,deadpool,viewmodel_hands_zombie,7,35,125
+80,playermodel_baa_joker,character,The Joker,2,0,playermodel_baa_joker,viewmodel_hands_zombie,8,36,130
+81,sonic,character,Sonic,2,0,sonic,viewmodel_hands_zombie,9,26,90
+82,fox_batgirl,character,Bat Girl,1,0,fox_batgirl,viewmodel_hands_zombie,10,36,129
+83,playermodel_terminator,character,Terminator,3,0,playermodel_terminator,viewmodel_hands_zombie,11,34,122
+84,playermodel_fox_fortnite_ramirez,character,Fortnite,2,0,playermodel_fox_fortnite_ramirez,viewmodel_hands_zombie,12,36,129
+85,plr_terry_scorpion,character,Scorpion,3,0,plr_terry_scorpion,viewmodel_hands_zombie,13,36,127
+86,playermodel_vcfox_spiderman,character,Spiderman,4,0,playermodel_vcfox_spiderman,viewmodel_hands_zombie,14,36,129
+87,plr_adolf_hitler,character,Hitler,1,0,plr_adolf_hitler,viewmodel_hands_zombie,15,35,127
+88,plr_big_smoke,character,Big Smoke,4,0,plr_big_smoke,viewmodel_hands_zombie,16,36,134
+89,iz_cod2_american_david,character,David,0,0,iz_cod2_american_david,viewhands_usmc,17,36,129
+90,iz_cod2_british_macgregor,character,MacGregor,0,0,iz_cod2_british_macgregor,viewhands_desert_opfor,18,36,129
+91,iz_cod2_german_africa,character,Afrika,1,0,iz_cod2_german_africa,viewhands_desert_opfor,19,36,129
+92,iz_cod2_russian_popov,character,Popov,1,0,iz_cod2_russian_popov,viewhands_black_kit,20,36,129
+93,body_mm_knight_lion,character,The Lion,4,0,body_mm_knight_lion,viewhands_black_kit,21,37,129
+94,body_mm_knight_raven,character,The Raven,4,0,body_mm_knight_raven,viewhands_black_kit,22,37,129
+95,iz_cs2_knife_karambit,knife,Karambit,1,0,ak47_acog,0,1,0,19
+96,iz_cs2_knife_karambit_ch,knife,Karambit Case Hardened,2,0,ak47_acog,1,2,0,19
+97,iz_cs2_knife_karambit_fade,knife,Karambit Fade,3,0,ak47_acog,2,3,0,19
+98,iz_cs2_knife_karambit_ruby,knife,Karambit Ruby,4,0,ak47_acog,3,4,0,19
+99,iz_cs2_knife_karambit_saph,knife,Karambit Sapphire,4,0,ak47_acog,4,5,0,19
+100,iz_cs2_knife_karambit_emer,knife,Karambit Emerald,4,0,ak47_acog,5,6,0,19
+101,iz_cs2_knife_butterfly,knife,Butterfly,1,0,g3_gl,0,7,0,19
+102,iz_cs2_knife_butterfly_ch,knife,Butterfly Case Hardened,2,0,g3_gl,1,8,0,19
+103,iz_cs2_knife_butterfly_fade,knife,Butterfly Fade,3,0,g3_gl,2,9,0,19
+104,iz_cs2_knife_butterfly_ruby,knife,Butterfly Ruby,4,0,g3_gl,3,10,0,19
+105,iz_cs2_knife_butterfly_saph,knife,Butterfly Sapphire,4,0,g3_gl,4,11,0,19
+106,iz_cs2_knife_butterfly_emer,knife,Butterfly Emerald,4,0,g3_gl,5,12,0,19
+107,iz_cs2_bayonet,knife,Bayonet,0,0,m4_acog,0,13,0,19
+108,iz_cs2_bayonet_ch,knife,Bayonet Case Hardened,2,0,m4_acog,1,14,0,19
+109,iz_cs2_bayonet_fade,knife,Bayonet Fade,3,0,m4_acog,2,15,0,19
+110,iz_cs2_bayonet_ruby,knife,Bayonet Ruby,4,0,m4_acog,3,16,0,19
+111,iz_cs2_bayonet_saph,knife,Bayonet Sapphire,4,0,m4_acog,4,17,0,19
+112,iz_cs2_bayonet_emer,knife,Bayonet Emerald,4,0,m4_acog,5,18,0,19
+113,iz_cs2_knife_m9_bayonet,knife,M9 Bayonet,1,0,m4_silencer,0,19,0,20
+114,iz_cs2_knife_m9_bayonet_ch,knife,M9 Bayonet Case Hardened,2,0,m4_silencer,1,20,0,20
+115,iz_cs2_knife_m9_bayonet_fade,knife,M9 Bayonet Fade,3,0,m4_silencer,2,21,0,20
+116,iz_cs2_knife_m9_bayonet_ruby,knife,M9 Bayonet Ruby,4,0,m4_silencer,3,22,0,20
+117,iz_cs2_knife_m9_bayonet_saph,knife,M9 Bayonet Sapphire,4,0,m4_silencer,4,23,0,20
+118,iz_cs2_knife_m9_bayonet_emer,knife,M9 Bayonet Emerald,4,0,m4_silencer,5,24,0,20
+119,iz_cs2_knife_skeleton,knife,Skeleton,0,0,mp5_silencer,0,25,0,19
+120,iz_cs2_knife_skeleton_ch,knife,Skeleton Case Hardened,2,0,mp5_silencer,1,26,0,19
+121,iz_cs2_knife_skeleton_fade,knife,Skeleton Fade,3,0,mp5_silencer,2,27,0,19
+122,iz_cs2_knife_skeleton_ruby,knife,Skeleton Ruby,4,0,mp5_silencer,3,28,0,19
+123,iz_cs2_knife_skeleton_saph,knife,Skeleton Sapphire,4,0,mp5_silencer,4,29,0,19
+124,iz_cs2_knife_skeleton_emer,knife,Skeleton Emerald,4,0,mp5_silencer,5,30,0,19
+125,iz_cs2_knife_stiletto,knife,Stiletto,0,0,m14_acog,0,31,0,19
+126,iz_cs2_knife_stiletto_ch,knife,Stiletto Case Hardened,2,0,m14_acog,1,32,0,19
+127,iz_cs2_knife_stiletto_fade,knife,Stiletto Fade,3,0,m14_acog,2,33,0,19
+128,iz_cs2_knife_stiletto_ruby,knife,Stiletto Ruby,4,0,m14_acog,3,34,0,19
+129,iz_cs2_knife_stiletto_saph,knife,Stiletto Sapphire,4,0,m14_acog,4,35,0,19
+130,iz_cs2_knife_stiletto_emer,knife,Stiletto Emerald,4,0,m14_acog,5,36,0,19
+131,glove_default,glove,Default,0,1,viewmodel_hands_zombie,-,0,0,42
+132,glove_50cent,glove,50 Cent,2,0,viewmodel_hands_50cent,-,1,0,48
+133,glove_juggernaut,glove,Juggernaut,3,0,viewhands_mw3_ally_jugg,-,2,0,55
+134,glove_invisible,glove,Invisible,4,0,viewhands_null,-,3,0,0
+135,glove_black_kit,glove,Black Kit,1,0,viewhands_black_kit,-,4,0,47
+136,glove_desert_opfor,glove,OP Force Desert,0,0,viewhands_desert_opfor,-,5,0,50
+137,glove_sniper,glove,Sniper,2,0,viewhands_marine_sniper,-,6,0,49
+138,glove_op_force,glove,OP Force,0,0,viewhands_op_force,-,7,0,48
+139,glove_woodland,glove,Woodland,1,0,viewhands_sas_woodland,-,8,0,47
+140,glove_usmc,glove,USMC,0,0,viewhands_usmc,-,9,0,47
+141,fx_1,fx,Pink Purple,1,0,speedrun/vip_trail1,-,1,0,90
+142,fx_2,fx,Rainbow,3,0,speedrun/vip_trail2,-,2,0,90
+143,fx_3,fx,Black Orange,2,0,speedrun/vip_trail3,-,3,0,90
+144,fx_4,fx,Light Rainbow,4,0,speedrun/vip_trail4,-,4,0,90
+145,fx_5,fx,Green Orange,1,0,speedrun/vip_trail5,-,5,0,90
+146,fx_6,fx,Ocean,0,0,speedrun/trail_6,-,6,0,90
+147,fx_7,fx,Crimson,0,0,speedrun/trail_7,-,7,0,90
+148,fx_8,fx,Toxic,0,0,speedrun/trail_8,-,8,0,90
+149,fx_9,fx,Sunset,0,0,speedrun/trail_9,-,9,0,90
+150,fx_10,fx,Ice,0,0,speedrun/trail_10,-,10,0,90
+151,fx_11,fx,Candy Cane,1,0,speedrun/trail_11,-,11,0,90
+152,fx_12,fx,Checkered Flag,1,0,speedrun/trail_12,-,12,0,90
+153,fx_13,fx,Hazard,1,0,speedrun/trail_13,-,13,0,90
+154,fx_14,fx,Purple Smoke,1,0,speedrun/trail_14,-,14,0,90
+155,fx_15,fx,Bubbles,1,0,speedrun/trail_15,-,15,0,90
+156,fx_16,fx,Snowfall,1,0,speedrun/trail_16,-,16,0,90
+157,fx_17,fx,Embers,1,0,speedrun/trail_17,-,17,0,90
+158,fx_18,fx,Pixels,1,0,speedrun/trail_18,-,18,0,90
+159,fx_19,fx,Rainbow Road,2,0,speedrun/trail_19,-,19,0,90
+160,fx_20,fx,Hearts,2,0,speedrun/trail_20,-,20,0,90
+161,fx_21,fx,Stars,2,0,speedrun/trail_21,-,21,0,90
+162,fx_22,fx,Music Notes,2,0,speedrun/trail_22,-,22,0,90
+163,fx_23,fx,Cherry Petals,2,0,speedrun/trail_23,-,23,0,90
+164,fx_24,fx,Lightning,2,0,speedrun/trail_24,-,24,0,90
+165,fx_25,fx,Double Helix,2,0,speedrun/trail_25,-,25,0,90
+166,fx_26,fx,Fire,3,0,speedrun/trail_26,-,26,0,90
+167,fx_27,fx,Gold Coins,3,0,speedrun/trail_27,-,27,0,90
+168,fx_28,fx,Skulls,3,0,speedrun/trail_28,-,28,0,90
+169,fx_29,fx,The Matrix,3,0,speedrun/trail_29,-,29,0,90
+170,fx_30,fx,Money Rain,3,0,speedrun/trail_30,-,30,0,90
+171,fx_31,fx,Neon Vortex,3,0,speedrun/trail_31,-,31,0,90
+172,fx_32,fx,Galaxy,4,0,speedrun/trail_32,-,32,0,90
+173,fx_33,fx,Midas,4,0,speedrun/trail_33,-,33,0,90
+174,spray_7,spray,Bruh,0,0,x_spray7,gif,7,0,0
+175,spray_8,spray,Gigachad,3,0,x_spray8,gif,8,0,0
+176,spray_9,spray,Booba,2,0,x_spray9,gif,9,0,0
+177,spray_10,spray,Angry Chinese,1,0,x_spray10,gif,10,0,0
+178,spray_11,spray,Chinese Gun,2,0,x_spray11,gif,11,0,0
+179,spray_12,spray,Fulcrum,0,0,x_spray12,gif,12,0,0
+180,spray_13,spray,Monkey Watermelon,2,0,x_spray13,gif,13,0,0
+181,spray_14,spray,Ninja Off Da Perc,2,0,x_spray14,gif,14,0,0
+182,spray_15,spray,Eggwuh,1,0,x_spray15,gif,15,0,0
+183,spray_16,spray,John Xina,3,0,x_spray16,gif,16,0,0
+184,spray_17,spray,Blink,0,0,x_spray17,gif,17,0,0
+185,spray_19,spray,Cap,4,0,x_spray19,gif,19,0,0
+186,spray_20,spray,Patrick,0,0,x_spray20,gif,20,0,0
+187,spray_21,spray,Crusader,1,0,x_spray21,gif,21,0,0
+188,spray_22,spray,Mog,2,0,x_spray22,gif,22,0,0
+189,spray_23,spray,Jack Sparrow,2,0,x_spray23,gif,23,0,0
+190,spray_24,spray,The Method,1,0,x_spray24,gif,24,0,0
+191,spray_25,spray,The Salesman,2,0,x_spray25,gif,25,0,0
+192,spray_26,spray,Trump Mewing,3,0,x_spray26,gif,26,0,0
+193,spray_27,spray,GNU Compiler Collection,0,0,x_spray27,gif,27,0,0
+194,spray_28,spray,No Sex,1,0,x_spray28,gif,28,0,0
+195,spray_29,spray,Wizard Cat,3,0,x_spray29,gif,29,0,0
+196,spray_30,spray,Hey Putin,1,0,x_spray30,gif,30,0,0
+197,spray_31,spray,Tom Aura,3,0,x_spray31,gif,31,0,0
+198,spray_32,spray,Chick-fil-A,1,0,x_spray32,gif,32,0,0
+199,spray_33,spray,Clanker,0,0,x_spray33,gif,33,0,0
+200,spray_34,spray,Based,2,0,x_spray34,gif,34,0,0
+201,spray_35,spray,Cry Dance,1,0,x_spray35,gif,35,0,0
+202,spray_36,spray,Huzz,0,0,x_spray36,gif,36,0,0
+203,spray_37,spray,Get To Work,4,0,x_spray37,gif,37,0,0
+204,spray_38,spray,xQc Cope,3,0,x_spray38,gif,38,0,0
+205,spray_39,spray,5 Shekels,2,0,x_spray39,gif,39,0,0
+206,spray_40,spray,Agartha,3,0,x_spray40,gif,40,0,0
+207,spray_41,spray,Swarm It,2,0,x_spray41,gif,41,0,0

@@ -438,7 +438,7 @@ playerMainWeapon()
 
 	if (!self hasWeapon(weapon))
 	{
-		self giveWeapon(weapon);
+		self giveWeapon(weapon, IfUndef(self.pers["weapon_skin"], 0));
 		self giveMaxAmmo(weapon);
 	}
 	self switchToWeapon(weapon);
