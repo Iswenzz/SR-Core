@@ -3754,3 +3754,554 @@ RU_1_reaction_casualty_generic,2,voiceovers/RU/mp/RU_1_reaction_casualty_generic
 RU_1_reaction_casualty_generic,3,voiceovers/RU/mp/RU_1_reaction_casualty_generic_02.wav,0.7,0.7,,,,360,600,voice,streamed,,,master,all_mp,,,,,,,,
 RU_1_reaction_casualty_generic,4,voiceovers/RU/mp/RU_1_reaction_casualty_generic_03.wav,0.7,0.7,,,,360,600,voice,streamed,,,master,all_mp,,,,,,,,
 RU_1_threat_infantry_generic,1,voiceovers/RU/mp/RU_1_threat_infantry_generic_01.wav,0.7,0.7,,,,360,600,voice,streamed,,,master,all_mp,,,,,,,,
+emt_tree_palm_rustle,1,amb_emitters/emt_tree_palm_rustle01.wav,0.9,0.95,emitter,0.95,1.05,7,750,auto,,,rlooping,0.7,icbm scoutsniper armada,,,,,,,,
+emt_tree_palm_rustle,2,amb_emitters/emt_tree_palm_rustle02.wav,0.9,0.95,emitter,0.95,1.05,7,750,auto,,,rlooping,0.7,icbm scoutsniper armada,,,,,,,,
+emt_tree_palm_rustle,1,amb_emitters/emt_tree_palm_rustle01.wav,0.45,0.55,emitter,,,7,750,auto,,,rlooping,,all_mp,,,,,,,,
+emt_tree_palm_rustle,2,amb_emitters/emt_tree_palm_rustle02.wav,0.45,0.55,emitter,,,7,750,auto,,,rlooping,,all_mp,,,,,,,,
+emt_metal_rattle_dull,,amb_emitters/emt_mtl_rattle_dull.wav,0.45,0.6,emitter,,,7,650,voice,streamed,,rlooping,,aftermath,,,,weapon2,,,,
+emt_metal_rattle_dull,,amb_emitters/emt_mtl_rattle_dull.wav,0.45,0.6,emitter,0.9,0.9,7,650,voice,streamed,,rlooping,,scoutsniper sniperescape,,,,weapon2,,,,
+emt_metal_rattle_dull,,amb_emitters/emt_mtl_rattle_dull.wav,0.35,,emitter,0.9,0.9,7,650,voice,streamed,,rlooping,,all_mp,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.5,0.65,emitter,,,7,650,voice,streamed,,rlooping,,aftermath,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.45,0.6,emitter,,,7,1000,voice,streamed,,rlooping,,scoutsniper sniperescape,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.45,0.6,emitter,,,7,1200,voice,streamed,,rlooping,,hunted,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.55,0.65,emitter,,,96,1000,voice,streamed,,rlooping,,blackout,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.45,0.6,emitter,,,7,1000,voice,streamed,,rlooping,,coup,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.45,0.6,emitter,,,7,1000,voice,streamed,,rlooping,,killhouse,,,,weapon2,,,,
+emt_metal_rattle_pole,,amb_emitters/emt_mtl_rattle_pole.wav,0.3,,emitter,,,7,800,voice,streamed,,rlooping,,all_mp,,,,weapon2,,,,
+emt_metal_rattle_ring,,amb_emitters/emt_mtl_rattle_ring.wav,0.45,0.6,emitter,,,7,650,voice,streamed,,rlooping,,scoutsniper sniperescape,,,,weapon2,,,,
+emt_metal_rattle_ring,,amb_emitters/emt_mtl_rattle_ring.wav,0.45,0.6,emitter,,,7,650,voice,streamed,,rlooping,,aftermath,,,,weapon2,,,,
+emt_metal_rattle_ring,,amb_emitters/emt_mtl_rattle_ring.wav,0.4,,emitter,,,7,650,voice,streamed,,rlooping,,all_mp,,,,weapon2,,,,
+emt_metal_rattle_squeak,,amb_emitters/emt_mtl_rattle_squeak.wav,0.45,0.6,emitter,,,7,650,voice,streamed,,rlooping,,aftermath icbm,,,,weapon2,,,,
+emt_metal_rattle_squeak,,amb_emitters/emt_mtl_rattle_squeak.wav,0.45,0.6,emitter,,,7,650,voice,streamed,,rlooping,,blackout scoutsniper,,,,weapon2,,,,
+emt_metal_rattle_squeak,,amb_emitters/emt_mtl_rattle_squeak.wav,0.45,0.6,emitter,,,7,650,voice,,,rlooping,,sniperescape,,,,weapon2,,,,
+emt_metal_rattle_squeak,,amb_emitters/emt_mtl_rattle_squeak.wav,0.45,0.5,emitter,,,50,2000,voice,streamed,,rlooping,,hunted,,,,weapon2,,,,
+emt_metal_rattle_squeak,,amb_emitters/emt_mtl_rattle_squeak.wav,0.4,,emitter,,,50,1200,voice,streamed,,rlooping,,all_mp,,,,weapon2,,,,
+oldschool_pickup,,mp/mp_oldschool_pickup_01.wav,0.7,0.7,music,,,7,2400,auto,streamed,,,,all_mp,,,,,,,,
+emt_powerline_hum,,amb_emitters/emt_powerline_hum3_loop.wav,0.2,0.25,element,0.98,1.02,50,550,auto,streamed,,rlooping,,killhouse ,,,,,,,,
+emt_powerline_hum,,amb_emitters/emt_powerline_hum3_loop.wav,0.25,0.3,element,1,1,300,2000,auto,streamed,,rlooping,,icbm,,,,,,,,
+emt_powerline_hum,,amb_emitters/emt_powerline_hum3_loop.wav,0.3,0.3,element,1,1,300,2500,auto,streamed,,rlooping,,scoutsniper,,,,,,,,
+emt_powerline_hum,,amb_emitters/emt_powerline_hum3_loop.wav,0.45,0.45,element,1,1,100,1300,auto,streamed,,rlooping,,blackout,,,,,,,,
+emt_powerline_hum,,amb_emitters/emt_powerline_hum3_loop.wav,0.11,0.11,element,0.98,1.02,7,550,auto,streamed,,rlooping,,all_mp,,,,,,,,
+emt_fly_loop,,amb_emitters/emt_fly_loop3.wav,0.2,0.23,emitter,1,1,7,350,auto,streamed,,rlooping,,!all_mp,,,,,,,,
+emt_fly_loop,,amb_emitters/emt_fly_loop3.wav,0.3,,emitter,,,7,350,auto,streamed,,looping,,all_mp,,,,,,,,
+emt_distant_traffic,,amb_emitters/emt_distant_traffic1.wav,0.75,,emitter,,,1300,4100,voice,streamed,,rlooping,,killhouse,,,,,,,,
+emt_distant_traffic,,amb_emitters/emt_distant_traffic1.wav,0.5,,emitter,,,500,1500,voice,streamed,,rlooping,,all_mp,,,,,,,,
+ambient_citystreets_day,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_citystreets_day_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+ambient_crossfire,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_crossfire_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+ambient_pipeline,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_pipeline_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+ambient_middleeast_ext,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_middleeast_ext_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+weap_ak47_fire_plr,,weapons/ak47/weap_ak47_slst_3.wav,0.66,0.73,wpnplyr,0.9,1,500000,,local,,,,0.85,,,,,weapon2,,,,
+nightvision_wear_plr_default,,bodyfalls/Dive_Over_Wall01.wav,0.45,0.5,wpnplyr,1.3,1.4,7,500,reload2d,,,,,,,,,weapon2,,,,
+nightvision_remove_plr_default,,foley/foly_gear_land1.wav,0.5,0.6,wpnplyr,1,1.1,7,500,reload2d,,,,,,,,,weapon2,500,,,
+weap_ak47_lift_plr,,foley/wpfoly_ak47_reload_lift_v4.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_ak47_clipout_plr,,foley/wpfoly_ak47_reload_clipout_v5.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_ak47_clipin_plr,,foley/wpfoly_ak47_reload_clipin_v4.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_ak47_chamber_plr,,foley/wpfoly_ak47_reload_chamber_v4.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m9_clipout_plr,,foley/wpfoly_beretta9mm_reload_clipout_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,200,,,
+weap_m9_clipin_plr,,foley/wpfoly_beretta9mm_reload_clipin_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,200,,,
+weap_m9_chamber_plr,,foley/wpfoly_beretta9mm_reload_chamber_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,200,,,
+weap_m1911colt_clift_plr,,foley/wpfoly_colt1911_reload_lift_v1.wav,0.5,0.55,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m1911colt_clipout_plr,,foley/wpfoly_colt1911_reload_clipout_v1.wav,0.5,0.55,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m1911colt_clipin_plr,,foley/wpfoly_colt1911_reload_clipin_v1.wav,0.5,0.55,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_m1911colt_chamber_plr,,foley/wpfoly_colt1911_reload_chamber_v1.wav,0.5,0.55,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+nightvision_wear_npc_default,,bodyfalls/Dive_Over_Wall01.wav,1,1,wpnai,1,1,35,8400,body,,,,0.7,,,,,weapon4,,,,
+nightvision_remove_npc_default,,foley/foly_gear_land1.wav,0.45,0.5,wpnai,1,1,35,8400,body,,,,0.7,,,,,weapon4,500,,,
+weap_usp45_lift_plr,,foley/wpfoly_usp_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_usp45_clipout_plr,,foley/wpfoly_usp_reload_clipout_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_usp45_clipin_plr,,foley/wpfoly_usp_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+ambient_cargoshipmp_ext,,ambient/amb_farm_rain_day0v3_lr.mp3,0.21,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_cargoshipmp_ext_sur,,,amb_front,nowetlevel fulldrylevel,0.5
+weap_de50_clift_plr,,foley/wpfoly_colt1911_reload_lift_v1.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_de50_clipout_plr,,foley/wpfoly_de50_reload_clipout_v1.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_de50_clipin_plr,,foley/wpfoly_de50_reload_clipin_v1.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_de50_chamber_plr,,foley/wpfoly_de50_reload_chamber_v1.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+ambient_crash,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_crash_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+weap_m249saw_fire_plr,,weapons/m249/weap_m249_slst_1.wav,0.77,0.84,wpnplyr,0.65,0.75,500000,,local,,,,0.85,,,,,weapon2,,,,
+weap_m249saw_open_plr,,foley/wpfoly_m249_reload_open_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m249saw_clipout_plr,,foley/wpfoly_m249_reload_clipout_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m249saw_clipin_plr,,foley/wpfoly_m249_reload_clipin_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m249saw_close_plr,,foley/wpfoly_m249_reload_close_v2.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m249saw_chamber_plr,,foley/wpfoly_m249_reload_chamber_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+hind_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.85,scoutsniper,,,,,,,,
+hind_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.85,jeepride,,,,,,,,
+hind_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.8,launchfacility_a launchfacility_b,,,,,,,,
+hind_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.85,helicopter_crash,,,,,,,,
+hind_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.85,all_mp,,,,,,,,
+UK_mp_stm_enemydown,1,null.wav,0.7,0.7,,,,360,600,voice,,,,master,all_mp,,,,,,,,
+US_mp_rsp_tooklongenough,1,null.wav,0.7,0.7,,,,360,600,voice,,,,master,all_mp,,,,,,,,
+RU_mp_rsp_tooklongenough,1,null.wav,0.7,0.7,,,,360,600,voice,,,,master,all_mp,,,,,,,,
+cobra_helicopter_damaged,,null.wav,0.1,0.1,explosion,1,1,500,8000,auto2,,,,0.85,all_mp,,,,,,,,
+AB_mp_rsp_tooklongenough,1,null.wav,0.7,0.7,,,,360,600,voice,,,,master,all_mp,,,,,,,,
+mortar_incoming_old,1,explosions/incoming06.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_incoming_old,2,explosions/incoming02.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_incoming_old,3,explosions/incoming03.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_incoming_old,4,explosions/incoming07.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_incoming_old,5,explosions/incoming01.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_incoming_old,6,explosions/incoming09.wav,0.5,0.65,explosion,0.9,1.2,4000,8000,effects1,streamed,,,0.7,,,,,,,,,
+mortar_explosion,1,explosions/mortar_dirt01.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+mortar_explosion,2,explosions/mortar_dirt02.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+mortar_explosion,3,explosions/mortar_dirt03.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+mortar_explosion,4,explosions/mortar_dirt04.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+mortar_explosion,5,explosions/mortar_dirt05.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+mortar_explosion,6,explosions/mortar_dirt06.wav,0.6,0.75,explosion,0.8,1.2,4000,12000,effects1,streamed,,,0.5,,,,,,,,,0.3
+ambient_citystreets_night,,ambient/amb_chech_night1v3_lr.mp3,0.15,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_citystreets_night_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+weap_rpg_lift_plr,,foley/wpfoly_rpg_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rpg_insert_plr,,foley/wpfoly_rpg_reload_insert_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rpg_twist_plr,,foley/wpfoly_rpg_reload_twist_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+ui_screen_trans_in,,user_interface/ui_screen_in1.wav,0.001,,interface,1,,500000,,menu,,,,,,,,,,,,,
+ui_screen_trans_out,,user_interface/ui_screen_out1.wav,0.001,,interface,1,,500000,,menu,,,,,,,,,,,,,
+ui_camera_whoosh_in,,user_interface/ui_camera_whoosh_in4.wav,0.2,,interface,1,,500000,,local,streamed,,,0.2,,,,,,,ambience,,0.2
+fire_barrel_small,1,fire/fire_woodtrash_small1v2res.wav,0.5,0.55,explosion,1,1.1,7,400,auto,,,rlooping,0.85,,,,,,,,,
+fire_barrel_small,2,fire/fire_woodtrash_small2v2res.wav,0.5,0.55,explosion,1,1.1,7,400,auto,,,rlooping,0.85,,,,,,,,,
+fire_dumpster_medium,,fire/fire_metal_med1v2res.wav,0.45,0.48,explosion,0.95,1.05,7,550,auto,,,rlooping,0.8,,,,,,,,,
+smallfire,,fire/Fire_Sm_loop01.wav,0.5,0.5,na,0.82,0.82,7,600,auto,,,rlooping,,,,,,,,,,
+slide_advance,,null.wav,0.75,1,na,1,1,,,local,,,,,,,,,,,,,
+stop_voice,,null.wav,0.99,0.99,voiceover,,,360,6000,voice,,,,,,,,,,,,,
+intelligence_pickup,,items/pickup_laptop_intelligence1.wav,0.85,0.85,na,1,1,60,120,item,,,,,,,,,,,,,
+claymore_activated_SP,,misc/metal_click.wav,0.8,0.94,na,1,1,50000,,auto,,,,0.7,,,,,,,,,
+wood_break,1,null.wav,0.45,0.45,na,0.9,1.05,500,1500,,,,,,,,,,,,,,
+explo_plant_rand,,misc/Bomb_plant_notick02.wav,0.45,0.53,na,,,700,1500,item,,,,,,,,,,,,,
+veh_glass_break_small,1,explosions/glass_break_automobile_sml01.wav,0.7,0.8,impact,0.9,1.1,7,2500,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_small,2,explosions/glass_break_automobile_sml02.wav,0.7,0.8,impact,0.9,1.1,7,2500,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_small,3,explosions/glass_break_automobile_sml03.wav,0.7,0.8,impact,0.9,1.1,7,2500,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_small,4,explosions/glass_break_automobile_sml04.wav,0.7,0.8,impact,0.9,1.1,7,2500,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_large,1,explosions/glass_break_automobile_med01.wav,0.7,0.8,explosion,0.9,1.1,7,3600,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_large,2,explosions/glass_break_automobile_med02.wav,0.7,0.8,explosion,0.9,1.1,7,3600,auto,,,,,,,,,weapon2,,,,
+veh_glass_break_large,3,explosions/glass_break_automobile_med03.wav,0.7,0.8,explosion,0.9,1.1,7,3600,auto,,,,,,,,,weapon2,,,,
+veh_tire_deflate,1,explosions/veh_tire_expl_blowout1.wav,0.95,0.95,na,0.95,1.05,7,3600,auto,,,,,,,,veh_tire_deflate_layer,,10,,,0.4
+veh_tire_deflate,2,explosions/veh_tire_expl_blowout2.wav,0.95,0.95,na,0.95,1.05,7,3600,auto,,,,,,,,veh_tire_deflate_layer,,10,,,0.4
+veh_tire_deflate,3,explosions/veh_tire_expl_blowout3.wav,0.95,0.95,na,0.95,1.05,7,3600,auto,,,,,,,,veh_tire_deflate_layer,,10,,,0.4
+hind_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,8000,weapon,,,,0.85,scoutsniper,,,hind_helicopter_hit_2,,,,,0.3
+hind_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,8000,weapon,,,,0.85,jeepride,,,hind_helicopter_hit_2,,,,,0.3
+hind_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,15000,weapon,,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_hit_2,,,,,0.3
+hind_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,15000,weapon,,,,0.85,helicopter_crash,,,hind_helicopter_hit_2,,,,,0.3
+hind_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,8000,weapon,,,,0.85,all_mp,,,hind_helicopter_hit_2,,,,,0.3
+hind_helicopter_dying_loop,,explosions/helicopter_spindown_stream1.wav,0.6,0.8,max,0.95,1,450,8000,voice,streamed,,rlooping,0.85,scoutsniper,,,hind_helicopter_dying_layer,,,,,0.6
+hind_helicopter_dying_loop,,explosions/helicopter_spindown_stream1.wav,0.1,0.1,max,0.95,1,450,8000,voice,streamed,,rlooping,0.85,jeepride,,,hind_helicopter_dying_layer,,,,,0.6
+hind_helicopter_dying_loop,,explosions/helicopter_spindown_stream1.wav,0.6,0.6,max,0.95,1,450,15000,voice,streamed,,rlooping,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_dying_layer,helicopter1,,,,0.6
+hind_helicopter_dying_loop,,explosions/helicopter_spindown_stream1.wav,0.6,0.8,max,0.95,1,450,15000,voice,streamed,,rlooping,0.85,helicopter_crash,,,hind_helicopter_dying_layer,,,,,0.6
+hind_helicopter_dying_loop,,explosions/helicopter_spindown_mp1.wav,0.6,0.8,max,0.95,1,450,4500,voice,,,looping,0.85,all_mp,,,hind_helicopter_dying_layer,,,,,0.6
+hind_helicopter_dying_layer,,vehicles/veh_helicopter_damaged4.wav,1,1,max,1,1,500,15000,vehicle,streamed,,rlooping,0.85,scoutsniper,,,,,,,,0.5
+hind_helicopter_dying_layer,,vehicles/veh_helicopter_damaged1.wav,1,1,max,1,1,500,15000,vehicle,streamed,,rlooping,0.85,jeepride,,,,,,,,0.5
+hind_helicopter_dying_layer,,vehicles/veh_helicopter_damaged4.wav,1,1,max,1,1,500,15000,vehicle,streamed,,rlooping,0.8,launchfacility_a launchfacility_b,,,,helicopter1,,,,0.5
+hind_helicopter_dying_layer,,vehicles/veh_helicopter_damaged4.wav,1,1,max,1,1,500,15000,vehicle,streamed,,rlooping,0.85,helicopter_crash,,,,,,,,0.5
+hind_helicopter_dying_layer,,vehicles/veh_helicopter_damaged1.wav,1,1,vehicle,1,1,500,8000,vehicle,streamed,,looping,0.85,all_mp,,,,,,,,0.5
+hind_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.85,scoutsniper,,,hind_helicopter_crash_dist,,,,,0.9
+hind_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.85,jeepride,,,hind_helicopter_crash_dist,,,,,0.9
+hind_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_dist,,,,,0.9
+hind_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.85,helicopter_crash,,,hind_helicopter_crash_dist,,,,,0.9
+hind_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.85,all_mp,,,hind_helicopter_crash_dist,,,,,0.9
+explo_rock,1,explosions/explo_rock01.wav,1,1,explosion,0.8,0.9,750,6000,voice,,,,0.7,,,,,,,,,0.5
+explo_rock,2,explosions/explo_rock02.wav,1,1,explosion,0.8,0.9,750,6000,voice,,,,0.7,,,,,,,,,0.5
+tank_reload,,vehicles/tank_reload.wav,0.8,0.8,vehicle,1,1,200,2000,auto,,,,,,,,,,,,,
+generic_death_falling,1,voiceovers/generic/falls/deathfall1.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,2,voiceovers/generic/falls/deathfall2.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,3,voiceovers/generic/falls/deathfall3.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,4,voiceovers/generic/falls/deathfall4.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,5,voiceovers/generic/falls/deathfall5.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,6,voiceovers/generic/falls/deathfall6.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,7,voiceovers/generic/falls/deathfall7.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,1.5,,,,,,,reaction,,,,
+generic_death_falling,8,voiceovers/generic/AB2/ab2_death_01.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,,,,,,,,reaction,,,,
+generic_death_falling,9,voiceovers/generic/AB2/ab2_death_04.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,,,,,,,,reaction,,,,
+generic_death_falling,10,voiceovers/generic/AB2/ab2_death_07.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,,,,,,,,reaction,,,,
+generic_death_falling,11,voiceovers/generic/AB3/ab3_death_02.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,,,,,,,,reaction,,,,
+generic_death_falling,12,voiceovers/generic/AB3/ab3_death_03.wav,0.93,0.93,reactionax,,,50,3200,voice,streamed,,,,,,,,reaction,,,,
+MP_hit_alert,,misc/mp_hit_indication_3c.wav,1,1,max,1,1,,,auto2d,,,,,all_mp,,,,,35,,nowetlevel fulldrylevel,
+MP_bomb_plant,,misc/MP_plant.wav,1,,na,0.9,1.05,150,2000,,,,,,all_mp,,,,,,,,
+MP_bomb_defuse,,misc/MP_defuse.wav,1,,na,0.9,1.05,150,2000,,,,,,all_mp,,,,,,,,
+ui_mp_suitcasebomb_timer,,user_interface/ui_suitcase_bomb_counter.wav,0.6,0.6,max,1,1,,,auto2d,,,,,all_mp,,,,,,,nowetlevel fulldrylevel,
+mp_challenge_complete,,mp/mp_challengecomplete_metal.wav,1,,music,,,,,auto2d,streamed,,,master,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_killstreak_heli,,mp/mp_killstrk_heliaway.wav,1,,max,,,,,auto2d,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_killstreak_jet,,mp/mp_killstrk_jetstart.wav,1,,max,,,,,auto2d,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_killstreak_radar,,mp/mp_killstrk_radar.wav,1,,max,,,,,auto2d,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suitcase_pickup,,mp/mp_suitcase_pickup02.wav,1,,music,,,,,auto2d,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_last_stand,,mp/mp_last_stand.wav,1,,music,,,,,auto2d,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+oldschool_return,,mp/mp_oldschool_spawn_01.wav,0.5,0.5,music,,,7,2400,auto,streamed,,,,all_mp,,,,,,,,
+mp_spawn_opfor,,music/HGW_mp_spawn_opfor.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_spawn_sas,,music/HGW_mp_spawn_sas.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_spawn_soviet,,music/HGW_mp_spawn_russia.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_spawn_usa,,music/HGW_mp_spawn_usa.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_01,,music/HGW_mp_suspense_01.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_02,,music/HGW_mp_suspense_02.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_03,,music/HGW_mp_suspense_03.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_04,,music/HGW_mp_suspense_04.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_05,,music/HGW_mp_suspense_05.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_suspense_06,,music/HGW_mp_suspense_02.mp3,0.29,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_time_running_out_losing,,music/HGW_mp_time_lose.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_time_running_out_winning,,music/HGW_mp_time_win.mp3,0.5,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_victory_opfor,,music/HGW_mp_victory_opfor.mp3,0.6,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_victory_sas,,music/HGW_mp_victory_sas.mp3,0.6,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_victory_soviet,,music/LC_mp_victory_soviet.mp3,0.6,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_victory_usa,,music/HGW_mp_victory_usa.mp3,0.6,,music,,,,,music,streamed,,,,all_mp,,,,,,music,nowetlevel fulldrylevel,
+mp_hind_helicopter,,vehicles/veh_hind_move_v3.wav,1,,vehicle,1,,450,8000,vehicle,streamed,,rlooping,0.85,all_mp,,,,helicopter1,,,,0.5
+weap_hind_missile_fire,,cobra/weap_lau61c_fire.wav,0.9,0.95,wpnplyr,1,1.1,360,12000,weapon,,,,,all_mp,,,,,,,,
+cobra_helicopter_hit,,explosions/expl_heli_hit1.wav,0.9,1,explosion,0.95,1.05,500,8000,weapon,,,,0.85,all_mp,,,cobra_helicopter_hit_2,,,,,0.3
+cobra_helicopter_dying_loop,,explosions/helicopter_spindown_mp1.wav,0.6,0.8,max,0.95,1,450,4500,voice,,,looping,0.85,all_mp,,,cobra_helicopter_dying_layer,,,,,0.6
+cobra_helicopter_dying_layer,,vehicles/veh_helicopter_damaged3.wav,1,1,vehicle,1,1,500,8000,vehicle,streamed,,looping,0.85,all_mp,,,,,,,,0.5
+cobra_helicopter_crash,,explosions/expl_heli_crash_big1.wav,1,1,explosion,1,1,1000,8000,effects1,,,,0.85,all_mp,,,cobra_helicopter_crash_dist,,,,,0.9
+mp_war_objective_taken,,misc/stv_flag_stolen.wav,1,1,,1,1,,,auto2d,streamed,,,,all_mp,,,,,,,,
+mp_war_objective_lost,,misc/stv_enemy_flag_stolen.wav,1,1,,1,1,,,auto2d,streamed,,,,all_mp,,,,,,,,
+weap_m16_lift_plr,,foley/wpfoly_m4_reload_lift.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_m4silenced_fire_plr,,weapons/m4/weap_m4_silencer_slst_1x.wav,0.5,0.55,wpnplyr,0.93,1.03,500000,,local,,,,0.85,,,,,weapon2,,,,
+weap_m203_reload_npc,,null.wav,0.55,0.6,wpnai,1,1,7,500,reload,,,,0.7,all_mp,,,weap_m203_chamber_close_npc,weapon2,,,,
+projectile_bounce_default,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_default,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_default,3,weapons/grenade/Grenade_Bounce_Stone03.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_default,4,weapons/grenade/Grenade_Bounce_Stone04.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_default,5,weapons/grenade/Grenade_Bounce_Stone05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_bark,1,weapons/grenade/Grenade_Bounce_Wood05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_bark,2,weapons/grenade/Grenade_Bounce_Wood06.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_bark,3,weapons/grenade/Grenade_Bounce_Wood07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_brick,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_brick,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_brick,3,weapons/grenade/Grenade_Bounce_Stone03.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_brick,4,weapons/grenade/Grenade_Bounce_Stone04.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_brick,5,weapons/grenade/Grenade_Bounce_Stone05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_carpet,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_cloth,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.5,0.6,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_concrete,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_concrete,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_concrete,3,weapons/grenade/Grenade_Bounce_Stone03.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_concrete,4,weapons/grenade/Grenade_Bounce_Stone04.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_concrete,5,weapons/grenade/Grenade_Bounce_Stone05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_dirt,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_dirt,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_flesh,,misc/potato_hit_brick02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_foliage,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_foliage,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_glass,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.5,0.6,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_grass,1,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_grass,2,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_gravel,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_gravel,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_ice,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.5,0.6,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_metal,,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_mud,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_paper,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.5,0.6,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_plaster,,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rock,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rock,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rock,3,weapons/grenade/Grenade_Bounce_Stone03.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rock,4,weapons/grenade/Grenade_Bounce_Stone04.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rock,5,weapons/grenade/Grenade_Bounce_Stone05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_sand,1,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_sand,2,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_snow,1,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_snow,2,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_water,,footsteps/foot_water_shallow1.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_wood,1,weapons/grenade/Grenade_Bounce_Wood05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_wood,2,weapons/grenade/Grenade_Bounce_Wood06.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_wood,3,weapons/grenade/Grenade_Bounce_Wood07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_asphalt,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_asphalt,2,weapons/grenade/Grenade_Bounce_Stone02.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_asphalt,3,weapons/grenade/Grenade_Bounce_Stone03.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_asphalt,4,weapons/grenade/Grenade_Bounce_Stone04.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_asphalt,5,weapons/grenade/Grenade_Bounce_Stone05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_ceramic,,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_plastic,,weapons/grenade/Grenade_Bounce_Wood05.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_rubber,,weapons/grenade/Grenade_Bounce_Earth07.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_cushion,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_fruit,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+projectile_bounce_paintedmetal,1,weapons/grenade/Grenade_Bounce_Stone01.wav,0.85,0.95,na,0.9,0.95,10,1500,auto,,,,,,,,,weapon_grenadebounce,,,,
+weap_g36c_fire_plr,,weapons/g36/weap_g36_slst_1.wav,0.66,0.73,wpnplyr,1.1,1.2,500000,,local,,,,0.85,,,,,weapon2,,,,
+weap_g36_lift_plr,,foley/wpfoly_g36_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g36_clipout_plr,,foley/wpfoly_g36_reload_clipout_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g36_clipin_plr,,foley/wpfoly_g36_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_g36_chamber_plr,,foley/wpfoly_g36_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m16_fire_plr,,weapons/m4/weap_m4_slst_1c4.wav,0.72,0.79,wpnplyr,0.8,0.9,500000,,local,,,,0.85,,,,,weapon2,,,,
+weap_m16_clipout_plr,,foley/wpfoly_m4_reload_clipout.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m16_clipin_plr,,foley/wpfoly_m4_reload_clipin.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m16_chamber_close_plr,,foley/wpfoly_m4_reload_chamber.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+ambient_farm,,ambient/amb_farm_rain_day0v3_lr.mp3,0.21,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_farm_sur,,,amb_front,nowetlevel fulldrylevel,0.5
+weap_ak47_switch_grenade,,misc/pu_weapon01.wav,0.15,0.2,wpnplyr,0.9,0.9,7,500,auto2d,,,,0.85,,,,,,,,,
+weap_ak47_switch_back,,misc/pu_weapon01.wav,0.15,0.2,wpnplyr,0.9,0.9,7,500,auto2d,,,,0.85,,,,,,,,,
+weap_gp25_chamber_plr,,foley/wpfoly_ak47gp25_grnd_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,125,,,
+weap_dragunovsniper_lift_plr,,foley/wpfoly_dragunov_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_dragunovsniper_clipout_plr,,foley/wpfoly_dragunov_reload_clipout_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_dragunovsniper_clipin_plr,,foley/wpfoly_dragunov_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_dragunovsniper_chamber_plr,,foley/wpfoly_dragunov_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g3_lift_plr,,foley/wpfoly_g3_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g3_clipout_plr,,foley/wpfoly_g3_reload_clipout_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g3_clipin_plr,,foley/wpfoly_g3_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_g3_chamber_plr,,foley/wpfoly_g3_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rem700_start_plr,,foley/wpfoly_m40a3_start_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rem700_loop_plr,1,foley/wpfoly_m40a3_loop_v1.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rem700_loop_plr,2,foley/wpfoly_m40a3_loop_v2.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rem700_end_plr,,foley/wpfoly_m40a3_end_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_mp5_clipout_plr,,foley/wpfoly_mp5_reload_clipout_v4.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_mp5_clipin_plr,,foley/wpfoly_mp5_reload_clipin_v4.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_mp5_chamber_plr,,foley/wpfoly_mp5_reload_chamber_v3.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_winch1200_loop_plr,,foley/wpfoly_winchester_reload_loop_v1.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_winch1200_pump_plr,,foley/wpfoly_winchester_reload_pump_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_rpd_lift_plr,,foley/wpfoly_rpd_reload_lift_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_open_plr,,foley/wpfoly_rpd_reload_open_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_clipout_plr,,foley/wpfoly_rpd_reload_clipout_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_clipin_plr,,foley/wpfoly_rpd_reload_clipin_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_close_plr,,foley/wpfoly_rpd_reload_close_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_hit_plr,,foley/wpfoly_rpd_reload_hit_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_chamber_plr,,foley/wpfoly_rpd_reload_chamber_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_raise_plr,,foley/wpfoly_m60_reload_raise_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_rpd_drop_plr,,foley/wpfoly_m60_reload_drop_v1.wav,0.65,0.7,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_skorpion_lift_plr,,foley/wpfoly_skorpion_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_skorpion_clipout_plr,,foley/wpfoly_skorpion_reload_clipout_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_skorpion_clipin_plr,,foley/wpfoly_skorpion_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_skorpion_chamber_close_plr,,foley/wpfoly_skorpion_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+explo_tree_layer,1,weapons/grenade/mrk_grenade_2.wav,1,1,explosion,0.8,0.9,750,6000,auto,,,,,,,,,,,,,0.5
+explo_tree_layer,2,weapons/grenade/mrk_grenade_3.wav,1,1,explosion,0.8,0.9,750,6000,auto,,,,,,,,,,,,,0.5
+explo_tree_layer,3,weapons/grenade/mrk_grenade_4.wav,1,1,explosion,0.8,0.9,750,6000,auto,,,,,,,,,,,,,0.5
+explo_tree_layer,4,weapons/grenade/mrk_grenade_5.wav,1,1,explosion,0.8,0.9,750,6000,auto,,,,,,,,,,,,,0.5
+weap_m4m16_switch_grenade,,misc/pu_weapon01.wav,0.15,0.2,wpnplyr,0.9,0.9,7,500,auto2d,,,,0.85,,,,,,,,,
+weap_m4m16_switch_back,,misc/pu_weapon01.wav,0.15,0.2,wpnplyr,0.9,0.9,7,500,auto2d,,,,0.85,,,,,,,,,
+weap_m203_chamber_open_plr,,foley/wpfoly_m203_chamber_open_v12.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,125,,,
+weap_m203_chamber_close_plr,,foley/wpfoly_m203_chamber_close_v12.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,125,,,
+weap_m203_load_plr,,foley/wpfoly_m203_load_v12.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,125,,,
+weap_javelin_raise_plr,,foley/wpfoly_at4_raise_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_javelin_drop_plr,,foley/wpfoly_at4_drop_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_mp5sd_clipout_plr,,foley/wpfoly_mp5_reload_clipout_v4.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_mp5sd_clipin_plr,,foley/wpfoly_mp5_reload_clipin_v4.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_mp5sd_chamber_plr,,foley/wpfoly_mp5_reload_chamber_v3.wav,0.45,0.5,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_m4benelli_start_plr,,foley/wpfoly_m4ben_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m4benelli_loop_plr,,foley/wpfoly_m4ben_reload_loop_v1.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m4benelli_end_plr,,foley/wpfoly_m4ben_reload_end_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_javelin_first_lift_plr,,foley/wpfoly_javelin_pickup_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_javelin_first_cap_plr,,foley/wpfoly_javelin_pickup_removecap_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_javelin_lift_plr,,foley/wpfoly_javelin_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_javelin_tube_plr,,foley/wpfoly_javelin_reload_tube_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_at4_fire_plr,,weapons/rpg7/weap_rpg7_sl_2.wav,0.94,0.99,wpnplyr,0.75,0.85,500000,,local,,,,0.85,,,,weap_rpg_fire_plr_layer,weapon2,,,,
+weap_at4_raise_first_plr,,foley/wpfoly_at4_raise_first_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_at4_raise_plr,,foley/wpfoly_at4_raise_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_at4_drop_plr,,foley/wpfoly_at4_drop_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m14sniper_lift_plr,,foley/wpfoly_m14_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_m14sniper_clipout_plr,,foley/wpfoly_m14_reload_clipout_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m14sniper_clipin_plr,,foley/wpfoly_m14_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m14sniper_clipin_tac_plr,,foley/wpfoly_m14_reload_clipin_tac_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m14sniper_chamber_close_plr,,foley/wpfoly_m14_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_winch1200_start_plr,,foley/wpfoly_winchester_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_winch1200_end_plr,,foley/wpfoly_m4ben_reload_end_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+ambient_convoy,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_convoy_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+glass_break,1,glass/glass02.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+glass_break,2,glass/glass04.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+glass_break,3,glass/glass05.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+glass_break,4,glass/glass06.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+glass_break,5,glass/glass07.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+glass_break,6,glass/glass08.wav,0.67,0.8,na,0.9,1.05,120,600,,streamed,,,,,,,,,,,,
+ambient_dusk,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_dusk_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+flashbang_tinnitus_loop,,weapons/grenade/weap_flashbang_tone.wav,0.65,,max,,,,,shellshock,streamed,,looping,,,,,,,,ambience,,
+flashbang_tinnitus_loop_silent,,weapons/grenade/weap_flashbang_tone.wav,0,,max,,,,,shellshock,streamed,,looping,,,,,,,,ambience,,
+flashbang_tinnitus_end,,null.wav,0.95,,max,,,,,announcer,,,,,,,,,,,,,
+flashbang_tinnitus_abort,,null.wav,0,,max,,,,,announcer,,,,,,,,,,,,,
+weap_m40a3sniper_start_plr,,foley/wpfoly_m40a3_start_v2.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m40a3sniper_loop_plr,1,foley/wpfoly_m40a3_loop_v1.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m40a3sniper_loop_plr,2,foley/wpfoly_m40a3_loop_v2.wav,0.55,0.6,wpnplyr,0.95,1.05,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m40a3sniper_end_plr,,foley/wpfoly_m40a3_end_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+artillery_incoming,1,explosions/elm_artillery_incoming01.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,2,explosions/elm_artillery_incoming02.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,3,explosions/elm_artillery_incoming03.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,4,explosions/elm_artillery_incoming04.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,5,explosions/elm_artillery_incoming05.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,6,explosions/elm_artillery_incoming06.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,7,explosions/elm_artillery_incoming07.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,8,explosions/elm_artillery_incoming08.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,9,explosions/elm_artillery_incoming09.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,10,explosions/elm_artillery_incoming10.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,11,explosions/elm_artillery_incoming11.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,12,explosions/elm_artillery_incoming12.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+artillery_incoming,13,explosions/elm_artillery_incoming13.wav,0.57,0.68,explosion,0.9,0.9,4000,8000,auto,streamed,,,0.7,,,,,,,,,
+weap_ak74_reload_npc,,foley/wpfoly_ak74u_reload_clipout_v5.wav,0.55,0.6,wpnai,1,1,7,500,reload,,,,0.7,all_mp,,,weap_ak74_clipin_npc,weapon2,50,,,
+window_entry_glass_med,1,explosions/glass_window_break_med1.wav,0.8,0.9,explosion,0.9,1.1,200,3000,auto,streamed,,,0.8,,,,,,,,,0.2
+window_entry_glass_med,2,explosions/glass_window_break_med2.wav,0.8,0.9,explosion,0.9,1.1,200,3000,auto,streamed,,,0.8,,,,,,,,,0.2
+window_entry_glass_med,3,explosions/glass_window_break_med3.wav,0.8,0.9,explosion,0.9,1.1,200,3000,auto,streamed,,,0.8,,,,,,,,,0.2
+weap_p90_first_lift_plr,,foley/wpfoly_p90_pickup_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_first_chamber_plr,,foley/wpfoly_p90_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_lift_plr,,foley/wpfoly_p90_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_clipout_plr,,foley/wpfoly_p90_reload_clipout_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_clipin_plr,,foley/wpfoly_p90_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_hit_plr,,foley/wpfoly_p90_reload_hit_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_p90_chamber_plr,,foley/wpfoly_p90_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_ak74_fire_plr,,weapons/ak74u/weap_ak74_slst_1.wav,0.66,0.73,wpnplyr,1,1.1,500000,,local,,,,0.85,,,,,weapon2,,,,
+ambient_strike_day,,ambient/amb_middle_east1v7_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_strike_day_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+weap_m82_lift_plr,,foley/wpfoly_m82_reload_lift_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,100,,,
+weap_m82_clipout_plr,,foley/wpfoly_m82_reload_clipout_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m82_clipin_plr,,foley/wpfoly_m82_reload_clipin_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+weap_m82_chamber_close_plr,,foley/wpfoly_m82_reload_chamber_v1.wav,0.55,0.6,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,,,,
+elm_owl,1,amb_elements/elm_owl1.wav,0.08,0.16,element,0.95,1.05,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_owl,2,amb_elements/elm_owl2.wav,0.08,0.16,element,0.95,1.05,100000,,element,streamed,,,0.5,,,,,,,,,
+grenade_explode_metal,1,weapons/grenade/mrk_grenade_2.wav,0.93,0.98,explosion,0.9,1,200,6000,effects1,,,,0.5,,,,grenade_explode_layer,,,,,0.6
+grenade_explode_metal,2,weapons/grenade/mrk_grenade_3.wav,0.93,0.98,explosion,0.9,1,200,6000,effects1,,,,0.5,,,,grenade_explode_layer,,,,,0.6
+grenade_explode_metal,3,weapons/grenade/mrk_grenade_4.wav,0.93,0.98,explosion,0.9,1,200,6000,effects1,,,,0.5,,,,grenade_explode_layer,,,,,0.6
+grenade_explode_metal,4,weapons/grenade/mrk_grenade_5.wav,0.93,0.98,explosion,0.9,1,200,6000,effects1,,,,0.5,,,,grenade_explode_layer,,,,,0.6
+weap_mp5_fire_plr,,weapons/mp5/weap_mp5_slst_4.wav,0.72,0.79,wpnplyr,0.95,1.05,500000,,local,,,,0.85,,,,,weapon2,,,,
+wall_crumble,,misc/mrk_wallcrumble08.wav,1,1,na,1,1,1000,15000,auto,streamed,,,,,,,,,,,,
+weap_skorpion_fire_plr,,weapons/skorpion/weap_skorpion_slst_2.wav,0.74,0.79,wpnplyr,1.2,1.3,500000,,local,,,,0.85,,,,,weapon2,,,,
+exp_suitcase_bomb_stereo,,explosions/exp_suitcase_bomb_stereo_sweet1.wav,0.95,0.95,max,0.95,1.05,40000,50000,local2,streamed,,,,all_mp,,,exp_suitcase_bomb_secondary,,100,ambience,,0.3
+fast_artillery_round,1,explosions/artillery_incoming01.wav,0.7,0.8,explosion,0.8,1.2,7,500000,auto,streamed,,,0.5,!all_mp,,,,,,,,
+fast_artillery_round,2,explosions/artillery_incoming02.wav,0.7,0.8,explosion,0.8,1.2,7,500000,auto,streamed,,,0.5,!all_mp,,,,,,,,
+fast_artillery_round,3,explosions/artillery_incoming03.wav,0.7,0.8,explosion,0.8,1.2,7,500000,auto,streamed,,,0.5,!all_mp,,,,,,,,
+fast_artillery_round,4,explosions/artillery_incoming04.wav,0.7,0.8,explosion,0.8,1.2,7,500000,auto,streamed,,,0.5,!all_mp,,,,,,,,
+fast_artillery_round,5,explosions/artillery_incoming05.wav,0.7,0.8,explosion,0.8,1.2,7,500000,auto,streamed,,,0.5,!all_mp,,,,,,,,
+fast_artillery_round,1,explosions/artillery_incoming01.wav,0.7,0.8,explosion,0.8,1.2,50,15000,auto,streamed,,,0.5,all_mp,,,,,,,,
+fast_artillery_round,2,explosions/artillery_incoming02.wav,0.7,0.8,explosion,0.8,1.2,50,15000,auto,streamed,,,0.5,all_mp,,,,,,,,
+fast_artillery_round,3,explosions/artillery_incoming03.wav,0.7,0.8,explosion,0.8,1.2,50,15000,auto,streamed,,,0.5,all_mp,,,,,,,,
+fast_artillery_round,4,explosions/artillery_incoming04.wav,0.7,0.8,explosion,0.8,1.2,50,15000,auto,streamed,,,0.5,all_mp,,,,,,,,
+fast_artillery_round,5,explosions/artillery_incoming05.wav,0.7,0.8,explosion,0.8,1.2,50,15000,auto,streamed,,,0.5,all_mp,,,,,,,,
+elm_helicopter_flyover_med,1,amb_elements/elm_heli_flyover1.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,2,amb_elements/elm_heli_flyover2.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,3,amb_elements/elm_heli_flyover3.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,4,amb_elements/elm_heli_flyover4.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,5,amb_elements/elm_heli_flyover5.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,6,amb_elements/elm_heli_flyover6.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+elm_helicopter_flyover_med,7,amb_elements/elm_heli_flyover7.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,
+ambient_overgrown_day,,ambient/amb_mountain_noanml_day0v1_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_overgrown_day_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+weap_m60_lift_plr,,foley/wpfoly_m60_reload_lift_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_open_plr,,foley/wpfoly_m60_reload_open_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_clipout_plr,,foley/wpfoly_m60_reload_clipout_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_clipin_plr,,foley/wpfoly_m60_reload_clipin_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_close_plr,,foley/wpfoly_m60_reload_close_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_hit_plr,,foley/wpfoly_m60_reload_hit_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_chamber_plr,,foley/wpfoly_m60_reload_chamber_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_raise_plr,,foley/wpfoly_m60_reload_raise_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+weap_m60_drop_plr,,foley/wpfoly_m60_reload_drop_v1.wav,0.6,0.65,wpnplyr,1,1,7,500,reload2d,,,,0.85,,,,,weapon2,50,,,
+bodyfall_snow_large,1,bodyfalls/bodyfall_dirt01.wav,0.5,0.67,bodyfall,0.9,0.9,150,1500,auto,,,,,,,,,,,,,
+bodyfall_snow_large,2,bodyfalls/bodyfall_dirt02.wav,0.5,0.67,bodyfall,0.9,0.9,150,1500,auto,,,,,,,,,,,,,
+bodyfall_snow_large,3,bodyfalls/bodyfall_dirt03.wav,0.5,0.67,bodyfall,0.9,0.9,150,1500,auto,,,,,,,,,,,,,
+emt_ac_duct_rattle,1,amb_emitters/emt_acduct_rattle1.wav,0.45,0.55,element,0.9,1.1,7,350,auto,,,rlooping,0.7,launchfacility_b,,,,,,,,
+emt_ac_duct_rattle,2,amb_emitters/emt_acduct_rattle2.wav,0.45,0.55,element,1,1,7,350,auto,,,rlooping,0.7,launchfacility_b,,,,,,,,
+emt_ac_duct_rattle,3,amb_emitters/emt_acduct_rattle3.wav,0.45,0.55,element,1,1,7,350,auto,,,rlooping,0.7,launchfacility_b,,,,,,,,
+emt_ac_duct_rattle,1,amb_emitters/emt_acduct_rattle1.wav,0.45,0.55,element,0.9,1.1,7,350,auto,streamed,,rlooping,,sniperescape,,,,,,,,
+emt_ac_duct_rattle,2,amb_emitters/emt_acduct_rattle2.wav,0.45,0.55,element,1,1,7,350,auto,streamed,,rlooping,,sniperescape,,,,,,,,
+emt_ac_duct_rattle,3,amb_emitters/emt_acduct_rattle3.wav,0.45,0.55,element,1,1,7,350,auto,streamed,,rlooping,,sniperescape,,,,,,,,
+emt_ac_duct_rattle,1,amb_emitters/emt_acduct_rattle1.wav,0.45,0.55,element,0.9,1.1,7,350,auto,streamed,,rlooping,,all_mp,,,,,,,,
+emt_ac_duct_rattle,2,amb_emitters/emt_acduct_rattle2.wav,0.45,0.55,element,1,1,7,350,auto,streamed,,rlooping,,all_mp,,,,,,,,
+emt_ac_duct_rattle,3,amb_emitters/emt_acduct_rattle3.wav,0.45,0.55,element,1,1,7,350,auto,streamed,,rlooping,,all_mp,,,,,,,,
+ambient_bloc_ext,,ambient/amb_mountain_noanml_day0v1_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_bloc_ext_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+tank_tinnitus_loop,,weapons/grenade/weap_flashbang_tone.wav,0.65,,max,,,,,shellshock,streamed,,looping,,,,,,,,ambience,,
+tank_tinnitus_loop_silent,,weapons/grenade/weap_flashbang_tone.wav,0,,max,,,,,shellshock,streamed,,looping,,,,,,,,ambience,,
+tank_tinnitus_end,,null.wav,0.95,,max,,,,,announcer,,,,,,,,,,,,,
+tank_tinnitus_abort,,null.wav,0,,max,,,,,announcer,,,,,,,,,,,,,
+detpack_explo_wood,1,explosions/exp_door_wood_breach01.wav,0.6,0.75,explosion,0.95,1.05,200,4000,weapon,streamed,,,,,,,detpack_explo_main,,,,,0.5
+detpack_explo_wood,2,explosions/exp_door_wood_breach02.wav,0.6,0.75,explosion,0.95,1.05,200,4000,weapon,streamed,,,,,,,detpack_explo_main,,,,,0.5
+detpack_explo_wood,3,explosions/exp_door_wood_breach03.wav,0.6,0.75,explosion,0.95,1.05,200,4000,weapon,streamed,,,,,,,detpack_explo_main,,,,,0.5
+UK_1mc_enemyair,1,voiceovers/UK/mpvoice/UK_1mc_enemyair_01_R.wav,0.7,0.7,,,,360,600,announcer,streamed,,,master,all_mp,,,,,,radio,nowetlevel,
+weap_g36_reload_npc,,foley/wpfoly_g36_reload_clipout_v1.wav,0.55,0.6,wpnai,1,1,7,500,reload,,,,0.7,all_mp,,,weap_g36_clipin_npc,weapon2,50,,,
+ambient_hill,,ambient/amb_mountain_distwar_day3v2_lr.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,ambient_hill_sur,,,amb_front,nowetlevel fulldrylevel,0.3
+tank_crashbarrier,,misc/mrk_tank_crashbarrier.wav,1,1,explosion,0.9,0.9,250,7500,auto,streamed,,,,,,,,,,,,0.2
+medfire,,fire/Fire_med_loop02.wav,0.6,0.6,na,0.82,0.82,7,600,auto,streamed,,rlooping,,,,,,,,,,
+bigfire,,fire/Fire_Big_loop02.wav,0.6,0.6,na,0.82,0.82,7,600,auto,streamed,,rlooping,,,,,,,,,,
+elm_explosions_med,1,amb_elements/elm_expl_med01.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,2,amb_elements/elm_expl_med02.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,3,amb_elements/elm_expl_med03.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,4,amb_elements/elm_expl_med04.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,5,amb_elements/elm_expl_med05.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,6,amb_elements/elm_expl_med06.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,7,amb_elements/elm_expl_med07.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,8,amb_elements/elm_expl_med08.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,9,amb_elements/elm_expl_med09.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,10,amb_elements/elm_expl_med10.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,11,amb_elements/elm_expl_med11.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,12,amb_elements/elm_expl_med12.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,13,amb_elements/elm_expl_med13.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,14,amb_elements/elm_expl_med14.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+elm_explosions_med,15,amb_elements/elm_expl_med15.wav,0.2,0.6,element,0.9,1.1,100000,,element,streamed,,,0.5,,,,,,,,,0.3
+UK_mp_cmd_movein,1,voiceovers/UK/MP/UK_1_move_in_01.wav,0.7,0.7,,,,360,600,voice,streamed,,,master,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,1,foley/wpfoly_case_bomb_beep_tone1.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,2,foley/wpfoly_case_bomb_beep_tone2.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,3,foley/wpfoly_case_bomb_beep_tone3.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,4,foley/wpfoly_case_bomb_beep_tone4.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,5,foley/wpfoly_case_bomb_beep_tone5.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,6,foley/wpfoly_case_bomb_beep_tone6.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,7,foley/wpfoly_case_bomb_beep_tone7.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+weap_suitcase_button_press_plr,8,foley/wpfoly_case_bomb_beep_tone8.wav,0.85,0.85,wpnplyr,1,1,4000,5000,auto2d,,,,,all_mp,,,,,,,,
+ambient_citystreets_day_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_crossfire_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_pipeline_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_middleeast_ext_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.24,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_cargoshipmp_ext_sur,,ambient/amb_farm_rain_day0v3_lsrs.mp3,0.21,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.5
+ambient_crash_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_citystreets_night_sur,,ambient/amb_chech_night1v3_lsrs.mp3,0.15,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+veh_tire_deflate_layer,1,explosions/veh_tire_expl_blowout1.wav,0.95,0.95,na,0.8,0.85,7,3600,auto2,,,,,,,,veh_tire_deflate_decay,,10,,,0.4
+veh_tire_deflate_layer,2,explosions/veh_tire_expl_blowout2.wav,0.95,0.95,na,0.8,0.85,7,3600,auto2,,,,,,,,veh_tire_deflate_decay,,10,,,0.4
+veh_tire_deflate_layer,3,explosions/veh_tire_expl_blowout3.wav,0.95,0.95,na,0.8,0.85,7,3600,auto2,,,,,,,,veh_tire_deflate_decay,,10,,,0.4
+hind_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,scoutsniper,,,,,200,,,0.3
+hind_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,scoutsniper,,,,,200,,,0.3
+hind_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,jeepride,,,,,200,,,0.3
+hind_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,jeepride,,,,,200,,,0.3
+hind_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,15000,effects2,,,,0.8,launchfacility_a launchfacility_b,,,,helicopter1,200,,,0.3
+hind_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,15000,effects2,,,,0.8,launchfacility_a launchfacility_b,,,,helicopter1,200,,,0.3
+hind_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,15000,effects2,,,,0.85,helicopter_crash,,,,,200,,,0.3
+hind_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,15000,effects2,,,,0.85,helicopter_crash,,,,,200,,,0.3
+hind_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,all_mp,,,,,200,,,0.3
+hind_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,all_mp,,,,,200,,,0.3
+hind_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,scoutsniper,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,scoutsniper,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,scoutsniper,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,jeepride,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,jeepride,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,jeepride,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.85,helicopter_crash,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.85,helicopter_crash,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,15000,voice,streamed,,,0.85,helicopter_crash,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,hind_helicopter_crash_close,,100,,,0.6
+hind_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,hind_helicopter_crash_close,,100,,,0.6
+cobra_helicopter_hit_2,1,vehicles/veh_helicopter_hit1.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,all_mp,,,,,200,,,0.3
+cobra_helicopter_hit_2,2,vehicles/veh_helicopter_hit2.wav,0.8,0.9,explosion,0.9,1,350,8000,effects2,,,,0.85,all_mp,,,,,200,,,0.3
+cobra_helicopter_crash_dist,1,explosions/exp_metal_armor_dist05.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,cobra_helicopter_crash_close,,100,,,0.6
+cobra_helicopter_crash_dist,2,explosions/exp_metal_armor_dist06.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,cobra_helicopter_crash_close,,100,,,0.6
+cobra_helicopter_crash_dist,3,explosions/exp_metal_armor_dist08.wav,0.95,1,explosion,0.9,1.05,850,8000,voice,streamed,,,0.85,all_mp,,,cobra_helicopter_crash_close,,100,,,0.6
+weap_m203_chamber_close_npc,,null.wav,0.55,0.6,wpnai,1,1,7,500,auto,,,,0.7,all_mp,,,,weapon2,,,,
+ambient_farm_sur,,ambient/amb_farm_rain_day0v3_lsrs.mp3,0.21,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.5
+weap_rpg_fire_plr_layer,,weapons/abrams_120/weap_abrams120mm_fire1v6.wav,0.95,0.99,wpnplyr,1.7,1.8,500000,,local2,,,,0.85,,,,,weapon2,,,,
+ambient_convoy_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_dusk_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+weap_ak74_clipin_npc,,foley/wpfoly_ak74u_reload_clipin_v4.wav,0.55,0.6,wpnai,1,1,7,500,auto,,,,0.7,all_mp,,,,weapon2,600,,,
+ambient_strike_day_sur,,ambient/amb_middle_east1v7_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+grenade_explode_layer,1,explosions/grenade_explo01.wav,0.85,1,explosion,1,1.5,200,4500,effects2,,,,0.5,,,,grenade_explode_layer_2,,,,,0.6
+grenade_explode_layer,2,explosions/grenade_explo02.wav,0.85,1,explosion,1,1.5,200,4500,effects2,,,,0.5,,,,grenade_explode_layer_2,,,,,0.6
+grenade_explode_layer,3,explosions/grenade_explo03.wav,0.85,1,explosion,1,1.5,200,4500,effects2,,,,0.5,,,,grenade_explode_layer_2,,,,,0.6
+exp_suitcase_bomb_secondary,1,weapons/grenade/mrk_grenade_2.wav,0.95,1,max,1.1,1.2,450,3500,auto,,,,,all_mp,,,,,300,,nowetlevel fulldrylevel,0.9
+exp_suitcase_bomb_secondary,2,weapons/grenade/mrk_grenade_3.wav,0.95,1,max,1.1,1.2,450,3500,auto,,,,,all_mp,,,,,400,,nowetlevel fulldrylevel,0.9
+exp_suitcase_bomb_secondary,3,weapons/grenade/mrk_grenade_4.wav,0.95,1,max,1.1,1.2,450,3500,auto,,,,,all_mp,,,,,550,,nowetlevel fulldrylevel,0.9
+exp_suitcase_bomb_secondary,4,weapons/grenade/mrk_grenade_5.wav,0.95,1,max,1.1,1.2,450,3500,auto,,,,,all_mp,,,,,700,,nowetlevel fulldrylevel,0.9
+ambient_overgrown_day_sur,,ambient/amb_mountain_noanml_day0v1_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+ambient_bloc_ext_sur,,ambient/amb_mountain_noanml_day0v1_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+weap_g36_clipin_npc,,foley/wpfoly_g36_reload_clipin_v1.wav,0.55,0.6,wpnai,1,1,7,500,auto,,,,0.7,all_mp,,,,weapon2,600,,,
+ambient_hill_sur,,ambient/amb_mountain_distwar_day3v2_lsrs.mp3,0.17,,ambience,,,,,ambient,streamed,,looping,,all_mp,,,,,,amb_rear,nowetlevel fulldrylevel,0.3
+veh_tire_deflate_decay,1,explosions/veh_tire_air_hiss1.wav,0.65,0.75,na,0.95,1.05,7,2500,element,streamed,,,,,,,,,10,,,
+veh_tire_deflate_decay,2,explosions/veh_tire_air_hiss2.wav,0.65,0.75,na,0.95,1.05,7,2500,element,streamed,,,,,,,,,10,,,
+veh_tire_deflate_decay,3,explosions/veh_tire_air_hiss3.wav,0.65,0.75,na,0.95,1.05,7,2500,element,streamed,,,,,,,,,10,,,
+hind_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,scoutsniper,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,scoutsniper,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,scoutsniper,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,jeepride,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,jeepride,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,jeepride,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.8,launchfacility_a launchfacility_b,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.85,helicopter_crash,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.85,helicopter_crash,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,8000,weapon,,,,0.85,helicopter_crash,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,hind_helicopter_crash_detail,,,,,0.8
+hind_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,hind_helicopter_crash_detail,,,,,0.8
+cobra_helicopter_crash_close,1,explosions/exp_metal_armor_veh02.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,cobra_helicopter_crash_detail,,,,,0.8
+cobra_helicopter_crash_close,2,explosions/exp_metal_armor_veh03.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,cobra_helicopter_crash_detail,,,,,0.8
+cobra_helicopter_crash_close,3,explosions/exp_metal_armor_veh08.wav,0.85,0.95,explosion,1,1.1,650,4000,weapon,,,,0.85,all_mp,,,cobra_helicopter_crash_detail,,,,,0.8
+grenade_explode_layer_2,1,weapons/grenade/mrk_grenade_2.wav,1,1,explosion,1.1,1.5,50,1500,auto,,,,0.5,,,,,,,,,0.8
+grenade_explode_layer_2,2,weapons/grenade/mrk_grenade_3.wav,1,1,explosion,1.1,1.5,50,1500,auto,,,,0.5,,,,,,,,,0.8
+grenade_explode_layer_2,3,weapons/grenade/mrk_grenade_4.wav,1,1,explosion,1.1,1.5,50,1500,auto,,,,0.5,,,,,,,,,0.8
+grenade_explode_layer_2,4,weapons/grenade/mrk_grenade_5.wav,1,1,explosion,1.1,1.5,50,1500,auto,,,,0.5,,,,,,,,,0.8
+hind_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,scoutsniper,,,,,1000,,,
+hind_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,scoutsniper,,,,,1000,,,
+hind_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,jeepride,,,,,1000,,,
+hind_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,jeepride,,,,,1000,,,
+hind_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,5000,auto2,,,,0.8,launchfacility_a launchfacility_b,,,,,1000,,,
+hind_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,5000,auto2,,,,0.8,launchfacility_a launchfacility_b,,,,,1000,,,
+hind_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,5000,auto2,,,,0.85,helicopter_crash,,,,,1000,,,
+hind_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,5000,auto2,,,,0.85,helicopter_crash,,,,,1000,,,
+hind_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,all_mp,,,,,1000,,,
+hind_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,all_mp,,,,,1000,,,
+cobra_helicopter_crash_detail,1,explosions/exp_metal_armor_detail01.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,all_mp,,,,,1000,,,
+cobra_helicopter_crash_detail,2,explosions/exp_metal_armor_detail02.wav,0.9,0.95,explosion,0.9,1.1,50,2500,auto2,,,,0.85,all_mp,,,,,1000,,,

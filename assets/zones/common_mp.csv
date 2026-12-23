@@ -1645,6 +1645,9 @@ material,hud_arrow_left
 // Used by some maps
 material,cloud_snowflake03
 material,cloud_snowflake04
+material,gfx_bullethit_snow
+material,mc/gfx_bullethit_snow
+material,wc/gfx_bullethit_snow
 material,gfx_cottonpuff_bg
 material,gfx_insect_fly
 material,gfx_sun_flare_toujane
@@ -1765,6 +1768,8 @@ xmodel,vehicle_mi24p_hind_desert
 xmodel,vehicle_slamraam_base
 xmodel,vehicle_slamraam_launcher
 xmodel,vehicle_slamraam_missiles
+xmodel,weapon_m14_gl_scout_mp
+xmodel,weapon_m4m203_mp
 xanim,viewmodel_ak47_grenadier_ads_down
 xanim,viewmodel_ak47_grenadier_ads_fire
 xanim,viewmodel_ak47_grenadier_ads_up
