@@ -22,6 +22,7 @@ main()
 	menu("sr_inventory", "equip", ::menu_Equip);
 	menu("sr_inventory", "unlock", ::menu_Unlock);
 	menu("sr_inventory", "remove", ::menu_Remove);
+	menu("-1", "inspect", ::menu_Inspect);
 	menu_multiple("sr_inventory", "open", ::menu_Open);
 	menu_multiple("sr_inventory", "filter", ::menu_Filter);
 	menu_multiple("sr_inventory", "page", ::menu_Page);
@@ -144,6 +145,12 @@ menu_Remove(arg)
 	self sr\core\_inventory::unequip(level.items[self.inventoryId]["type"]);
 	self sendState();
 	self sendList();
+}
+
+menu_Inspect(arg)
+{
+	if (self isPlaying())
+		self inspectWeapon();
 }
 
 menu_Unlock(arg)
