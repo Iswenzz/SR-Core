@@ -1,0 +1,8 @@
+VERSION             "1"
+CONFIG              "C:\trees\cod3\cod3\bin\StringEd.cfg"
+FILENOTES           "IzFF: CS2 weapon_knife_karambit"
+
+REFERENCE           NAME
+LANG_ENGLISH        "Karambit"
+
+ENDMARKER

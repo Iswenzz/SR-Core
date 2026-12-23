@@ -1,0 +1,110 @@
+ignore,mod
+ignore,code_post_gfx_mp
+ignore,localized_code_post_gfx_mp
+ignore,sr_common_mp
+
+localize,cgame
+localize,clans
+font,fonts/bigdevfont
+
+// Every kept sound, in soundaliases/stock.csv
+sound,stock,,all_mp
+
+// Engine
+material,black
+
+// Menu art
+material,ui_perforation
+material,line_vertical
+material,damage_feedback
+material,damage_feedback_j
+
+// Waypoints, minimap
+material,waypoint_bombsquad
+material,objpoint_default
+material,compass_objpoint_airstrike_busy
+material,compass_objpoint_airstrike_friendly
+material,compass_objpoint_helicopter_busy
+material,compass_objpoint_helicopter_friendly
+material,objective
+material,objective_friendly_chat
+material,compass_radarline
+material,compassping_friendly_mp
+material,compassping_friendlyfiring_mp
+material,compassping_friendlyyelling_mp
+material,compassping_enemyfiring
+material,compassping_enemyyelling
+material,compassping_grenade
+material,compassping_explosion
+material,hud_offscreenobjectivepointer
+
+// HUD
+material,hud_status_dead
+material,hud_status_connecting
+material,net_disconnect
+material,lagometer
+material,hint_usable
+material,hint_friendly
+material,stance_stand
+material,stance_crouch
+material,stance_prone
+material,stance_flash
+material,hit_direction
+material,hint_mantle
+material,hud_grenadeicon
+material,hud_flashbangicon
+material,hud_grenadepointer
+material,hud_grenadethrowback
+material,hudcolorbar
+material,hudscoreboardscroll_uparrow
+material,hudscoreboardscroll_upkey
+material,hudscoreboardscroll_downarrow
+material,hudscoreboardscroll_downkey
+material,hudstopwatch
+material,voice_on
+material,hint_health
+material,progress_bar_bg
+material,progress_bar_fg
+material,progress_bar_fill
+material,nightvision_overlay_goggles
+material,ammo_counter_beltbullet
+material,ammo_counter_bullet
+material,ammo_counter_riflebullet
+material,ammo_counter_rocket
+material,ammo_counter_shotgunshell
+material,hud_dpad_arrow
+material,score_bar_bg
+material,decode_characters
+material,decode_characters_glow
+
+// Team icons
+material,headicon_dead
+material,headicondisconnected
+material,headiconyouinkillcam
+material,headicontalkballoon
+
+// Effects
+material,gfx_tracer
+material,gfx_laser
+material,gfx_laser_light
+
+// Gun and kill icons
+material,hud_icon_nvg
+material,weapon_c4
+material,weapon_claymore
+material,weapon_rpg7
+material,weapon_m40a3
+material,weapon_remington700
+
+// Perk icons
+material,specialty_fastreload
+material,specialty_armorvest
+
+// Used by some maps
+material,faction_128_sas
+material,gradient_center
+material,headicon_british
+material,headicon_russian
+material,hudicon_american
+techset,unlit
+sndcurve,reaction

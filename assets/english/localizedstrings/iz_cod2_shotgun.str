@@ -1,0 +1,8 @@
+VERSION             "1"
+CONFIG              "C:\trees\cod3\cod3\bin\StringEd.cfg"
+FILENOTES           "IzFF: CoD2 shotgun_mp"
+
+REFERENCE           NAME
+LANG_ENGLISH        "M1897 Trench Gun"
+
+ENDMARKER
