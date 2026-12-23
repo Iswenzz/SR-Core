@@ -1,0 +1,11 @@
+# IzFF: Call of Duty 2's sound aliases for luger_mp
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_cod2_melee_swing_small_luger,1,iz_cod2/weapons/melee/melee_swing01.wav,0.71,0.83,,0.9,1.05,100,250,weapon,,,,,,,,,,,,,
+iz_cod2_melee_swing_small_luger,2,iz_cod2/weapons/melee/melee_swing03.wav,0.71,0.83,,0.9,1.05,100,250,weapon,,,,,,,,,,,,,
+iz_cod2_weap_luger_fire_luger,,iz_cod2/weapons/luger/wpnfire_luger_plyr_blnc2.wav,0.72,0.77,wpnai,0.9,1,35,8400,weapon,,,,0.7,,,,,weapon2,,,,
+iz_cod2_weap_luger_fire_plr_luger,,iz_cod2/weapons/luger/wpnfire_luger_plyr_blnc2.wav,0.94,0.99,wpnplyr,0.8,0.9,500000,,local,,,,0.85,,,,,,,,,0.2
+iz_cod2_weap_luger_reload_luger,,iz_cod2/weapons/luger/luger_reload.wav,0.83,1,wpnplyr,,,7,500,music,,,,,,,,,,261,,,
+iz_cod2_weap_luger_reload_not_empty_luger,,iz_cod2/weapons/luger/luger_reload_not_empty.wav,0.83,1,wpnplyr,,,7,500,music,,,,,,,,,,,,,
+iz_cod2_weap_luger_reload_not_empty_npc_luger,,iz_cod2/weapons/luger/luger_reload_not_empty.wav,0.83,1,wpnai,,,7,500,auto,,,,,,,,,weapon1,,,,
+iz_cod2_weap_luger_reload_npc_luger,,iz_cod2/weapons/luger/luger_reload.wav,0.83,1,wpnai,,,7,500,auto,,,,,,,,,weapon1,261,,,
+iz_cod2_weap_pickup_luger,,iz_cod2/misc/pu_weapon02.wav,0.9,0.9,wpnplyr,0.9,0.9,7,500,auto,,,,,,,,,,,,,

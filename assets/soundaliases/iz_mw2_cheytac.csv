@@ -1,0 +1,33 @@
+# IzFF: Modern Warfare 2's sound aliases for cheytac_mp
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_mw2_melee_knife_stab_cheytac,1,iz_mw2/weapons/melee/h2h_knife_stab1.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_knife_stab_cheytac,2,iz_mw2/weapons/melee/h2h_knife_stab2.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_m82sniper_swing_plr_cheytac,1,iz_mw2/weapons/melee/h2h_knife_swing1.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_m82sniper_swing_plr_cheytac,2,iz_mw2/weapons/melee/h2h_knife_swing2.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_swing_large_cheytac,1,iz_mw2/weapons/melee/melee_swing03.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_swing_large_cheytac,2,iz_mw2/weapons/melee/melee_swing01.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_weap_ammo_pickup_cheytac,,iz_mw2/misc/pu_weapon02.wav,0.22952,0.32012,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_bolt_close_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_boltclose_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_bolt_lock_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_boltlock_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_bolt_open_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_boltopen_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_bolt_unlock_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_boltunlock_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_chamber_close_plr_cheytac,,iz_mw2/null.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_clipin_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_clipin_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_clipout_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_clipout_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_cheytac_fire_npc_cheytac,,iz_mw2/weapons/cheytac/weap_cheytac_slmn_2d3mp.wav,0.8091,0.8556,,1.4,1.5,35,11500,weapon,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_cheytac_fire_plr_cheytac,,iz_mw2/weapons/cheytac/weap_cheytac_slst_2d3mp.wav,0.7905,0.8184,,1,1.1,500000,2.5e+06,local,,1,,0.9,,,,,,,,,0.3
+iz_mw2_weap_cheytac_lift_plr_cheytac,,iz_mw2/foley/wpfoly_cheytech_reload_lift_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,100,,,0
+iz_mw2_weap_dryfire_rifle_npc_cheytac,,iz_mw2/weapons/weap_dryfire_rifle.wav,0.32912,0.37026,,0.95,0.95,7,500,reload,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_dryfire_rifle_plr_cheytac,,iz_mw2/weapons/weap_dryfire_rifle.wav,0.45198,0.489645,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m82_clipin_npc_cheytac,,iz_mw2/foley/wpfoly_m82_reload_clipin_v1.wav,0.45254,0.49368,,1,1,7,500,auto,,1,,0.7,,,,,,600,,,0
+iz_mw2_weap_m82_reload_npc_cheytac,,iz_mw2/foley/wpfoly_m82_reload_clipout_v1.wav,0.45254,0.49368,,1,1,7,500,reload,,1,,0.7,,,,iz_mw2_weap_m82_clipin_npc_cheytac,,50,,,0
+iz_mw2_weap_pickup_cheytac,,iz_mw2/misc/pu_weapon02.wav,0.5436,0.5436,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_putaway_cheytac,,iz_mw2/null.wav,0.22952,0.2718,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_cheytac,,iz_mw2/misc/wpnarm_2.wav,0.2718,0.302,,0.9,1.2,7,500,auto,,1,,0.9,,,,iz_mw2_weap_raise_layer_cheytac,,,,,0
+iz_mw2_weap_raise_layer_cheytac,1,iz_mw2/misc/pu_weapon01.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_cheytac,2,iz_mw2/misc/pu_weapon02.wav,0.10872,0.13892,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_cheytac,3,iz_mw2/misc/pu_weapon04.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_plr_cheytac,,iz_mw2/misc/wpnarm_2.wav,0.2718,0.302,,0.9,1.2,7,500,reload2d,,1,,0.9,,,,iz_mw2_weap_raise_plr_layer_cheytac,,,,,0
+iz_mw2_weap_raise_plr_layer_cheytac,1,iz_mw2/misc/pu_weapon01.wav,0.151,0.1812,,0.9,0.9,7,500,auto2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_plr_layer_cheytac,2,iz_mw2/misc/pu_weapon02.wav,0.10872,0.13892,,0.9,0.9,7,500,auto2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_plr_layer_cheytac,3,iz_mw2/misc/pu_weapon04.wav,0.151,0.1812,,0.9,0.9,7,500,auto2d,,1,,0.9,,,,,,,,,0

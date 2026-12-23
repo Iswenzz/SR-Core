@@ -1,0 +1,11 @@
+# IzFF: Call of Duty 2's sound aliases for shotgun_mp
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_cod2_melee_swing_small_shotgun,1,iz_cod2/weapons/melee/melee_swing01.wav,0.71,0.83,,0.9,1.05,100,250,weapon,,,,,,,,,,,,,
+iz_cod2_melee_swing_small_shotgun,2,iz_cod2/weapons/melee/melee_swing03.wav,0.71,0.83,,0.9,1.05,100,250,weapon,,,,,,,,,,,,,
+iz_cod2_weap_pickup_shotgun,,iz_cod2/misc/pu_weapon02.wav,0.9,0.9,wpnplyr,0.9,0.9,7,500,auto,,,,,,,,,,,,,
+iz_cod2_weap_shotgun_fire_pump_plr_shotgun,,iz_cod2/weapons/shotgun/wpnfire_shotgun1.wav,0.91,0.97,wpnplyr,0.95,1.05,500000,,local,,,,0.85,,,,,weapon2,,,,0.2
+iz_cod2_weap_shotgun_fire_pump_shotgun,,iz_cod2/weapons/shotgun/wpnfire_shotgun1.wav,0.69,0.75,wpnai,1.05,0.95,35,8400,weapon,,,,0.7,,,,,weapon2,,,,
+iz_cod2_weap_shotgun_pump_npc_shotgun,,iz_cod2/weapons/shotgun/mrk_12ga_shotgun_pump1.wav,0.83,1,wpnai,,,7,500,auto,,,,,,,,,weapon1,200,,,
+iz_cod2_weap_shotgun_pump_shotgun,,iz_cod2/weapons/shotgun/mrk_12ga_shotgun_pump1.wav,0.83,1,wpnplyr,,,7,500,music,,,,,,,,,,200,,,
+iz_cod2_weap_shotgun_reload_loop_npc_shotgun,,iz_cod2/weapons/shotgun/wpnfoley_shotgun_load3.wav,0.83,1,wpnai,,,7,500,auto,,,,,,,,,weapon1,300,,,
+iz_cod2_weap_shotgun_reload_loop_shotgun,,iz_cod2/weapons/shotgun/wpnfoley_shotgun_load3.wav,0.83,1,wpnplyr,,,7,500,music,,,,,,,,,,300,,,

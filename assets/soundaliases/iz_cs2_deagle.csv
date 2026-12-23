@@ -1,0 +1,18 @@
+# IzFF: Counter-Strike 2's sounds for weapon_deagle
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_cs2_weapon_deagle_addammo_plr_deagle,,iz_cs2/deagle/deagle_addammo_01.wav,0.950,1.000,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_clipin_plr_deagle,,iz_cs2/weapons/magazine_slide_01.wav,0.919,0.968,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_clipout_npc_deagle,,iz_cs2/deagle/de_clipout.wav,0.950,1.000,,1.000,1.000,7,500,reload,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_clipout_plr_deagle,,iz_cs2/deagle/de_clipout.wav,0.950,1.000,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_draw_plr_deagle,,iz_cs2/deagle/de_draw.wav,0.380,0.400,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_single_npc_deagle,1,iz_cs2/deagle/deagle_01.wav,0.810,0.853,,0.970,1.030,35,2500,weapon,,1,,,,,,iz_cs2_weapon_deagle_singledistant_npc_deagle,,,,,
+iz_cs2_weapon_deagle_single_npc_deagle,2,iz_cs2/deagle/deagle_02.wav,0.858,0.903,,0.970,1.030,35,2500,weapon,,1,,,,,,iz_cs2_weapon_deagle_singledistant_npc_deagle,,,,,
+iz_cs2_weapon_deagle_single_plr_deagle,1,iz_cs2/deagle/deagle_01.wav,0.567,0.597,,0.970,1.030,500000,2500000,local,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_single_plr_deagle,2,iz_cs2/deagle/deagle_02.wav,0.600,0.632,,0.970,1.030,500000,2500000,local,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_singledistant_npc_deagle,,iz_cs2/deagle/deagle-1-distant.wav,0.305,0.321,,0.880,0.920,1500,20000,effects1,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_slideback_plr_deagle,,iz_cs2/deagle/de_slideback.wav,0.950,1.000,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_slideforward_plr_deagle,,iz_cs2/deagle/de_slideforward.wav,0.910,0.958,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_weaponmove1_plr_deagle,,iz_cs2/weapons/movement1.wav,0.348,0.366,,0.935,0.995,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_weaponmove2_plr_deagle,,iz_cs2/weapons/movement2.wav,0.475,0.500,,0.935,0.995,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_weaponmove3_plr_deagle,,iz_cs2/weapons/movement3.wav,0.391,0.411,,0.935,0.995,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_deagle_weaponmove4_plr_deagle,,iz_cs2/deagle/de_draw.wav,0.380,0.400,,0.935,0.995,500000,2500000,reload2d,,1,,,,,,,,,,,

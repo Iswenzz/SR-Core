@@ -1,0 +1,37 @@
+# IzFF: Modern Warfare 2's sound aliases for stinger_mp
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_mw2_exp_stinger_armor_destroy_close_stinger,1,iz_mw2/explosions/exp_metal_armor_veh02.wav,0.7905,0.8835,,1,1.1,1500,4500,weapon,,1,,,,,,iz_mw2_exp_stinger_armor_destroy_detail_stinger,,,,,0.8
+iz_mw2_exp_stinger_armor_destroy_close_stinger,2,iz_mw2/explosions/exp_metal_armor_veh03.wav,0.7905,0.8835,,1,1.1,1500,4500,weapon,,1,,,,,,iz_mw2_exp_stinger_armor_destroy_detail_stinger,,,,,0.8
+iz_mw2_exp_stinger_armor_destroy_close_stinger,3,iz_mw2/explosions/exp_metal_armor_veh08.wav,0.7905,0.8835,,1,1.1,1500,4500,weapon,,1,,,,,,iz_mw2_exp_stinger_armor_destroy_detail_stinger,,,,,0.8
+iz_mw2_exp_stinger_armor_destroy_detail_stinger,1,iz_mw2/explosions/exp_metal_armor_detail01.wav,0.837,0.8835,,0.9,1.1,1000,3000,auto,,1,,,,,,,,1000,,,0
+iz_mw2_exp_stinger_armor_destroy_detail_stinger,2,iz_mw2/explosions/exp_metal_armor_detail02.wav,0.837,0.8835,,0.9,1.1,1000,3000,auto,,1,,,,,,,,1000,,,0
+iz_mw2_exp_stinger_armor_destroy_dist_stinger,1,iz_mw2/explosions/exp_metal_armor_dist05.wav,0.8835,0.93,,0.9,1.05,1500,15000,effects2,streamed,1,,master,,,,iz_mw2_exp_stinger_armor_destroy_close_stinger,,100,,,0.6
+iz_mw2_exp_stinger_armor_destroy_dist_stinger,2,iz_mw2/explosions/exp_metal_armor_dist06.wav,0.8835,0.93,,0.9,1.05,1500,15000,effects2,streamed,1,,master,,,,iz_mw2_exp_stinger_armor_destroy_close_stinger,,100,,,0.6
+iz_mw2_exp_stinger_armor_destroy_dist_stinger,3,iz_mw2/explosions/exp_metal_armor_dist08.wav,0.8835,0.93,,0.9,1.05,1500,15000,effects2,streamed,1,,master,,,,iz_mw2_exp_stinger_armor_destroy_close_stinger,,100,,,0.6
+iz_mw2_exp_stinger_armor_destroy_stinger,1,iz_mw2/explosions/mrk_building_big_explod_1b.wav,0.93,0.93,,0.95,1.05,1500,9500,effects1,streamed,1,,,,,,iz_mw2_exp_stinger_armor_destroy_dist_stinger,,,,,0.9
+iz_mw2_exp_stinger_armor_destroy_stinger,2,iz_mw2/explosions/mrk_building_big_explod_2b.wav,0.93,0.93,,0.95,1.05,1500,9500,effects1,streamed,1,,,,,,iz_mw2_exp_stinger_armor_destroy_dist_stinger,,,,,0.9
+iz_mw2_exp_stinger_armor_destroy_stinger,3,iz_mw2/explosions/mrk_building_big_explod_3b.wav,0.93,0.93,,0.95,1.05,1500,9500,effects1,streamed,1,,,,,,iz_mw2_exp_stinger_armor_destroy_dist_stinger,,,,,0.9
+iz_mw2_melee_javelin_swing_plr_stinger,1,iz_mw2/weapons/melee/h2h_knife_swing1.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_javelin_swing_plr_stinger,2,iz_mw2/weapons/melee/h2h_knife_swing2.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_knife_stab_stinger,1,iz_mw2/weapons/melee/h2h_knife_stab1.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_knife_stab_stinger,2,iz_mw2/weapons/melee/h2h_knife_stab2.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_swing_ps_large_stinger,1,iz_mw2/weapons/melee/melee_swing03.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,300,,,0
+iz_mw2_melee_swing_ps_large_stinger,2,iz_mw2/weapons/melee/melee_swing01.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,300,,,0
+iz_mw2_nightvision_remove_plr_default_stinger,,iz_mw2/foley/foly_gear_land1.wav,0.302,0.3624,,1,1.1,7,500,reload2d,,1,,,,,,,,500,,,0
+iz_mw2_nightvision_wear_plr_default_stinger,,iz_mw2/bodyfalls/dive_over_wall01.wav,0.2718,0.302,,1.3,1.4,7,500,reload2d,,1,,,,,,,,,,,0
+iz_mw2_stinger_fire_npc_stinger,,iz_mw2/weapons/javelin/weap_javelin_fire_v1.wav,0.60264,0.60264,,1,1,200,2000,weapon,,1,,,,,,,,,,,0
+iz_mw2_stinger_fire_plr_stinger,,iz_mw2/weapons/javelin/weap_javelin_fire_v1.wav,0.60264,0.60264,,1,1,200,2000,local2,,1,,,,,,,,,,,0
+iz_mw2_stinger_ignition_stinger,,iz_mw2/weapons/javelin/weap_javelin_ignition_v1.wav,0.745767,0.745767,,0.95,1.05,50,6000,weapon,,1,,0.98,,,,,,,,,0
+iz_mw2_weap_ammo_pickup_stinger,,iz_mw2/misc/pu_weapon02.wav,0.22952,0.32012,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_dryfire_smg_npc_stinger,,iz_mw2/weapons/weap_dryfire_smg.wav,0.32912,0.37026,,0.95,0.95,7,500,reload,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_pickup_stinger,,iz_mw2/misc/pu_weapon02.wav,0.5436,0.5436,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_putaway_stinger,,iz_mw2/null.wav,0.22952,0.2718,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_stinger,1,iz_mw2/misc/pu_weapon01.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_stinger,2,iz_mw2/misc/pu_weapon02.wav,0.10872,0.13892,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_stinger,3,iz_mw2/misc/pu_weapon04.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_stinger,,iz_mw2/misc/wpnarm_2.wav,0.2718,0.302,,0.9,1.2,7,500,auto,,1,,0.9,,,,iz_mw2_weap_raise_layer_stinger,,,,,0
+iz_mw2_weap_rpg_loop_close_stinger,,iz_mw2/weapons/rpg7/weap_rpg_trail_loop_whippigwhistle3.wav,0.5738,0.604,,1.4,1.5,10,800,weapon,,0.6,rlooping,0.9,,,,,,,,,0
+iz_mw2_weap_rpg_loop_med_stinger,,iz_mw2/weapons/rpg7/weap_rpg_trail_loop_flamehiss2.wav,0.5738,0.604,,1.2,1.3,10,2001,effects2,,1,rlooping,0.9,,,,iz_mw2_weap_rpg_loop_close_stinger,,,,,0
+iz_mw2_weap_rpg_loop_stinger,,iz_mw2/weapons/rpg7/weap_rpg7loop_sl_1.wav,0.5738,0.604,,1.35,1.45,10,5000,effects1,,1,looping,0.9,,,,iz_mw2_weap_rpg_loop_med_stinger,,,,,0
+iz_mw2_weap_stinger_lift_plr_stinger,,iz_mw2/foley/wpfoly_stinger_pickup_lift_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_stinger_open_plr_stinger,,iz_mw2/foley/wpfoly_stinger_pickup_open_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0

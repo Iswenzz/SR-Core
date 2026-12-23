@@ -1,0 +1,29 @@
+# IzFF: Modern Warfare 2's sound aliases for m79_mp
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_mw2_grenade_bounce_flesh_m79,,iz_mw2/misc/potato_hit_brick02.wav,0.640305,0.715635,,0.9,0.95,10,1500,auto,,1,,,,,,,,,,,0
+iz_mw2_melee_knife_stab_m79,1,iz_mw2/weapons/melee/h2h_knife_stab1.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_knife_stab_m79,2,iz_mw2/weapons/melee/h2h_knife_stab2.wav,0.67797,0.715635,,1,1,100,600,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_m4carbine_swing_plr_m79,1,iz_mw2/weapons/melee/h2h_knife_swing1.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_m4carbine_swing_plr_m79,2,iz_mw2/weapons/melee/h2h_knife_swing2.wav,0.52731,0.564975,,0.95,1.05,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_swing_large_m79,1,iz_mw2/weapons/melee/melee_swing03.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_melee_swing_large_m79,2,iz_mw2/weapons/melee/melee_swing01.wav,0.534843,0.625239,,0.9,0.95,100,250,weapon,,1,,,,,,,,,,,0
+iz_mw2_weap_ammo_pickup_m79,,iz_mw2/misc/pu_weapon02.wav,0.22952,0.32012,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_dryfire_pistol_npc_m79,,iz_mw2/weapons/weap_dryfire_pistol.wav,0.32912,0.37026,,0.95,0.95,7,500,reload,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_dryfire_pistol_plr_m79,,iz_mw2/weapons/weap_dryfire_pistol.wav,0.45198,0.489645,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m203_chamber_close_npc_m79,,iz_mw2/null.wav,0.45254,0.49368,,1,1,7,500,auto,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_m203_reload_npc_m79,,iz_mw2/null.wav,0.45254,0.49368,,1,1,7,500,reload,,1,,0.7,,,,iz_mw2_weap_m203_chamber_close_npc_m79,,,,,0
+iz_mw2_weap_m79_chamber_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_chamber_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_clipin_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_clipin_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_clipout_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_clipout_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_fire_npc_m79,,iz_mw2/weapons/m79/weap_m79_sl_2d.wav,0.666468,0.707608,,1,1.1,35,10920,weapon,,1,,0.7,,,,,,,,,0
+iz_mw2_weap_m79_fire_plr_m79,,iz_mw2/weapons/m79/weap_m79_sl_2d.wav,0.744,0.7812,,1,1.1,500000,2.5e+06,local,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_first_lift_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_pullout_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_lift_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_lift_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_open_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_open_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_m79_putaway_plr_m79,,iz_mw2/foley/wpfoly_m79_reload_putaway_v1.wav,0.414315,0.45198,,1,1,7,500,reload2d,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_pickup_m79,,iz_mw2/misc/pu_weapon02.wav,0.5436,0.5436,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_putaway_m79,,iz_mw2/null.wav,0.22952,0.2718,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_m79,1,iz_mw2/misc/pu_weapon01.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_m79,2,iz_mw2/misc/pu_weapon02.wav,0.10872,0.13892,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_layer_m79,3,iz_mw2/misc/pu_weapon04.wav,0.151,0.1812,,0.9,0.9,7,500,auto,,1,,0.9,,,,,,,,,0
+iz_mw2_weap_raise_m79,,iz_mw2/misc/wpnarm_2.wav,0.2718,0.302,,0.9,1.2,7,500,auto,,1,,0.9,,,,iz_mw2_weap_raise_layer_m79,,,,,0

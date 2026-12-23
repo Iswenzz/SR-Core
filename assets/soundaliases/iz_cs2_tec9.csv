@@ -1,0 +1,17 @@
+# IzFF: Counter-Strike 2's sounds for weapon_tec9
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+iz_cs2_weapon_tec9_addammo_plr_tec9,,iz_cs2/tec9/tec9_addammo_01.wav,0.950,1.000,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_boltpull_plr_tec9,,iz_cs2/tec9/tec9_boltpull.wav,0.950,1.000,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_boltpull_q_plr_tec9,,iz_cs2/tec9/tec9_boltpull.wav,0.765,0.806,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_boltrelease_plr_tec9,,iz_cs2/tec9/tec9_boltrelease.wav,0.950,1.000,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_boltrelease_q_plr_tec9,,iz_cs2/tec9/tec9_boltrelease.wav,0.782,0.823,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_clipin_plr_tec9,,iz_cs2/tec9/tec9_clipin.wav,0.880,0.927,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_clipout_npc_tec9,,iz_cs2/tec9/tec9_clipout.wav,0.883,0.930,,1.010,1.010,7,500,reload,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_clipout_plr_tec9,,iz_cs2/tec9/tec9_clipout.wav,0.883,0.930,,1.010,1.010,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_draw_plr_tec9,,iz_cs2/tec9/tec9_draw.wav,0.374,0.394,,1.000,1.000,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_single_npc_tec9,,iz_cs2/tec9/tec9_02.wav,0.833,0.877,,0.950,1.050,35,2500,weapon,,1,,,,,,iz_cs2_weapon_tec9_singledistant_npc_tec9,,,,,
+iz_cs2_weapon_tec9_single_plr_tec9,,iz_cs2/tec9/tec9_02.wav,0.583,0.614,,0.950,1.050,500000,2500000,local,,1,,,,,,,,,,,
+iz_cs2_weapon_tec9_singledistant_npc_tec9,,iz_cs2/tec9/tec9_distant_01.wav,0.284,0.299,,1.080,1.120,1500,20000,effects1,,1,,,,,,,,,,,
+iz_cs2_weapon_weaponmove1_plr_tec9,,iz_cs2/weapons/movement1.wav,0.348,0.366,,0.935,1.055,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_weaponmove2_plr_tec9,,iz_cs2/weapons/movement2.wav,0.475,0.500,,0.935,1.055,500000,2500000,reload2d,,1,,,,,,,,,,,
+iz_cs2_weapon_weaponmove3_plr_tec9,,iz_cs2/weapons/movement3.wav,0.391,0.411,,0.935,1.055,500000,2500000,reload2d,,1,,,,,,,,,,,

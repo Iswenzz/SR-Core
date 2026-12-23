@@ -1,0 +1,8 @@
+name,sequence,file,vol_min,vol_max,vol_mod,pitch_min,pitch_max,dist_min,dist_max,channel,type,probability,loop,masterslave,loadspec,subtitle,compression,secondaryaliasname,volumefalloffcurve,startdelay,speakermap,reverb,lfe percentage
+
+case_roll,,inventory/case_roll.wav,0.7,0.7,,,,500000,,menu,loaded
+case_fall,,inventory/case_fall.wav,0.7,0.7,,,,500000,,menu,streamed
+case_reveal_rare,,inventory/case_reveal_rare.wav,0.7,0.7,,,,500000,,menu,streamed
+case_reveal_epic,,inventory/case_reveal_epic.wav,0.7,0.7,,,,500000,,menu,streamed
+case_reveal_legendary,,inventory/case_reveal_legendary.wav,0.7,0.7,,,,500000,,menu,streamed
+case_reveal_mythic,,inventory/case_reveal_mythic.wav,0.7,0.7,,,,500000,,menu,streamed
