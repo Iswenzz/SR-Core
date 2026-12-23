@@ -339,24 +339,40 @@ giveXpCoins(xp)
 	self thread giveCoins(coins);
 }
 
-// No endon("disconnect") from here on: it would end the thread before it releases the database.
 giveCoins(coins, reason)
 {
 	coins = int(coins);
 	if (coins <= 0 || !self hasInventory())
 		return;
 
-	id = self.id;
-	self.pers["coins"] += coins;
-	self sendCoins();
 	if (isDefined(reason))
 		self sr\huds\_notifications::show(fmt("^3+%d coins ^7%s", coins, reason));
+	self addAmount("coins", coins);
+}
+
+giveKeys(keys, reason)
+{
+	keys = int(keys);
+	if (keys <= 0 || !self hasInventory())
+		return;
+
+	self sr\huds\_notifications::show(fmt("^3Unlock keys: +%d ^7%s", keys, reason));
+	self addAmount("unlock_key", keys);
+}
+
+// No endon("disconnect") from here on: it would end the thread before it releases the database.
+addAmount(item, amount)
+{
+	id = self.id;
+	self.pers[item] += amount;
+	self sendCoins();
 
 	critical_enter("mysql");
 
-	request = SQL_Prepare("UPDATE inventory SET amount = amount + ? WHERE player = ? AND item = 'coins'");
-	SQL_BindParam(request, coins, level.MYSQL_TYPE_LONG);
+	request = SQL_Prepare("UPDATE inventory SET amount = amount + ? WHERE player = ? AND item = ?");
+	SQL_BindParam(request, amount, level.MYSQL_TYPE_LONG);
 	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, item, level.MYSQL_TYPE_STRING);
 	SQL_Execute(request);
 	AsyncWait(request);
 	SQL_Free(request);

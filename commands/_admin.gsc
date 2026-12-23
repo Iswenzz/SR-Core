@@ -16,6 +16,7 @@ main()
 	cmd("event",          "owner",        ::cmd_Event,           "Start a server event");
 	cmd("getdvar",        "owner",        ::cmd_GetDvar,         "Get the value of a dvar");
 	cmd("givecoins",      "owner",        ::cmd_GiveCoins,       "Give coins to a player");
+	cmd("givekey",        "owner",        ::cmd_GiveKey,         "Give unlock keys to a player");
 	cmd("givexp",         "owner",        ::cmd_GiveXp,          "Give XP to a player");
 	cmd("gpt",            "adminplus",    ::cmd_GPT,             "Ask a question to the AI clanker");
 	cmd("help",           "player",       ::cmd_Help,            "Display available commands and usage");
@@ -204,9 +205,34 @@ cmd_GiveCoins(args)
 
 	self log();
 	if (!isDefined(player))
-		return pm("Could not find player");
+		return self pm("Could not find player");
+	if (!player sr\core\_inventory::hasInventory())
+		return self pm("This player has no inventory: the account is not linked");
+	if (coins <= 0)
+		return self pm("The number of coins must be above 0");
 
+	self pm(fmt("Gave %d coins to %s", coins, player.name));
 	player sr\core\_inventory::giveCoins(coins, "From an admin");
+}
+
+cmd_GiveKey(args)
+{
+	if (args.size < 1)
+		return self pm("Usage: !givekey <playerName> <keys>");
+
+	player = getPlayerByName(args[0]);
+	keys = ToInt(IfUndef(args[1], 1));
+
+	self log();
+	if (!isDefined(player))
+		return self pm("Could not find player");
+	if (!player sr\core\_inventory::hasInventory())
+		return self pm("This player has no inventory: the account is not linked");
+	if (keys <= 0)
+		return self pm("The number of keys must be above 0");
+
+	self pm(fmt("Gave %d unlock keys to %s", keys, player.name));
+	player sr\core\_inventory::giveKeys(keys, "From an admin");
 }
 
 cmd_SetDvar(args)
