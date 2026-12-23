@@ -1,0 +1,18 @@
+// The engine loads this list by name on every map: the windows of ui/menus.txt that also open in game.
+{
+	loadMenu { "ui/menus/controls/controls.menu" }
+	loadMenu { "ui/menus/controls/controls_look.menu" }
+	loadMenu { "ui/menus/controls/controls_move.menu" }
+	loadMenu { "ui/menus/controls/controls_shoot.menu" }
+	loadMenu { "ui/menus/controls/controls_interact.menu" }
+
+	loadMenu { "ui/menus/options/options.menu" }
+	loadMenu { "ui/menus/options/options_graphics.menu" }
+	loadMenu { "ui/menus/options/options_sound.menu" }
+	loadMenu { "ui/menus/options/options_game.menu" }
+
+	loadMenu { "ui/menus/popups/cdkey.menu" }
+
+	loadMenu { "ui/menus/sys/snd_restart.menu" }
+	loadMenu { "ui/menus/sys/vid_restart.menu" }
+}
