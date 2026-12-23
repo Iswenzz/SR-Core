@@ -434,16 +434,21 @@ cmd_UAmmo(args)
 cmd_Weapon(args)
 {
 	if (args.size < 2)
-		return self pm("Usage: !weapon <playerName> <weapon>");
+		return self pm("Usage: !weapon <playerName> <weapon> <skin?>");
 
 	player = getPlayerByName(args[0]);
 	weapon = args[1];
+	skin = ToInt(IfUndef(args[2], 0));
 
 	if (!isDefined(player))
-		return pm("Could not find player");
+		return self pm("Could not find player");
+	if (skin < 0 || skin > 15)
+		return self pm("The skin must be 0 to 15");
 
 	player cheat();
-	player giveWeapon(weapon);
+	// A weapon the player holds keeps its skin
+	player takeWeapon(weapon);
+	player giveWeapon(weapon, skin);
 	player switchToWeapon(weapon);
 	wait 0.05;
 	player giveMaxAmmo(weapon);
