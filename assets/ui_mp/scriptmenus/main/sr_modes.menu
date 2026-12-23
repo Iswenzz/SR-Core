@@ -1,102 +1,129 @@
-#define LAYOUT_NAME             "sr_modes"
-#define LAYOUT_X_START          0
-#define LAYOUT_Y_START          100
-#define LAYOUT_SIZE_X           520
-#define LAYOUT_HORIZONTAL_ALIGN HORIZONTAL_ALIGN_CENTER
-#define LAYOUT_VERTICAL_ALIGN   VERTICAL_ALIGN_CENTER
-
+// The movement modes: the list on the left, the one under the cursor on the right. A click on either starts it.
 #include "ui/components/base.inc"
 
-#define MODES_X             120
-#define MODES_Y             150
-#define MODES_W             400
-#define MODES_LINE_H        24
-#define MODES_PAD           14
-#define MODES_H             (MODES_LINE_H * 7 + MODES_PAD * 2)
-#define MODES_BORDER_COLOR  0.5 0.1 1 1
-#define MODES_BORDER_H      2
-#define MODES_NAME_W        90
-#define MODES_GAP           12
-#define MODES_BTN_H         20
+#define MODES_X				120
+#define MODES_Y				150
+#define MODES_W				400
+#define MODES_H				196
+#define MODES_NAV_W			120
+#define MODES_TEXT_X		(MODES_X + 138)
+#define MODES_TEXT_W		244
+#define MODES_TEXT_COLOR	0.85 0.85 0.85 1
+// The mode the player has until the cursor is over another one. Stat 1700 is empty before the first pick.
+#define MODES_SHOWN			(localVarInt(ui_mode) + (localVarInt(ui_mode) == 0) * max(1, stat(1700)))
 
-#define MODES_WINDOW(menuname) \
-    menuDef \
-    { \
-        name        menuname \
-        rect        0 0 640 480 HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP \
-        style       WINDOW_STYLE_EMPTY \
-        visible     0 \
-        onEsc       { close self; } \
-        onOpen      { focusFirst; } \
-        foreColor   1 1 1 1 \
-        focusColor  1 1 1 1 \
-        itemDef \
-        { \
-            name        "window" \
-            rect        MODES_X MODES_Y MODES_W MODES_H HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP \
-            style       1 \
-            backcolor   SR_WINDOW_BACKCOLOR \
-            visible     1 \
-            decoration \
-        }
+#define MODES_FILL(px, py, pw, ph, pcolor, pvisible) \
+	itemDef \
+	{ \
+		rect			px py pw ph SR_ALIGN_TOP_SUBLEFT \
+		style			WINDOW_STYLE_FILLED \
+		backcolor		pcolor \
+		visible			pvisible \
+		decoration \
+	}
 
-#define MODES_LINE(index, mode, response, desc) \
-        itemDef \
-        { \
-            name        "mode_name" \
-            text        mode \
-            type        ITEM_TYPE_BUTTON \
-            rect        (MODES_X + MODES_PAD) (MODES_Y + MODES_PAD + (MODES_LINE_H * index)) MODES_NAME_W MODES_BTN_H HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP \
-            style       WINDOW_STYLE_FILLED \
-            backcolor   0 0 0 0.4 \
-            border      1 \
-            bordersize  1 \
-            bordercolor MODES_BORDER_COLOR \
-            textfont    1 \
-            textscale   0.30 \
-            textalign   ITEM_ALIGN_MIDDLE_CENTER \
-            forecolor   1 1 1 1 \
-            textstyle   3 \
-            visible     1 \
-            mouseEnter \
-            { \
-                play "mouse_over"; \
-            } \
-            action \
-            { \
-                play "mouse_click"; \
-                scriptmenuresponse response; \
-                close self; \
-            } \
-        } \
-        itemDef \
-        { \
-            name        "mode_desc" \
-            text        desc \
-            type        0 \
-            rect        (MODES_X + MODES_PAD + MODES_NAME_W + MODES_GAP) (MODES_Y + MODES_PAD + (MODES_LINE_H * index)) (MODES_W - (MODES_PAD * 2) - MODES_NAME_W - MODES_GAP) MODES_LINE_H HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP \
-            textfont    1 \
-            textscale   0.30 \
-            textalign   ITEM_ALIGN_MIDDLE_LEFT \
-            forecolor   0.85 0.85 0.85 1 \
-            textstyle   3 \
-            visible     1 \
-            decoration \
-        }
+#define MODES_TEXT(px, py, pw, ph, ptext, pscale, palign, pcolor, pvisible) \
+	itemDef \
+	{ \
+		type			ITEM_TYPE_TEXT \
+		rect			px py pw ph SR_ALIGN_TOP_SUBLEFT \
+		exp				text(ptext) \
+		textfont		UI_FONT_NORMAL \
+		textscale		pscale \
+		textstyle		ITEM_TEXTSTYLE_SHADOWED \
+		textalign		palign \
+		forecolor		pcolor \
+		visible			pvisible \
+		decoration \
+	}
 
-#define MODES_CLOSE \
-        execKeyInt 13   { scriptmenuresponse "enter"; } \
-        execKeyInt 32   { scriptmenuresponse "space"; } \
-    }
+#define MODES_BUTTON(px, py, pw, ph, ptext, pscale, palign, palignx, presponse, pvisible, ponfocus) \
+	itemDef \
+	{ \
+		type			ITEM_TYPE_BUTTON \
+		rect			px py pw ph SR_ALIGN_TOP_SUBLEFT \
+		exp				text(ptext) \
+		textfont		UI_FONT_NORMAL \
+		textscale		pscale \
+		textstyle		ITEM_TEXTSTYLE_SHADOWED \
+		textalign		palign \
+		textalignx		palignx \
+		forecolor		1 1 1 1 \
+		visible			pvisible \
+		onFocus \
+		{ \
+			play "mouse_over"; \
+			ponfocus \
+		} \
+		leaveFocus \
+		{ \
+			setLocalVarInt ui_rail_hover 0; \
+		} \
+		action \
+		{ \
+			play "mouse_click"; \
+			scriptMenuResponse presponse; \
+			close self; \
+		} \
+	}
+
+// pid is the number of the mode in stat 1700, py its line in the list
+#define MODES_LINE(pid, py, pname, presponse, pdescription) \
+	MODES_FILL((MODES_X + 5), (MODES_Y + py), 110, 25, 0.5 0.1 1 0.45, when(MODES_SHOWN == pid)) \
+	MODES_FILL((MODES_X + 5), (MODES_Y + py), 2, 25, 0.5 0.1 1 1, when(MODES_SHOWN == pid)) \
+	MODES_BUTTON((MODES_X + 5), (MODES_Y + py), 110, 25, pname, 0.32, ITEM_ALIGN_MIDDLE_LEFT, 12, presponse, 1, setLocalVarInt ui_mode pid;) \
+	MODES_TEXT(MODES_TEXT_X, (MODES_Y + 14), MODES_TEXT_W, 40, pname, 0.8, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1, when(MODES_SHOWN == pid)) \
+	MODES_TEXT(MODES_TEXT_X, (MODES_Y + 68), MODES_TEXT_W, 18, pdescription, 0.28, ITEM_ALIGN_MIDDLE_LEFT, MODES_TEXT_COLOR, when(MODES_SHOWN == pid)) \
+	MODES_BUTTON(MODES_TEXT_X, (MODES_Y + 156), MODES_TEXT_W, 30, "Play " + pname, 0.32, ITEM_ALIGN_MIDDLE_CENTER, 0, presponse, when(MODES_SHOWN == pid), setLocalVarInt ui_rail_hover 1;)
 
 {
-    MODES_WINDOW("sr_modes")
-    MODES_LINE(0, "190",    "mode:1", "Original CoD4 movements at 190 speed with 1.05 scale.")
-    MODES_LINE(1, "210",    "mode:2", "Original CoD4 movements at 210 speed with 1.12 scale.")
-    MODES_LINE(2, "Q3",     "mode:3", "Quake 3 Arena original movement physics.")
-    MODES_LINE(3, "Q3CPM",  "mode:4", "Quake 3 Challenge Pro Mode, faster and tighter.")
-    MODES_LINE(4, "Q3CPMW", "mode:5", "Quake 3 CPM with rocket launcher and plasma gun.")
-    MODES_LINE(5, "CS",     "mode:6", "Counter-Strike bhop and surf physics.")
-    MODES_LINE(6, "Portal", "mode:7", "Counter-Strike movements with a portal gun.")
-    MODES_CLOSE
+	menuDef
+	{
+		name			"sr_modes"
+		rect			0 0 640 480 HORIZONTAL_ALIGN_SUBLEFT VERTICAL_ALIGN_SUBTOP
+		style			WINDOW_STYLE_EMPTY
+		visible			0
+		focusColor		1 1 1 1
+
+		onOpen
+		{
+			setLocalVarInt ui_mode 0;
+			setLocalVarInt ui_rail_hover 0;
+		}
+
+		onEsc
+		{
+			close self;
+		}
+
+		MODES_FILL(MODES_X, MODES_Y, MODES_W, MODES_H, SR_WINDOW_BACKCOLOR, 1)
+		MODES_FILL(MODES_X, MODES_Y, MODES_NAV_W, MODES_H, 0 0 0 0.45, 1)
+		MODES_FILL((MODES_X + MODES_NAV_W), MODES_Y, 1, MODES_H, 0.5 0.1 1 1, 1)
+		MODES_FILL(MODES_TEXT_X, (MODES_Y + 60), MODES_TEXT_W, 1, 1 1 1 0.1, 1)
+
+		// Sent by sendModes in speedrun/menus/_main.gsc
+		MODES_TEXT(MODES_TEXT_X, (MODES_Y + 108), 120, 20, "Your best here", 0.26, ITEM_ALIGN_MIDDLE_LEFT, MODES_TEXT_COLOR, 1)
+		MODES_TEXT(MODES_TEXT_X, (MODES_Y + 108), MODES_TEXT_W, 20, dvarString("sr_mode_pb_" + int(0 + MODES_SHOWN)), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		MODES_TEXT(MODES_TEXT_X, (MODES_Y + 128), 120, 20, "World Record", 0.26, ITEM_ALIGN_MIDDLE_LEFT, MODES_TEXT_COLOR, 1)
+		MODES_TEXT(MODES_TEXT_X, (MODES_Y + 128), MODES_TEXT_W, 20, dvarString("sr_mode_wr_" + int(0 + MODES_SHOWN)), 0.3, ITEM_ALIGN_MIDDLE_RIGHT, 1 1 1 1, 1)
+		MODES_FILL(MODES_TEXT_X, (MODES_Y + 156), MODES_TEXT_W, 30, 0.5 0.1 1 1, 1)
+		MODES_FILL(MODES_TEXT_X, (MODES_Y + 156), MODES_TEXT_W, 30, 1 1 1 0.12, when(localVarInt(ui_rail_hover) == 1))
+
+		MODES_LINE(1, 6, "190", "mode:1", "Original CoD4 movements at 190 speed with 1.05 scale.")
+		MODES_LINE(2, 32, "210", "mode:2", "Original CoD4 movements at 210 speed with 1.12 scale.")
+		MODES_LINE(3, 59, "Q3", "mode:3", "Quake 3 Arena original movement physics.")
+		MODES_LINE(4, 85, "Q3CPM", "mode:4", "Quake 3 Challenge Pro Mode, faster and tighter.")
+		MODES_LINE(5, 112, "Q3CPMW", "mode:5", "Quake 3 CPM with rocket launcher and plasma gun.")
+		MODES_LINE(6, 138, "CS", "mode:6", "Counter-Strike bhop and surf physics.")
+		MODES_LINE(7, 165, "Portal", "mode:7", "Counter-Strike movements with a portal gun.")
+
+		execKeyInt 13
+		{
+			scriptMenuResponse "enter";
+		}
+		execKeyInt 32
+		{
+			scriptMenuResponse "space";
+		}
+	}
 }
