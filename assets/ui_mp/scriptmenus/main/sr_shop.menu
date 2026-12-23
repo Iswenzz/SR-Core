@@ -1,5 +1,6 @@
 #include "ui/components/base.inc"
 #include "ui_mp/scriptmenus/main/sr_items.inc"
+#include "ui_mp/scriptmenus/main/sr_wheel.inc"
 
 // The cases and the wheel that opens them, driven by sr/menus/_shop.gsc. sr_shop_view: list, case, roll while the wheel
 // turns, then won or error. sr_shop_open: yes or no where a case can be opened, empty elsewhere.
@@ -45,70 +46,6 @@
 #define SHOP_START \
 	(localVarInt(ui_shop_t0) + localVarInt(ui_shop_t1) + localVarInt(ui_shop_t2) + localVarInt(ui_shop_t3))
 #define SHOP_TIME				((milliseconds() + SHOP_LOOP - SHOP_START) % SHOP_LOOP)
-
-#define SHOP_TURN				min(1, max(0, (SHOP_TIME - 2100) / 6000.0))
-// Never two brackets after a function, int((...: the menu compiler drops the second one.
-// The tiles that went by. case_roll.wav has a click where this passes each whole number: change both or none.
-#define SHOP_PASSED				(60.65695 - 51.252855 / (sin(12.400402 - 14.372667 / (SHOP_TURN + 1.941547)) + 1.804254))
-// The tile under the marker, with its fraction. sr_roll_stop is where the last one stops, which moves no click.
-#define SHOP_POSITION \
-	(3 + min(41, SHOP_PASSED) + dvarFloat("sr_roll_stop") * max(0, SHOP_PASSED - 41))
-
-// sr_roll_<n> is the picture of a tile, _r its plate: 0 to 4 by rarity, 5 more for a character, whose picture is tall
-#define SHOP_PLATE(poffset)		dvarString("sr_roll_" + int(0 + SHOP_POSITION + poffset) + "_r")
-#define SHOP_KIND(poffset)		dvarInt("sr_roll_" + int(0 + SHOP_POSITION + poffset) + "_r")
-#define SHOP_WHEEL_PART(poffset, pcolor, px, py, pw, ph, ppitch, pmaterial, pvisible) \
-	itemDef \
-	{ \
-		rect			0 py pw ph ITEMS_ALIGN \
-		exp				rect X(320 + px + poffset * ppitch - ((10000 * SHOP_POSITION) % 10000) * ppitch / 10000) \
-		style			WINDOW_STYLE_SHADER \
-		background		"inv_rarity0" \
-		exp				material(pmaterial) \
-		forecolor		pcolor \
-		SHOP_VIEW("roll") \
-		visible			when(SHOP_TIME >= 2000 && pvisible) \
-		decoration \
-	}
-#define SHOP_PICTURE(poffset)	"inv_" + dvarString("sr_roll_" + int(0 + SHOP_POSITION + poffset))
-#define SHOP_TILE(poffset, pcolor) \
-	SHOP_WHEEL_PART(poffset, pcolor, 0, 150.8, 151.11, 108.4, 151.11, "inv_wheel" + SHOP_PLATE(poffset), 1) \
-	SHOP_WHEEL_PART(poffset, pcolor, 8.55, 167.5, 134, 67, 151.11, SHOP_PICTURE(poffset), SHOP_KIND(poffset) < 5) \
-	SHOP_WHEEL_PART(poffset, pcolor, 52.55, 156.5, 46, 92, 151.11, SHOP_PICTURE(poffset), SHOP_KIND(poffset) >= 5)
-#define SHOP_TILE_LENS(poffset, pcolor) \
-	SHOP_WHEEL_PART(poffset, pcolor, 0, 140.55, 168.89, 128.9, 168.89, "inv_wheel" + SHOP_PLATE(poffset), 1) \
-	SHOP_WHEEL_PART(poffset, pcolor, 8.95, 162.2, 151, 75.5, 168.89, SHOP_PICTURE(poffset), SHOP_KIND(poffset) < 5) \
-	SHOP_WHEEL_PART(poffset, pcolor, 56.95, 147, 55, 110, 168.89, SHOP_PICTURE(poffset), SHOP_KIND(poffset) >= 5)
-
-// The case comes closer for 1.5 seconds and lights up as it opens, then stays behind the wheel
-#define SHOP_CASE_SIZE			(120 + 66 * sin(1.5708 * min(1, SHOP_TIME / 1500.0)))
-#define SHOP_CASE(pcolor, pvisible) \
-	itemDef \
-	{ \
-		rect			0 0 200 200 ITEMS_ALIGN \
-		exp				rect X(320 - SHOP_CASE_SIZE / 2) \
-		exp				rect Y(205 - SHOP_CASE_SIZE / 2) \
-		exp				rect W(SHOP_CASE_SIZE) \
-		exp				rect H(SHOP_CASE_SIZE) \
-		style			WINDOW_STYLE_DVAR_SHADER \
-		dvar			"sr_case_picture" \
-		forecolor		pcolor \
-		SHOP_VIEW("roll") \
-		visible			when(pvisible) \
-		decoration \
-	}
-#define SHOP_LAYER(px, py, pw, ph, pcolor, palpha, pvisible) \
-	itemDef \
-	{ \
-		rect			px py pw ph ITEMS_ALIGN \
-		style			WINDOW_STYLE_SHADER \
-		background		"inv_rarity0" \
-		forecolor		pcolor \
-		palpha \
-		SHOP_VIEW("roll") \
-		visible			when(pvisible) \
-		decoration \
-	}
 
 #define SHOP_OPEN \
 	play "case_roll"; \
@@ -194,21 +131,7 @@
 
 		ITEMS_SCREEN(SHOP_WHEELS, WINDOW_STYLE_FILLED, backcolor 0 0 0 0.8)
 
-		SHOP_CASE(1 1 1 1, SHOP_TIME < 2000)
-		SHOP_CASE(0 0 1 1, SHOP_TIME >= 2000)
-		SHOP_LAYER(170, 55, 300, 300, 0 1 1 1, exp forecolor A(min(0.005 * (SHOP_TIME - 750), (2000 - SHOP_TIME) / 1050.0) * 0.8), SHOP_TIME > 750 && SHOP_TIME < 2000)
-		SHOP_TILE((0 - 3), 0 1 0 1)
-		SHOP_TILE((0 - 2), 0 1 0 1)
-		SHOP_TILE((0 - 1), 0 1 0 1)
-		SHOP_TILE(1, 0 1 0 1)
-		SHOP_TILE(2, 0 1 0 1)
-		SHOP_TILE(3, 0 1 0 1)
-		SHOP_LAYER(156, 41, 328, 328, 1 1 0 1, exp forecolor A(1), SHOP_TIME >= 2000)
-		SHOP_TILE_LENS((0 - 1), 1 0 0 1)
-		SHOP_TILE_LENS(0, 1 0 0 1)
-		SHOP_TILE_LENS(1, 1 0 0 1)
-		ITEMS_FILL(SHOP_VIEW("roll"), 317.8, 144.6, 3.6, 121, 0.25 0.25 0.25 0.25, when(SHOP_TIME >= 2000))
-		ITEMS_FILL(SHOP_VIEW("roll"), 319.1, 145.4, 1.8, 119.1, 0.694 0.686 0.176 1, when(SHOP_TIME >= 2000))
+		#include "ui_mp/scriptmenus/main/sr_wheel_items.inc"
 		ITEMS_TEXT(SHOP_WHEELS, 0, 2, 640, 24, dvar "sr_case_name", 0.42, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
 
 		ITEMS_FILL(SHOP_FRAME, 0, 0, SR_WINDOW_W, SR_WINDOW_H, SR_WINDOW_BACKCOLOR, 1)
@@ -315,16 +238,6 @@
 		ITEMS_TILE_PICTURE(SHOP_VIEW("case"), "sr_slot_13_w", 1, 530, 302.5, 72, 36)
 		ITEMS_TILE_TALL(SHOP_VIEW("case"), "sr_slot_13_t", "sr_slot_13_s", 1, 546.79, 282.07, 38.43, 76.86, 11.29, 7.93, 22.57, 15.86)
 
-		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_plate", 120, 30, 400, 255)
-		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_wide", 140, 60, 360, 180)
-		ITEMS_PICTURE(SHOP_VIEW("won"), "sr_won_tall", 260, 36, 120, 240)
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 290, 400, 24, dvar "sr_won_name", 0.52, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Common"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.44 0.53 1 1, when(dvarString("sr_won_info") == "Common"))
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Rare"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.64 0.45 1 1, when(dvarString("sr_won_info") == "Rare"))
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Epic"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.83 0.17 0.9 1, when(dvarString("sr_won_info") == "Epic"))
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Legendary"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 0.92 0.29 0.29 1, when(dvarString("sr_won_info") == "Legendary"))
-		ITEMS_TEXT(SHOP_VIEW("won"), 120, 313, 400, 16, exp text("Mythic"), 0.26, ITEM_ALIGN_MIDDLE_CENTER, 1 0.84 0 1, when(dvarString("sr_won_info") == "Mythic"))
-		ITEMS_TEXT(SHOP_ENDED, 120, 332, 400, 18, dvar "sr_roll_text", 0.28, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
 		ITEMS_FILL(SHOP_ENDED, -300, 357, 1240, 88, 0 0 0 0.6, 1)
 		ITEMS_FILL(SHOP_ENDED, -300, 357, 1240, 1, ITEMS_PURPLE, 1)
 		ITEMS_TEXT(SHOP_ENDED, 16, 372, 130, 24, exp text(dvarString("sr_coins") + " coins"), 0.32, ITEM_ALIGN_MIDDLE_LEFT, ITEMS_GOLD, 1)

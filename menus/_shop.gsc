@@ -18,6 +18,8 @@ main()
 	menu("sr_shop", "equip", ::menu_Equip);
 	menu_multiple("sr_shop", "case", ::menu_Case);
 	menu_multiple("sr_shop", "page", ::menu_Page);
+
+	event("connect", ::hideWheel);
 }
 
 // The close of the inventory is lost when both come in one frame.
@@ -112,7 +114,11 @@ menu_Roll(arg)
 
 	self.rolling = true;
 	self.shopWon = undefined;
+	self.rollPrize = undefined;
 	start = getTime();
+	self.rollStart = start;
+	self.rollCase = crate;
+	self thread showWheel(start);
 	won = self sr\core\_inventory::openCase(crate);
 
 	if (!isDefined(self))
@@ -121,20 +127,14 @@ menu_Roll(arg)
 	if (!isDefined(won))
 	{
 		self.rolling = undefined;
+		self.rollStart = undefined;
 		self stopLocalSound("case_roll");
 		self setClientDvars("sr_roll_text", "^1The case could not be opened", "sr_shop_view", "error");
 		self sendOpen();
 		return;
 	}
-	self queueTile(level.rollWinner, won.id);
-	self sendQueue();
-	self setClientDvars(
-		"sr_won_name", won.item["name"],
-		"sr_won_info", level.rarities[won.item["rarity"]]["name"],
-		"sr_won_plate", "inv_rarity" + won.item["rarity"],
-		"sr_won_wide", getPicture(won.item, false),
-		"sr_won_tall", getPicture(won.item, true)
-	);
+	self.rollPrize = won;
+	self sendPrize(won);
 	self sr\core\_inventory::sendCoins();
 
 	left = level.rollTime - (getTime() - start) / 1000;
@@ -152,23 +152,126 @@ menu_Roll(arg)
 	self.rolling = undefined;
 	self.shopWon = won.id;
 
-	text = "^2New item";
 	if (won.duplicate)
-	{
-		text = fmt("Duplicate: ^3+%d XP", won.xp);
 		self thread sr\core\_rank::giveRankXP("", won.xp);
-	}
 
 	// Closed meanwhile: the shop may be open again, on its list
 	if (isDefined(self.shopCase))
 	{
-		self setClientDvars("sr_roll_text", text, "sr_roll_equip", 1, "sr_shop_view", "won");
+		self setClientDvars("sr_roll_text", prizeText(won), "sr_roll_equip", 1, "sr_shop_view", "won");
 		// The next wheel, for Open again: before the button is back
 		self playLocalSound(level.rollSounds[won.item["rarity"]]);
 		self sendWheel();
 		self sendOpen();
 	}
 	self announcePrize(won, crate);
+}
+
+// The last tile of the wheel, and the picture shown once it stops.
+sendPrize(won)
+{
+	self queueTile(level.rollWinner, won.id);
+	self sendQueue();
+	self setClientDvars(
+		"sr_won_name", won.item["name"],
+		"sr_won_info", level.rarities[won.item["rarity"]]["name"],
+		"sr_won_plate", "inv_rarity" + won.item["rarity"],
+		"sr_won_wide", getPicture(won.item, false),
+		"sr_won_tall", getPicture(won.item, true)
+	);
+}
+
+prizeText(won)
+{
+	if (won.duplicate)
+		return fmt("Duplicate: ^3+%d XP", won.xp);
+	return "^2New item";
+}
+
+// Everyone who follows the player sees the wheel on their HUD: sr_hud.menu. A HUD has no clock to read, so the server
+// sends the time.
+showWheel(start)
+{
+	number = self getEntityNumber();
+	end = start + level.rollTime * 1000 + 4000;
+
+	while (isDefined(self) && isDefined(self.rollStart) && self.rollStart == start && getTime() < end)
+	{
+		players = getAllPlayers();
+		for (i = 0; i < players.size; i++)
+			players[i] watchWheel(self, number, getTime() - start);
+		wait 0.05;
+	}
+	// Another case already: its own loop goes on
+	if (isDefined(self) && isDefined(self.rollStart) && self.rollStart != start)
+		return;
+
+	players = getAllPlayers();
+	for (i = 0; i < players.size; i++)
+	{
+		if (isDefined(players[i].wheelOf) && players[i].wheelOf == number)
+			players[i] hideWheel();
+	}
+}
+
+// The shop uses the same dvars: whoever has it open does not watch.
+watchWheel(player, number, time)
+{
+	followed = self getSpectatorClient();
+	if (self == player || !isDefined(followed) || followed != player || isDefined(self.shopOpen))
+	{
+		if (isDefined(self.wheelOf) && self.wheelOf == number)
+			self hideWheel();
+		return;
+	}
+
+	if (!isDefined(self.wheelOf) || self.wheelOf != number || self.wheelStart != player.rollStart)
+	{
+		self.wheelOf = number;
+		self.wheelStart = player.rollStart;
+		self.wheelPrize = undefined;
+		self.wheelEnded = undefined;
+
+		for (i = 0; i < level.rollSlots; i++)
+		{
+			self queueDvar("sr_roll_" + i, player.dvarsSent["sr_roll_" + i]);
+			self queueDvar("sr_roll_" + i + "_r", player.dvarsSent["sr_roll_" + i + "_r"]);
+		}
+		self sendQueue();
+		self setClientDvars(
+			"sr_watch_title", fmt("%s ^7opens a %s", player.shortName, player.rollCase.name),
+			"sr_case_picture", "inv_case_" + player.rollCase.key,
+			"sr_roll_stop", player.rollStop,
+			"sr_watch_time", time,
+			"sr_watch_view", "roll"
+		);
+		// Its clicks would not match a wheel that already turns
+		if (time < 500)
+			self playLocalSound("case_roll");
+	}
+
+	if (!isDefined(self.wheelPrize) && isDefined(player.rollPrize))
+	{
+		self.wheelPrize = true;
+		self sendPrize(player.rollPrize);
+	}
+
+	if (time < level.rollTime * 1000 || !isDefined(self.wheelPrize))
+		self setClientDvar("sr_watch_time", time);
+	else if (!isDefined(self.wheelEnded))
+	{
+		self.wheelEnded = true;
+		self setClientDvars("sr_roll_text", prizeText(player.rollPrize), "sr_watch_view", "won");
+		self playLocalSound(level.rollSounds[player.rollPrize.item["rarity"]]);
+	}
+}
+
+hideWheel()
+{
+	if (isDefined(self.wheelOf))
+		self stopLocalSound("case_roll");
+	self.wheelOf = undefined;
+	self setClientDvar("sr_watch_view", "");
 }
 
 // The winner always gets a notification, the chat only hears of new items above Common.
@@ -220,7 +323,8 @@ sendWheel()
 		self queueTile(i, sr\core\_inventory::rollItem(self.shopCase));
 	self sendQueue();
 
-	self setClientDvar("sr_roll_stop", randomFloatRange(0.1, 0.9));
+	self.rollStop = randomFloatRange(0.1, 0.9);
+	self setClientDvar("sr_roll_stop", self.rollStop);
 }
 
 queueTile(index, id)

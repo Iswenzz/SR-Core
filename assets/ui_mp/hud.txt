@@ -1,0 +1,5 @@
+// The HUD of the game, then ours. common_mp.ff holds this list: the game draws no other menu on the HUD.
+{
+	loadMenu { "ui_mp/hud.menu" }
+	loadMenu { "ui_mp/sr_hud.menu" }
+}

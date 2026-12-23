@@ -1,0 +1,31 @@
+#include "ui/components/base.inc"
+#include "ui_mp/scriptmenus/main/sr_items.inc"
+#include "ui_mp/scriptmenus/main/sr_wheel.inc"
+
+// The wheel of the player being followed, sent by showWheel in sr/menus/_shop.gsc.
+#define SHOP_VIEW(view)			dvarTest "sr_watch_view" showDvar { view }
+#define SHOP_ENDED				SHOP_VIEW("won")
+#define SHOP_TIME				dvarInt("sr_watch_time")
+
+{
+	// Only its name counts, mod.ff has the bar: ui/menus/main/hud.menu
+	menuDef
+	{
+		name			"xpbar"
+		rect			0 0 640 480
+		visible			0
+	}
+
+	menuDef
+	{
+		name			"sr_watch"
+		rect			ITEMS_MENU_RECT
+		fullScreen		0
+		visible			when(dvarString("sr_watch_view") != "")
+
+		ITEMS_SCREEN(dvarTest "sr_watch_view" showDvar { "roll" ; "won" }, WINDOW_STYLE_FILLED, backcolor 0 0 0 0.6)
+
+		#include "ui_mp/scriptmenus/main/sr_wheel_items.inc"
+		ITEMS_TEXT(dvarTest "sr_watch_view" showDvar { "roll" ; "won" }, 0, 2, 640, 24, dvar "sr_watch_title", 0.42, ITEM_ALIGN_MIDDLE_CENTER, 1 1 1 1, 1)
+	}
+}
