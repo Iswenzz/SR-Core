@@ -39,8 +39,8 @@ Every map and mode keeps a recording of its current world record, watchable dire
 
 ## FX
 * Shaders — Post-processing shader support for custom visual effects
-* Sprays — Project images or GIFs onto surfaces in the world
-* Trails — A visual effect that follows the player through the map
+* Sprays — Put animated pictures onto surfaces in the world
+* Effects — 33 visual effects that follow the player through the map
 * Trigger — Outlines the full boundary of a trigger volume in the world
 * Music Sequences — Plays an animation with music, effects and shaders
 
@@ -49,8 +49,15 @@ Every map and mode keeps a recording of its current world record, watchable dire
 * Race — The lobby races through the map simultaneously
 * Bomberman — A fun Bomberman-inspired minigame built inside CoD4
 
-## Customization
-Every player can tailor their look from top to bottom — weapons, characters, knives, knife skins, gloves, sprays, and trails are all individually customisable and visible to the whole server.
+## Inventory
+* Items — 72 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
+* Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
+* Shop — Buy the item you want directly with coins
+* Coins — Earned by playing, gaining XP and setting world records
+* Equip — Everything a player equips is visible to the whole server
+
+## Stock Fastfiles
+Mods can ship their own ``common_mp``, ``localized_common_mp`` and ``code_post_gfx_mp``, without the stock assets nothing uses. This leaves room for more custom content under the engine's asset limits, and works with both CoD4X and IW3SR.
 
 ## Overlays
 A scripted menu system allowing custom entries and actions to be registered and triggered in-game. Modules can hook into the overlay system without modifying core code.
