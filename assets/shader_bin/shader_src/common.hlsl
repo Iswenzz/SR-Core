@@ -19,6 +19,23 @@ float2 wrapUV(float2 uv)
 	return fract(uv);
 }
 
+// The frame of a 2048 sheet made by tools/gif to show now, for a uv over the whole picture
+float2 computeAtlasUV(const float2 uv, const float4 atlas, const float time)
+{
+	const float sheet = 2048;
+	const float2 atlasSize = atlas.xy;
+	// Frames each second, 20 when the material gives none
+	const float speed = atlas.z > 0 ? atlas.z : 20;
+
+	float frame = floor(fmod(time * speed, atlasSize.x * atlasSize.y));
+	// A division that lands just below a whole number would give the wrong row
+	float row = floor((frame + 0.5f) / atlasSize.x);
+	float2 cell = float2(frame - row * atlasSize.x, row);
+
+	float2 size = floor(sheet / atlasSize);
+	return (cell * size + lerp(0.5f, size - 0.5f, uv)) / sheet;
+}
+
 // Unpack fixed integer uv coordinates
 float2 computeTextureUV(const float4 uv)
 {

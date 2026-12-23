@@ -38,34 +38,20 @@ onSpawn()
 		if (trace["fraction"] == 1)
 			continue;
 
-		spray = self sr\core\_assets::getCustomizeSpray();
+		spray = self sr\core\_inventory::getEquipped("spray");
 		if (!isDefined(spray))
 			continue;
 
-		switch (spray["type"])
-		{
-			case "fx": 		self fx(spray, trace);		break;
-			case "gif": 	self gif(spray, trace);		break;
-		}
+		self gif(spray, trace);
 	}
 }
 
-fx(spray, trace)
-{
-	eye = self getTagOrigin("j_head");
-	position = trace["position"] - vectorScale(anglesToForward(self getPlayerAngles()), -2);
-	angles = vectorToAngles(eye - position);
-	forward = anglesToForward(angles);
-	up = anglesToUp(angles);
-
-	playFX(spray["effect"], position, forward, up);
-	self playSound("sprayer");
-
-	wait Ternary(self sr\sys\_admins::isRole("owner"), 0, level.dvar["sprays_delay"]);
-}
-
+// Registered when first used, like the previews: the 512 model slots are shared with the map.
 gif(spray, trace)
 {
+	if (!registerModel(spray["effect"]))
+		return;
+
 	if (isDefined(self.spray))
 	{
 		self.spray delete();
