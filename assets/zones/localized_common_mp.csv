@@ -106,5 +106,6 @@ material,gradient_center
 material,headicon_british
 material,headicon_russian
 material,hudicon_american
+material,waypoint_defuse_b
 techset,unlit
 sndcurve,reaction
