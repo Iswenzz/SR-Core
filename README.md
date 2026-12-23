@@ -50,7 +50,7 @@ Every map and mode keeps a recording of its current world record, watchable dire
 * Bomberman — A fun Bomberman-inspired minigame built inside CoD4
 
 ## Inventory
-* Items — 72 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
+* Items — 71 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
 * Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
 * Shop — Open the cases with coins
 * Unlock keys — Unlock the item of your choice
