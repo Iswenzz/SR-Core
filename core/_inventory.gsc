@@ -205,8 +205,7 @@ loadInventory()
 	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, level.freeKeys, level.MYSQL_TYPE_LONG);
-	SQL_Execute(request);
-	AsyncWait(request);
+	AsyncStore(request);
 	SQL_Free(request);
 
 	request = SQL_Prepare("SELECT item, amount FROM inventory WHERE player = ?");
@@ -345,9 +344,8 @@ giveCoins(coins, reason)
 	if (coins <= 0 || !self hasInventory())
 		return;
 
-	if (isDefined(reason))
+	if (self addAmount("coins", coins) && isDefined(reason))
 		self sr\huds\_notifications::show(fmt("^3+%d coins ^7%s", coins, reason));
-	self addAmount("coins", coins);
 }
 
 giveKeys(keys, reason)
@@ -356,28 +354,36 @@ giveKeys(keys, reason)
 	if (keys <= 0 || !self hasInventory())
 		return;
 
-	self sr\huds\_notifications::show(fmt("^3Unlock keys: +%d ^7%s", keys, reason));
-	self addAmount("unlock_key", keys);
+	if (self addAmount("unlock_key", keys))
+		self sr\huds\_notifications::show(fmt("^3Unlock keys: +%d ^7%s", keys, reason));
+}
+
+// The player only has what the database has stored.
+addAmount(item, amount)
+{
+	if (!storeAmount(self.id, item, amount) || !isDefined(self))
+		return false;
+
+	self.pers[item] += amount;
+	self sendCoins();
+	return true;
 }
 
 // No endon("disconnect") from here on: it would end the thread before it releases the database.
-addAmount(item, amount)
+storeAmount(id, item, amount)
 {
-	id = self.id;
-	self.pers[item] += amount;
-	self sendCoins();
-
 	critical_enter("mysql");
 
 	request = SQL_Prepare("UPDATE inventory SET amount = amount + ? WHERE player = ? AND item = ?");
 	SQL_BindParam(request, amount, level.MYSQL_TYPE_LONG);
 	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, item, level.MYSQL_TYPE_STRING);
-	SQL_Execute(request);
-	AsyncWait(request);
+	stored = AsyncStore(request);
 	SQL_Free(request);
 
 	critical_release("mysql");
+
+	return stored;
 }
 
 sendCoins()
@@ -386,41 +392,57 @@ sendCoins()
 	self sr\menus\_shop::sendOpen();
 }
 
-// Takes the price, then adds the item unless there is no key. The database checks the balance, so that neither
-// two clicks nor two servers can spend it twice.
-buy(player, currency, price, key)
+// The price and the item in one statement: both are stored or none, wherever the server stops. The database checks
+// the balance and the item, so that neither two clicks nor two servers can spend it twice. No transaction instead:
+// after a lost connection gsclib runs the rest of it on a new one, outside of the transaction.
+buyItem(player, currency, price, key)
 {
 	critical_enter("mysql");
 
-	request = SQL_Prepare("UPDATE inventory SET amount = amount - ? WHERE player = ? AND item = ? AND amount >= ?");
-	SQL_BindParam(request, price, level.MYSQL_TYPE_LONG);
+	// Row by row: the item, an empty balance if there is none, the price. What is there already loses the amount, and the
+	// checks of the table refuse all of it for an item that is not 1 or a balance below 0. Item first, or it deadlocks.
+	request = SQL_Prepare("INSERT INTO inventory (player, item, amount) VALUES (?, ?, 1), (?, ?, 0), (?, ?, ?) "
+		+ "ON DUPLICATE KEY UPDATE amount = amount - VALUES(amount)");
+	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, key, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, currency, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, currency, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, price, level.MYSQL_TYPE_LONG);
-	SQL_Execute(request);
-	paid = AsyncWait(request) == 2 && SQL_AffectedRows(request) == 1;
+	bought = AsyncStore(request) && SQL_AffectedRows(request) > 0;
 	SQL_Free(request);
 
-	bought = paid;
-	if (paid && isDefined(key))
-	{
-		request = SQL_Prepare("INSERT INTO inventory (player, item) VALUES (?, ?)");
-		SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
-		SQL_BindParam(request, key, level.MYSQL_TYPE_STRING);
-		SQL_Execute(request);
-		bought = AsyncWait(request) == 2 && SQL_AffectedRows(request) == 1;
-		SQL_Free(request);
-	}
-	if (paid && !bought)
-	{
-		request = SQL_Prepare("UPDATE inventory SET amount = amount + ? WHERE player = ? AND item = ?");
-		SQL_BindParam(request, price, level.MYSQL_TYPE_LONG);
-		SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
-		SQL_BindParam(request, currency, level.MYSQL_TYPE_STRING);
-		SQL_Execute(request);
-		AsyncWait(request);
-		SQL_Free(request);
-	}
+	critical_release("mysql");
+
+	return bought;
+}
+
+// A duplicate is XP: stored with the price, for a player who leaves before the wheel stops. The rank adds it again
+// once the wheel has stopped, which changes nothing in the database: see saveRank.
+buyXp(player, name, currency, price, xp)
+{
+	critical_enter("mysql");
+
+	// The rank to add it to, for a player who has none yet.
+	request = SQL_Prepare("INSERT IGNORE INTO ranks (name, player, xp, level, prestige) VALUES (?, ?, 0, 1, 0)");
+	SQL_BindParam(request, name, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+	AsyncStore(request);
+	SQL_Free(request);
+
+	request = SQL_Prepare("UPDATE inventory i JOIN ranks r ON r.player = ? SET i.amount = i.amount - ?, r.xp = LEAST(r.xp + ?, ?) "
+		+ "WHERE i.player = ? AND i.item = ? AND i.amount >= ?");
+	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, price, level.MYSQL_TYPE_LONG);
+	SQL_BindParam(request, xp, level.MYSQL_TYPE_LONG);
+	SQL_BindParam(request, sr\core\_rank::getRankInfoMaxXp(level.maxRank), level.MYSQL_TYPE_LONG);
+	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, currency, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, price, level.MYSQL_TYPE_LONG);
+	bought = AsyncStore(request) && SQL_AffectedRows(request) > 0;
+	SQL_Free(request);
+
 	critical_release("mysql");
 
 	return bought;
@@ -434,18 +456,24 @@ unlock(id)
 
 	self.buying = true;
 	key = level.items[id]["key"];
-	bought = buy(self.id, "unlock_key", 1, key);
+	bought = buyItem(self.id, "unlock_key", 1, key);
 
+	// Another server spent the key, or the answer got lost: the database knows.
+	if (!bought && isDefined(self))
+		self loadInventory();
 	if (!isDefined(self))
 		return false;
 
 	self.buying = undefined;
-	if (!bought)
+	if (bought)
+	{
+		self.pers["unlock_key"]--;
+		self.pers["items"][key] = true;
+	}
+	self sendCoins();
+	if (!self isOwned(id))
 		return false;
 
-	self.pers["unlock_key"]--;
-	self.pers["items"][key] = true;
-	self sendCoins();
 	comPrintLn("%s unlocked %s", self.id, key);
 	return true;
 }
@@ -463,21 +491,26 @@ openCase(crate)
 	won.duplicate = self isOwned(won.id);
 	won.xp = level.rarities[won.item["rarity"]]["xp"];
 
-	key = undefined;
-	if (!won.duplicate)
-		key = won.item["key"];
-	bought = buy(self.id, "coins", crate.price, key);
+	key = won.item["key"];
+	if (won.duplicate)
+		bought = buyXp(self.id, self.name, "coins", crate.price, won.xp);
+	else
+		bought = buyItem(self.id, "coins", crate.price, key);
 
+	if (!bought && isDefined(self))
+		self loadInventory();
 	if (!isDefined(self))
 		return undefined;
 
 	self.buying = undefined;
 	if (!bought)
+	{
+		self sendCoins();
 		return undefined;
-
+	}
 	self.pers["coins"] -= crate.price;
 	if (!won.duplicate)
 		self.pers["items"][key] = true;
-	comPrintLn("%s opened %s: %s%s", self.id, crate.name, won.item["key"], Ternary(won.duplicate, " (duplicate)", ""));
+	comPrintLn("%s opened %s: %s%s", self.id, crate.name, key, Ternary(won.duplicate, " (duplicate)", ""));
 	return won;
 }

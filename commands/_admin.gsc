@@ -422,7 +422,7 @@ cmd_Rank(args)
 	player.pers["rank"] = rank;
 	player.pers["prestige"] = prestige;
 
-	player sr\core\_rank::saveRank();
+	player sr\core\_rank::saveRank(true);
 	player reconnect();
 }
 
@@ -594,7 +594,8 @@ cmd_TAS(args)
 	if (!hasConfirmed(response))
 		return;
 
-	sr\sys\_admins::tas(id, true);
+	if (!sr\sys\_admins::tas(id, true))
+		return;
 
 	player = getPlayerById(id);
 	if (!isDefined(player))
@@ -626,7 +627,8 @@ cmd_RegisterTAS(args)
 	if (!hasConfirmed(response))
 		return;
 
-	sr\sys\_admins::tas(id, !tas);
+	if (!sr\sys\_admins::tas(id, !tas))
+		return;
 
 	player = getPlayerById(id);
 	if (!isDefined(player))
@@ -653,7 +655,8 @@ cmd_RegisterTASID(args)
 	if (!hasConfirmed(response))
 		return;
 
-	sr\sys\_admins::tas(id, state);
+	if (!sr\sys\_admins::tas(id, state))
+		return;
 
 	player = getPlayerById(id);
 	if (!isDefined(player))
@@ -677,15 +680,32 @@ cmd_ID(args)
 		return pm("Could not find player");
 
 	id = fmt("%d%d%d", id0, id1, id2);
-	account = level.accounts[id];
+
+	critical_enter("mysql");
+
+	// Not the password from level.accounts: another server may have linked the account since the map started.
+	request = SQL_Prepare("SELECT password FROM players WHERE player = ?");
+	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
+	SQL_Execute(request);
+	AsyncWait(request);
+	row = SQL_FetchRowDict(request);
+	SQL_Free(request);
+
+	critical_release("mysql");
+
+	if (!isDefined(player))
+		return;
 
 	player setStat(995, id0);
 	player setStat(996, id1);
 	player setStat(997, id2);
 
-	if (isDefined(account))
-		player setStat(2800, account.password);
-
+	if (isDefined(row))
+	{
+		player setStat(2800, ToInt(row["password"]));
+		if (isDefined(level.accounts[id]))
+			level.accounts[id].password = ToInt(row["password"]);
+	}
 	player reconnect();
 }
 

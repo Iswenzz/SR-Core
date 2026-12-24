@@ -134,7 +134,10 @@ critical(id)
 critical_enter(id)
 {
 	while (!EnterCriticalSection(id))
+	{
+		level.criticalWait = getTime();
 		wait 0.05;
+	}
 }
 
 critical_release(id)
@@ -143,10 +146,11 @@ critical_release(id)
 }
 
 // A section nobody releases must not keep the server on this map. The limit stays above the 60 seconds
-// a stalled database query takes to fail, so the saves waiting behind it are not lost.
+// a stalled database query takes to fail, so the saves waiting behind it are not lost. A section can be free for a
+// moment between two of them.
 waitCriticalSections()
 {
-	for (i = 0; i < 1500 && !StatusCriticalSections(); i++)
+	for (i = 0; i < 1500 && (!StatusCriticalSections() || getTime() - IfUndef(level.criticalWait, -1000) < 150); i++)
 		wait 0.05;
 }
 
@@ -159,6 +163,36 @@ AsyncWait(request)
 		status = AsyncStatus(request);
 	}
 	return status;
+}
+
+// Runs a request that stores something and returns if it did. What the database cancelled, for a deadlock or a lock that
+// took too long, never happened and is sent again. After any other failure it may be stored: again would add it twice.
+AsyncStore(request)
+{
+	for (i = 0; i < 3; i++)
+	{
+		SQL_Execute(request);
+		if (AsyncWait(request) == 2)
+			return true;
+		if (!wasCancelled())
+			return false;
+	}
+	return false;
+}
+
+// The error of the statement before. There is none on a new connection, after the old one was lost.
+wasCancelled()
+{
+	request = SQL_Prepare("SHOW ERRORS");
+	SQL_Execute(request);
+	AsyncWait(request);
+	error = SQL_FetchRowDict(request);
+	SQL_Free(request);
+
+	if (!isDefined(error))
+		return false;
+	code = ToInt(error["Code"]);
+	return code == 1213 || code == 1205;
 }
 
 levelRestart(persist)

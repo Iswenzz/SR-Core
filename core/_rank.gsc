@@ -78,7 +78,7 @@ reset()
 	self.pers["rankxp"] = 0;
 
 	self setRank(self.pers["rank"], self.pers["prestige"]);
-	self saveRank();
+	self saveRank(true);
 }
 
 registerScoreInfo(type, value)
@@ -189,7 +189,8 @@ loadRank()
 		return;
 
 	self.pers["rankxp"] = IfUndef(row["xp"], 0);
-	self.pers["rank"] = IfUndef(row["level"], 1) - 1;
+	// A duplicate stores its XP without the level.
+	self.pers["rank"] = int(max(IfUndef(row["level"], 1) - 1, getRankForXp(self.pers["rankxp"])));
 	self.pers["prestige"] = IfUndef(row["prestige"], 0);
 
 	self.pers["rank"] = clamp(self.pers["rank"], 0, level.maxRank);
@@ -231,7 +232,9 @@ giveRankXP(type, value)
 	self incRankXP(value);
 }
 
-saveRank()
+// The saves of a player wait in no order and another server may have stored a later one: the database keeps the higher
+// rank, unless an admin set this one.
+saveRank(forced)
 {
 	if (self isBot())
 		return;
@@ -253,15 +256,19 @@ saveRank()
 
 	critical_enter("mysql");
 
+	higher = "(VALUES(prestige), VALUES(xp)) >= (prestige, xp)";
+	if (isDefined(forced))
+		higher = "true";
+	// Assigned from left to right: the prestige is compared before it changes.
 	request = SQL_Prepare("INSERT INTO ranks (name, player, xp, level, prestige) VALUES (?, ?, ?, ?, ?) "
-		+ "ON DUPLICATE KEY UPDATE name = VALUES(name), xp = VALUES(xp), level = VALUES(level), prestige = VALUES(prestige)");
+		+ "ON DUPLICATE KEY UPDATE name = VALUES(name), level = IF(" + higher + ", VALUES(level), level), "
+		+ "xp = IF(" + higher + ", VALUES(xp), xp), prestige = IF(" + higher + ", VALUES(prestige), prestige)");
 	SQL_BindParam(request, name, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, id, level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, xp, level.MYSQL_TYPE_LONG);
 	SQL_BindParam(request, rank, level.MYSQL_TYPE_LONG);
 	SQL_BindParam(request, prestige, level.MYSQL_TYPE_LONG);
-	SQL_Execute(request);
-	AsyncWait(request);
+	AsyncStore(request);
 	SQL_Free(request);
 
 	critical_release("mysql");

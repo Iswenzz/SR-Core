@@ -128,7 +128,10 @@ createAccount()
 {
 	account = spawnStruct();
 	account.id = self.id;
-	account.password = ToInt(generateToken(9));
+	// Another server may have made this account since the map started: its password is the one the player has.
+	account.password = self getStat(2800);
+	if (account.password < 100000000)
+		account.password = ToInt(generateToken(9));
 	account.role = "player";
 	account.vip = 0;
 	account.tas = 0;
@@ -192,28 +195,21 @@ database()
 
     critical_enter("mysql");
 
-    request = SQL_Prepare("UPDATE players SET password = ?, name = ?, ip = ?, date = NOW() WHERE player = ?");
-    SQL_BindParam(request, account.password, level.MYSQL_TYPE_STRING);
-    SQL_BindParam(request, name, level.MYSQL_TYPE_STRING);
-    SQL_BindParam(request, ip, level.MYSQL_TYPE_STRING);
-    SQL_BindParam(request, account.id, level.MYSQL_TYPE_STRING);
-    SQL_Execute(request);
-    AsyncWait(request);
-    affected = SQL_AffectedRows(request);
-    SQL_Free(request);
+	// The account is as old as the map and another server may have changed it since: only a new one is stored whole.
+	// A password goes to an account that has none, unless it has a role or VIP: that one is only given by !link.
+	request = SQL_Prepare("INSERT INTO players (password, player, name, role, vip, tas, ip, date) VALUES (?, ?, ?, ?, ?, ?, ?, NOW()) "
+		+ "ON DUPLICATE KEY UPDATE password = IF(password = '0' AND role = 'player' AND vip = 0, VALUES(password), password), "
+		+ "name = VALUES(name), ip = VALUES(ip), date = VALUES(date)");
+	SQL_BindParam(request, account.password, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, account.id, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, name, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, account.role, level.MYSQL_TYPE_STRING);
+	SQL_BindParam(request, account.vip, level.MYSQL_TYPE_LONG);
+	SQL_BindParam(request, account.tas != 0, level.MYSQL_TYPE_LONG);
+	SQL_BindParam(request, ip, level.MYSQL_TYPE_STRING);
+	AsyncStore(request);
+	SQL_Free(request);
 
-    if (!affected)
-    {
-        request = SQL_Prepare("INSERT INTO players (password, player, name, role, ip, date) VALUES (?, ?, ?, ?, ?, NOW())");
-        SQL_BindParam(request, account.password, level.MYSQL_TYPE_STRING);
-        SQL_BindParam(request, account.id, level.MYSQL_TYPE_STRING);
-        SQL_BindParam(request, name, level.MYSQL_TYPE_STRING);
-        SQL_BindParam(request, account.role, level.MYSQL_TYPE_STRING);
-        SQL_BindParam(request, ip, level.MYSQL_TYPE_STRING);
-        SQL_Execute(request);
-        AsyncWait(request);
-        SQL_Free(request);
-    }
 	critical_release("mysql");
 }
 
@@ -297,26 +293,60 @@ banned()
 
 tas(player, tas)
 {
-	if (isDefined(level.accounts[player]))
-		level.accounts[player].tas = tas;
+	// It can run again from the start, whatever was stored of it.
+	for (i = 0; i < 5; i++)
+	{
+		if (storeTas(player, tas != 0))
+			return true;
+		wait 0.05;
+	}
+	comPrintLn("TAS change not saved: %s %d", player, tas);
+	if (isPlayer(self))
+		self iPrintLnBold("^1Database error, the TAS change was not saved! Try again.");
+	return false;
+}
 
+storeTas(player, tas)
+{
 	critical_enter("mysql");
 
-	request = SQL_Prepare("UPDATE players SET tas = ? WHERE player = ?");
-	SQL_BindParam(request, tas, level.MYSQL_TYPE_LONG);
+	// A board with a TAS time and another one keeps the better of the two: there is one row for each. They are read first,
+	// which locks nothing: a DELETE with this join locks the board of every player, and two of them end in a deadlock.
+	request = SQL_Prepare("SELECT l.id, l.time FROM leaderboards l JOIN leaderboards o ON o.player = l.player AND o.map = l.map AND o.mode = l.mode "
+		+ "AND o.way = l.way AND o.id != l.id AND (o.time < l.time OR (o.time = l.time AND o.id < l.id)) WHERE l.player = ?");
 	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
 	SQL_Execute(request);
-	AsyncWait(request);
+	stored = AsyncWait(request) == 2;
+	worse = SQL_FetchRowsDict(request);
 	SQL_Free(request);
 
-	request = SQL_Prepare("UPDATE leaderboards SET tas = ? WHERE player = ?");
-	SQL_BindParam(request, tas, level.MYSQL_TYPE_LONG);
-	SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
-	SQL_Execute(request);
-	AsyncWait(request);
-	SQL_Free(request);
+	// With the time: another server may have stored a better one in the row since.
+	for (i = 0; stored && i < worse.size; i++)
+	{
+		request = SQL_Prepare("DELETE FROM leaderboards WHERE id = ? AND time = ?");
+		SQL_BindParam(request, worse[i]["id"], level.MYSQL_TYPE_LONG);
+		SQL_BindParam(request, worse[i]["time"], level.MYSQL_TYPE_LONG);
+		stored = AsyncStore(request);
+		SQL_Free(request);
+	}
+
+	// The account and its boards in one statement, for a server that stops in between. It locks the account first, like
+	// the runs that read it.
+	if (stored)
+	{
+		request = SQL_Prepare("UPDATE players p LEFT JOIN leaderboards l ON l.player = p.player SET p.tas = ?, l.tas = ? WHERE p.player = ?");
+		SQL_BindParam(request, tas, level.MYSQL_TYPE_LONG);
+		SQL_BindParam(request, tas, level.MYSQL_TYPE_LONG);
+		SQL_BindParam(request, player, level.MYSQL_TYPE_STRING);
+		stored = AsyncStore(request);
+		SQL_Free(request);
+	}
+	if (stored && isDefined(level.accounts[player]))
+		level.accounts[player].tas = tas;
 
 	critical_release("mysql");
+
+	return stored;
 }
 
 welcome()
