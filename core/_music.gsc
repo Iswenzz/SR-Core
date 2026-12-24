@@ -48,14 +48,8 @@ main()
 	ambient("srm37", "ksi");
 	ambient("srm38", "lighthouse");
 
-	sequence("end_map1", "moment", 56, ::sequence_Moment);
-	sequence("end_map2", "thunderstorm", 46, ::sequence_Thunderstorm);
-	sequence("end_map3", "face_the_truth", 39, ::sequence_FaceTheTruth);
-	sequence("end_map4", "first_contact", 48, ::sequence_FirstContact);
-	sequence("end_map5", "japanese_nightclub", 51, ::sequence_JapaneseNightclub);
 	sequence("end_map6", "triptonite", 53, ::sequence_Triptonite);
 	sequence("end_map7", "together", 45, ::sequence_Together);
-	sequence("end_map8", "symphony", 60, ::sequence_Symphony);
 	sequence("end_map9", "fuji", 59, ::sequence_Fuji);
 
 	if (getDvarInt("vegas"))
@@ -70,52 +64,9 @@ precache()
 	level.gfx["snow"] = loadFX("weather/snow_light_mp_bloc");
 }
 
-sequence_FaceTheTruth(animation)
-{
-	skybox("x_space_curvature");
-	thread particles();
-}
-
-sequence_FirstContact(animation)
-{
-	skybox("x_space_curvature");
-	thread particles();
-}
-
 sequence_Fuji(animation)
 {
 	skybox("x_aurora");
-	thread particles();
-}
-
-sequence_JapaneseNightclub(animation)
-{
-	skybox("x_hexagon");
-	addFX(level.gfx["lasershow"], level.spawn["spectator"].origin);
-}
-
-sequence_Moment(animation)
-{
-	skybox("x_space_curvature");
-	addFX(level.gfx["snow"], level.spawn["spectator"].origin);
-	thread particles();
-}
-
-sequence_Symphony(animation)
-{
-	skybox("x_space_curvature");
-	addFX(level.gfx["endgame"], level.spawn["spectator"].origin);
-	thread particles();
-}
-
-sequence_Thunderstorm(animation)
-{
-	skybox("x_space_curvature");
-	setExpFog(200, 500, 0, 0.04, 0.1, 0);
-
-	addFX(level.gfx["rain"], level.spawn["spectator"].origin);
-	for (i = 0; i < 30; i++)
-		addFX(level.gfx["thunder"], level.spawn["spectator"].origin);
 	thread particles();
 }
 
