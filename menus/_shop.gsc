@@ -391,7 +391,7 @@ getPicture(item, tall)
 {
 	if ((item["type"] == "character") != tall)
 		return "";
-	return "inv_" + item["key"];
+	return "inv_" + item["picture"];
 }
 
 // Only for dvars the menus never set themselves: those the player already has are not sent again.

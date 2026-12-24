@@ -67,6 +67,7 @@ loadItems()
 		item["number"] = number;
 		item["group"] = "";
 		item["finish"] = 0;
+		item["picture"] = item["key"];
 
 		asset = tableLookup(table, 0, i, 6);
 		extra = tableLookup(table, 0, i, 7);
@@ -77,7 +78,10 @@ loadItems()
 			case "knife":
 				item["item"] = asset + "_mp";
 				precacheItem(item["item"]);
-				item["preview"] = "pv_" + item["key"];
+				// The weapon of the empty hands has no model
+				if (item["key"] == "hands")
+					item["picture"] = "glove_default";
+				item["preview"] = "pv_" + item["picture"];
 				item["group"] = asset;
 				item["finish"] = int(extra);
 				break;
@@ -260,7 +264,7 @@ isOwned(id)
 	return item["default"] || (isDefined(self.pers["items"]) && isDefined(self.pers["items"][item["key"]]));
 }
 
-// Undefined for a knife, a spray or a trail when there is none: they have no default.
+// Undefined for a spray or a trail when there is none: they have no default.
 getEquipped(type)
 {
 	id = level.itemNumbers[type][self getStat(level.itemStats[type])];

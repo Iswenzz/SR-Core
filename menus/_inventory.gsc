@@ -363,7 +363,7 @@ preview(id)
 	self.inventoryId = id;
 	self hideWeapon();
 	item = level.items[id];
-	picture = "inv_" + item["key"];
+	picture = "inv_" + item["picture"];
 
 	mode = "model";
 	if (item["type"] == "spray")
@@ -403,7 +403,7 @@ sendState()
 {
 	button = "shop";
 	if (self sr\core\_inventory::isEquipped(self.inventoryId))
-		button = Ternary(Contains(strTok("fx knife", " "), level.items[self.inventoryId]["type"]), "remove", "equipped");
+		button = Ternary(level.items[self.inventoryId]["type"] == "fx", "remove", "equipped");
 	else if (self sr\core\_inventory::isOwned(self.inventoryId))
 		button = "equip";
 	else if (self.pers["unlock_key"])
