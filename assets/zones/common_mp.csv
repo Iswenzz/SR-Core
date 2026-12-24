@@ -1715,11 +1715,13 @@ material,wc/gfx_impact_rock02
 material,wc/gfx_impact_rock03
 fx,breakables/exp_wall_cinderblock_96
 fx,distortion/distortion_tank_muzzleflash
+fx,dust/dust_vehicle_tires
 fx,explosions/artilleryexp_dirt_brown
 fx,explosions/helicopter_explosion_cobra
 fx,explosions/wall_explosion_pm_a
 fx,fire/tank_fire_turret_small
 fx,impacts/flesh_hit_knife
+fx,impacts/flesh_hit_knife_noblood
 fx,impacts/flesh_hit_noblood
 fx,impacts/small_metalhit
 fx,misc/insects_carcass_flies

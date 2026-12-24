@@ -228,4 +228,5 @@ material,hud_icon_mp5_silencer
 material,hud_icon_p90
 material,hud_icon_skorpian
 material,hud_icon_stinger
+material,talkingicon
 techset,processed_floatz

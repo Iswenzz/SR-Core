@@ -103,9 +103,13 @@ material,specialty_armorvest
 // Used by some maps
 material,faction_128_sas
 material,gradient_center
+material,headicon_american
 material,headicon_british
+material,headicon_opfor
 material,headicon_russian
 material,hudicon_american
+material,score_bar_allies
+material,score_bar_opfor
 material,waypoint_defuse_b
 techset,unlit
 sndcurve,reaction
