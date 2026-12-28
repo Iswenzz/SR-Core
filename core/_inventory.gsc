@@ -13,7 +13,7 @@ main()
 
 	level.coinsPlayMinutes = 5;
 	level.coinsPlay = 25;
-	level.coinsXp = 50;
+	level.coinsXp = 10;
 	level.freeKeys = 2;
 
 	loadRarities();

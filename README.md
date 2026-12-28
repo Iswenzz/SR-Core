@@ -54,7 +54,7 @@ Every map and mode keeps a recording of its current world record, watchable dire
 * Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
 * Shop — Open the cases with coins
 * Unlock keys — Unlock the item of your choice
-* Coins — Earned by playing, gaining XP and setting world records
+* Coins — Earned by playing and gaining XP
 * Equip — Everything a player equips is visible to the whole server
 
 ## Stock Fastfiles

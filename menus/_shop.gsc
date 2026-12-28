@@ -152,8 +152,9 @@ menu_Roll(arg)
 	self.rolling = undefined;
 	self.shopWon = won.id;
 
+	// No coins for it: a case would pay back part of its price
 	if (won.duplicate)
-		self thread sr\core\_rank::giveRankXP("", won.xp);
+		self thread sr\core\_rank::giveRankXP("", won.xp, true);
 
 	// Closed meanwhile: the shop may be open again, on its list
 	if (isDefined(self.shopCase))

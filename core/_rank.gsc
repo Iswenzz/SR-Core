@@ -207,7 +207,7 @@ onChangedTeam()
 	self removeRankHUD();
 }
 
-giveRankXP(type, value)
+giveRankXP(type, value, noCoins)
 {
 	if (!isDefined(self))
 		return;
@@ -227,7 +227,8 @@ giveRankXP(type, value)
 	score = self maps\mp\gametypes\_persistence::statGet("SCORE");
 	self maps\mp\gametypes\_persistence::statSet("SCORE", score + value);
 	self thread updateRankScoreHUD(value);
-	self sr\core\_inventory::giveXpCoins(value);
+	if (!isDefined(noCoins))
+		self sr\core\_inventory::giveXpCoins(value);
 
 	self incRankXP(value);
 }
