@@ -30,12 +30,12 @@ cmd_Screen(args)
 cmd_Video(args)
 {
 	if (args.size < 1)
-		return self pm("Usage: !video <id>");
+		return self pm("Usage: !video <link or id>");
 
 	room = level.dvar["seed"];
-	id = args[0];
+	id = getVideoId(args[0]);
 	if (!isUrlToken(id))
-		return self pm("^1Invalid id");
+		return self pm("^1Invalid video");
 	ifEnded = Ternary(self.admin_role == "player", "&ifEnded=true", "");
 
 	critical_enter("http");
@@ -46,6 +46,24 @@ cmd_Video(args)
 	HTTP_Free(request);
 
 	critical_release("http");
+}
+
+// The id in a YouTube or YouTube Music link, whose other parameters are left out. Without a link it is the id itself.
+getVideoId(link)
+{
+	if (!isSubStr(link, "/"))
+		return link;
+
+	parts = strTok(link, "?&#");
+	path = strTok(parts[0], "/");
+	id = IfUndef(path[path.size - 1], "");
+	for (i = 1; i < parts.size; i++)
+	{
+		if (StartsWith(parts[i], "v="))
+			id = getSubStr(parts[i], 2);
+	}
+	// Playlists and channels have links too, but no video id.
+	return Ternary(id.size == 11, id, "");
 }
 
 cmd_Shorts(args)
