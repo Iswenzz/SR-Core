@@ -31,7 +31,7 @@ main()
 	menu_multiple("sr_inventory", "list", ::menu_List);
 
 	event("death", ::dropPreview);
-	event("disconnect", ::dropPreview);
+	event("disconnect", ::deleteModel);
 }
 
 // The main menu gives the type to start on. The close of the shop is lost when both come in one frame.
@@ -564,6 +564,12 @@ dropPreview()
 clearModel()
 {
 	self hidePreviewPlayer();
+	self deleteModel();
+}
+
+// All that is left to do on a disconnect: the server has removed the player and the preview by then.
+deleteModel()
+{
 	if (isDefined(self.inventoryModel))
 		self.inventoryModel delete();
 }
