@@ -1,4 +1,5 @@
 #include sr\sys\_events;
+#include sr\utils\_common;
 
 end(map)
 {
@@ -55,6 +56,14 @@ getRotation(includeCurrent)
 		maps = Remove(maps, level.map);
 
 	return Sort(maps);
+}
+
+// Custom maps have their own folder, the game's are in its zone.
+isInstalled(map)
+{
+	if (!isUrlToken(map))
+		return false;
+	return FILE_Exists(fmt("usermaps/%s/%s.ff", map, map)) || FILE_Exists(fmt("zone/english/%s.ff", map));
 }
 
 addTime(minutes)
